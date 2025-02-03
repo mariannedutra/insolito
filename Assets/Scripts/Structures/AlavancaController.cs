@@ -36,11 +36,13 @@ public class AlavancaController : MonoBehaviour
 
     private void OnAlavancaActivated()
     {
+        transform.eulerAngles = new Vector2(0, 180);
         Debug.Log("Lever activated. Execute your custom action here.");
     }
 
     private void OnAlavancaDeactivated()
     {
+        transform.eulerAngles = new Vector2(0, 0);
         Debug.Log("Lever deactivated. Execute your custom action here.");
     }
 }

@@ -7,7 +7,6 @@ public class PortalController : MonoBehaviour
     public Sprite openPortalSprite;
     private SpriteRenderer sr;
 
-    // Caso utilize totens
     public int totemsRequired = 1;
     private int currentTotemsInserted = 0;
 

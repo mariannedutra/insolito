@@ -64,21 +64,21 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.02207172, y: 0.02207163}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 1.40625, y: 1.40625}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.63213897, y: 1.2207165}
   m_EdgeRadius: 0
 --- !u!212 &3350816072448803355
 SpriteRenderer:
@@ -124,7 +124,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: cc7875e5a15a3574b9aadaae96a5b608, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c2c4741dc8609d04d8c4840d1e7484d0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -148,6 +148,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isOpen: 0
-  closedPortalSprite: {fileID: 21300000, guid: cc7875e5a15a3574b9aadaae96a5b608, type: 3}
-  openPortalSprite: {fileID: 21300000, guid: cc7875e5a15a3574b9aadaae96a5b608, type: 3}
+  closedPortalSprite: {fileID: 21300000, guid: c2c4741dc8609d04d8c4840d1e7484d0, type: 3}
+  openPortalSprite: {fileID: 21300000, guid: 95db217eb05a29b4b9e97ff2412aa2f0, type: 3}
   totemsRequired: 1
