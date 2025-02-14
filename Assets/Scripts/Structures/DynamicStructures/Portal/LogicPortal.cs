@@ -4,7 +4,7 @@ public class LogicPortal : Portal
     // Utilizar quando for criado o componente ou classe Challenge para gerenciar o desafio
     // public Challenge desafio;
 
-    public int desafio;
+    public LogicChallenge desafio;
 
     public override void ValidateAndOpen()
     {
@@ -16,6 +16,18 @@ public class LogicPortal : Portal
         else
         {
             Debug.Log($"{gameObject.name} não abriu: desafio não resolvido.");
+        }
+    }
+
+
+    // Script para testar o funcionamento do Portal Lógico
+    public class LogicChallenge {
+
+    [SerializeField]
+    public bool solution = true;
+        public bool CheckSolution()
+        {
+            return solution;
         }
     }
 }
