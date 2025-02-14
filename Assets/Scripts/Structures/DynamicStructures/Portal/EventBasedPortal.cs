@@ -27,4 +27,10 @@ public class EventBasedPortal : Portal
             Debug.Log($"{gameObject.name} não abriu: evento não ativado.");
         }
     }
+
+    public void OnMouseDown()
+    {
+        ValidateAndOpen();
+    }
 }
+

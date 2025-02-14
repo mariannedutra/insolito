@@ -18,16 +18,23 @@ public class LogicPortal : Portal
             Debug.Log($"{gameObject.name} não abriu: desafio não resolvido.");
         }
     }
+    public void OnMouseDown()
+    {
+        if (desafio != null)
+        {
+            desafio.CheckSolution();
+        }
+        ValidateAndOpen(); 
+    }
 
+}
 
     // Script para testar o funcionamento do Portal Lógico
-    public class LogicChallenge {
-
-    [SerializeField]
+public class LogicChallenge : MonoBehaviour
+{
+    [SerializeField] 
     public bool solution = true;
-        public bool CheckSolution()
-        {
-            return solution;
-        }
-    }
+    
+    public bool CheckSolution() => solution;
 }
+
