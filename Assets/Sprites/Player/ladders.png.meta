@@ -209,7 +209,11 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      ladders_0: -2118011634147034725
+      ladders_1: 8712482080748105353
+      ladders_2: -3481264114807176634
+      ladders_3: 140466075649611271
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
