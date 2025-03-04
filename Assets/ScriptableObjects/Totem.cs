@@ -1,11 +1,12 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "NewTotem", menuName = "Inventory/Totem")]
-public class Totem : ScriptableObject
+public enum TotemType { Positive, Negative } 
+
+[CreateAssetMenu(fileName = "NewTotem", menuName = "Items/Totem")]
+public class TotemData : ScriptableObject
 {
     public string totemName;
-    public Sprite sprite;
-    public int value;
-    public bool isPositive; // True para preto/positivo, False para branco/negativo
+    public Sprite totemSprite;
+    public TotemType type;
     [TextArea] public string description;
 }
