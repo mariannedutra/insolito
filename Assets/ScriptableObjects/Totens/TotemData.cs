@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum TotemType { Positive, Negative } 
+public enum TotemType { True, False } 
 
 [CreateAssetMenu(fileName = "NewTotem", menuName = "Items/Totem")]
 public class TotemData : ScriptableObject

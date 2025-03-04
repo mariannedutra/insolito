@@ -10,11 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ecb885005129678449022325774fa2c1, type: 3}
-  m_Name: totemCoruja
+  m_Name: coruja-falsa
   m_EditorClassIdentifier: 
-  totemName: Coruja
-  totemSprite: {fileID: 21300000, guid: b8f69c9324a6e5e43826c1333deb1a1b, type: 3}
-  type: 0
-  description: 'Totem de coruja positivo
-
-'
+  totemName: coruja-falsa
+  totemSprite: {fileID: 21300000, guid: ceabdf18937cc6547a2d7b1e08e9a736, type: 3}
+  type: 1
+  description: Totem de coruja falso
