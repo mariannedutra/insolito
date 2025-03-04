@@ -35661,34 +35661,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 3035610991679933026, guid: b5e6b2f343ac6d941bff8f0793ea7d75, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3035610991679933026, guid: b5e6b2f343ac6d941bff8f0793ea7d75, type: 3}
-      propertyPath: m_LightOrder
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 3035610991679933026, guid: b5e6b2f343ac6d941bff8f0793ea7d75, type: 3}
-      propertyPath: m_BlendStyleIndex
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3035610991679933026, guid: b5e6b2f343ac6d941bff8f0793ea7d75, type: 3}
-      propertyPath: m_OverlapOperation
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3035610991679933026, guid: b5e6b2f343ac6d941bff8f0793ea7d75, type: 3}
-      propertyPath: m_LightVolumeEnabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3035610991679933026, guid: b5e6b2f343ac6d941bff8f0793ea7d75, type: 3}
-      propertyPath: m_LightVolumeIntensity
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3035610991679933026, guid: b5e6b2f343ac6d941bff8f0793ea7d75, type: 3}
-      propertyPath: m_PointLightOuterRadius
-      value: 12
-      objectReference: {fileID: 0}
     - target: {fileID: 6587215446130578789, guid: b5e6b2f343ac6d941bff8f0793ea7d75, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -35741,6 +35713,6 @@ SceneRoots:
   - {fileID: 519420032}
   - {fileID: 1846541058}
   - {fileID: 619394802}
-  - {fileID: 2131138329}
   - {fileID: 1036838242}
+  - {fileID: 2131138329}
   - {fileID: 2059687253}
