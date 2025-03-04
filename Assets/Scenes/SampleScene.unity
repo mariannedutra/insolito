@@ -337,6 +337,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 4299d83cf1fb9744dad95740b9619fd1, type: 2}
     - target: {fileID: 7797951722979889701, guid: a29592a910694154db6ef199740b7f0a, type: 3}
+      propertyPath: totemType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7797951722979889701, guid: a29592a910694154db6ef199740b7f0a, type: 3}
       propertyPath: isTotemFalse
       value: 0
       objectReference: {fileID: 0}
@@ -552,7 +556,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 4299d83cf1fb9744dad95740b9619fd1, type: 2}
     - target: {fileID: 7797951722979889701, guid: a29592a910694154db6ef199740b7f0a, type: 3}
       propertyPath: totemType
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7797951722979889701, guid: a29592a910694154db6ef199740b7f0a, type: 3}
       propertyPath: trueTotemSprite
