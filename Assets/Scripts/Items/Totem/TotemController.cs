@@ -4,25 +4,28 @@ using UnityEngine;
 [RequireComponent(typeof(Collider2D))]
 public class TotemController : MonoBehaviour
 {
-    [SerializeField] private TotemData totemData;
-    [SerializeField] private Sprite trueTotemSprite;
-    [SerializeField] private Sprite falseTotemSprite;
+    private enum TotemType { True, False }
 
-    private SpriteRenderer _sr;
-    private bool _isCollected;
+    [SerializeField] private TotemType totemType;
+    [SerializeField] private TotemData totemData;
+    private SpriteRenderer spriteRenderer;
+    private bool isCollected;
 
     private void Awake()
     {
-        _sr = GetComponent<SpriteRenderer>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
         ConfigureTotem();
         AddPickupComponent();
     }
 
     private void ConfigureTotem()
     {
-        _sr.sprite = totemData.type == TotemType.False 
-            ? falseTotemSprite 
-            : trueTotemSprite;
+        if (totemData == null)
+        {
+            Debug.LogError("TotemData não foi atribuído no Inspector!", this);
+            return;
+        }
+        UpdateSprite();
     }
 
     private void AddPickupComponent()
@@ -31,14 +34,20 @@ public class TotemController : MonoBehaviour
         pickup.Initialize(this);
     }
 
-    // Chamado quando o jogador coleta o totem
+    private void UpdateSprite()
+    {
+        spriteRenderer.sprite = totemType == TotemType.False 
+            ? totemData.falseTotemSprite 
+            : totemData.trueTotemSprite;
+    }
+
     public void OnPickup()
     {
-        if (_isCollected) return;
-        
-        _isCollected = true;
+        if (isCollected) return;
+
+        isCollected = true;
         // InventoryManager.Instance.AddItem(totemData);
-        Debug.Log($"Totem {totemData.totemName} {totemData.type} coletado!");
+        Debug.Log($"Totem {totemData.totemName} {totemType} coletado!");
         Destroy(gameObject);
     }
 }

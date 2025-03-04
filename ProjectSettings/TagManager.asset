@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Structure
   - GlobalLight
+  - Totem
   layers:
   - Default
   - TransparentFX
