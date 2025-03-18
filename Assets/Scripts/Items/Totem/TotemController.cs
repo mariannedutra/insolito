@@ -4,50 +4,84 @@ using UnityEngine;
 [RequireComponent(typeof(Collider2D))]
 public class TotemController : MonoBehaviour
 {
-    private enum TotemType { True, False }
+    public enum TotemType { True, False }
 
+    [Header("Configuration")]
     [SerializeField] private TotemType totemType;
     [SerializeField] private TotemData totemData;
+
+    [Header("Feedback")]
+    [SerializeField] private ParticleSystem pickupEffect;
+    [SerializeField] private float destroyDelay = 0.2f;
+
     private SpriteRenderer spriteRenderer;
+    private Collider2D interactionCollider;
     private bool isCollected;
 
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
+        interactionCollider = GetComponent<Collider2D>();
+        ValidateCollider();
         ConfigureTotem();
-        AddPickupComponent();
+    }
+
+    private void ValidateCollider()
+    {
+        if (!interactionCollider.isTrigger)
+        {
+            Debug.LogWarning($"Collider in {gameObject.name} should be set as trigger! Fixing...", this);
+            interactionCollider.isTrigger = true;
+        }
     }
 
     private void ConfigureTotem()
     {
         if (totemData == null)
         {
-            Debug.LogError("TotemData não foi atribuído no Inspector!", this);
+            Debug.LogError($"Missing TotemData in {gameObject.name}!", this);
             return;
         }
+        
         UpdateSprite();
+        gameObject.name = $"{totemType} Totem - {totemData.TotemName}";
     }
 
-    private void AddPickupComponent()
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        var pickup = gameObject.AddComponent<TotemPickup>();
-        pickup.Initialize(this);
+        if (!other.CompareTag("Player")) return;
+        
+        // if (InventoryManager.Instance == null)
+        // {
+        //     Debug.LogWarning("InventoryManager not found!");
+        //     return;
+        // }
+
+        CollectTotem();
+    }
+
+    private void CollectTotem()
+    {
+        if (isCollected) return;
+
+        isCollected = true;
+        interactionCollider.enabled = false;
+        
+        // Feedback visual
+        if (pickupEffect != null) 
+            Instantiate(pickupEffect, transform.position, Quaternion.identity);
+        
+        // InventoryManager.Instance.AddItem(totemData);
+        Debug.Log($"Collected {totemType} Totem: {totemData.TotemName}");
+        
+        Destroy(gameObject, destroyDelay);
     }
 
     private void UpdateSprite()
     {
         spriteRenderer.sprite = totemType == TotemType.False 
-            ? totemData.falseTotemSprite 
-            : totemData.trueTotemSprite;
+            ? totemData.FalseSprite 
+            : totemData.TrueSprite;
     }
 
-    public void OnPickup()
-    {
-        if (isCollected) return;
-
-        isCollected = true;
-        // InventoryManager.Instance.AddItem(totemData);
-        Debug.Log($"Totem {totemData.totemName} {totemType} coletado!");
-        Destroy(gameObject);
-    }
 }
