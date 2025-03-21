@@ -67,8 +67,6 @@ public class TotemController : MonoBehaviour
 
         EventManager.TriggerEvent("TotemCapturado", eventData);
 
-        Debug.Log($"Collected {totemType} Totem: {totemData.TotemName}");
-
         Destroy(gameObject);
     }
 
