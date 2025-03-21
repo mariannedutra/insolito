@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 [RequireComponent(typeof(SpriteRenderer))]
 [RequireComponent(typeof(Collider2D))]
@@ -9,10 +10,6 @@ public class TotemController : MonoBehaviour
     [Header("Configuration")]
     [SerializeField] private TotemType totemType;
     [SerializeField] private TotemData totemData;
-
-    [Header("Feedback")]
-    [SerializeField] private ParticleSystem pickupEffect;
-    [SerializeField] private float destroyDelay = 0.2f;
 
     private SpriteRenderer spriteRenderer;
     private Collider2D interactionCollider;
@@ -50,12 +47,6 @@ public class TotemController : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Player")) return;
-        
-        // if (InventoryManager.Instance == null)
-        // {
-        //     Debug.LogWarning("InventoryManager not found!");
-        //     return;
-        // }
 
         CollectTotem();
     }
@@ -66,15 +57,19 @@ public class TotemController : MonoBehaviour
 
         isCollected = true;
         interactionCollider.enabled = false;
-        
-        // Feedback visual
-        if (pickupEffect != null) 
-            Instantiate(pickupEffect, transform.position, Quaternion.identity);
-        
-        // InventoryManager.Instance.AddItem(totemData);
+
+        // Dispara o evento através do EventManager
+        Dictionary<string, object> eventData = new Dictionary<string, object>()
+        {
+            {"nomeTotem", totemData.TotemName},
+            {"valorVerdade", totemType == TotemType.True}
+        };
+
+        EventManager.TriggerEvent("TotemCapturado", eventData);
+
         Debug.Log($"Collected {totemType} Totem: {totemData.TotemName}");
-        
-        Destroy(gameObject, destroyDelay);
+
+        Destroy(gameObject);
     }
 
     private void UpdateSprite()
@@ -83,5 +78,4 @@ public class TotemController : MonoBehaviour
             ? totemData.FalseSprite 
             : totemData.TrueSprite;
     }
-
 }
