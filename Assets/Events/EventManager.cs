@@ -15,6 +15,7 @@ public class EventManager : MonoBehaviour
             Instance = this;
             eventDictionary = new Dictionary<string, Action<Dictionary<string, object>>>();
             DontDestroyOnLoad(gameObject);
+            Debug.Log("EventManager Awake called, Instance set.");
         }
         else
         {
@@ -24,6 +25,11 @@ public class EventManager : MonoBehaviour
 
     public static void StartListening(string eventName, Action<Dictionary<string, object>> listener)
     {
+        if (Instance == null)
+        {
+            Debug.LogError("EventManager Instance is null. Ensure an active EventManager exists in the scene.");
+            return;
+        }
         if (Instance.eventDictionary.TryGetValue(eventName, out var thisEvent))
         {
             thisEvent += listener;
@@ -34,7 +40,6 @@ public class EventManager : MonoBehaviour
             Instance.eventDictionary.Add(eventName, listener);
         }
     }
-
     public static void StopListening(string eventName, Action<Dictionary<string, object>> listener)
     {
         if (Instance == null) return;

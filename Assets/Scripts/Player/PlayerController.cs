@@ -26,6 +26,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnDisable()
     {
+        Debug.Log("PlayerController OnEnable, Instance: " + (EventManager.Instance != null ? "not null" : "null"));
         EventManager.StopListening("TotemCapturado", OnTotemCapturado);
     }
 
