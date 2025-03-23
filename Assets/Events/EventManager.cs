@@ -8,7 +8,7 @@ public class EventManager : MonoBehaviour
 
     private Dictionary<string, Action<Dictionary<string, object>>> eventDictionary;
 
-    void Awake()
+    private void Awake()
     {
         if (Instance == null)
         {
