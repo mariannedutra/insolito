@@ -14,14 +14,38 @@ public class PlayerController : MonoBehaviour
         set { moveDirection = value; }
     }
 
+    private static PlayerController instance;
+
+    void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
     private void Start()
     {
         rigidBody = GetComponent<Rigidbody2D>();
+        Debug.Log("PlayerController Start called on " + gameObject.name);
     }
 
     private void OnEnable()
     {
-        EventManager.StartListening("TotemCapturado", OnTotemCapturado);
+        Debug.Log("PlayerController OnEnable called.", this);
+        
+        if (EventManager.Instance != null)
+        {
+            EventManager.StartListening("TotemCapturado", OnTotemCapturado);
+        }
+        else
+        {
+            Debug.LogError("EventManager Instance is null in OnEnable.", this);
+        }
     }
 
     private void OnDisable()

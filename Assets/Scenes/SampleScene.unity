@@ -490,7 +490,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 834588670}
-  - component: {fileID: 834588669}
+  - component: {fileID: 834588671}
   m_Layer: 0
   m_Name: EventManager
   m_TagString: Untagged
@@ -498,18 +498,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &834588669
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 834588668}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 51c46cea90b294b42a0a44aa4ac99be2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &834588670
 Transform:
   m_ObjectHideFlags: 0
@@ -525,6 +513,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &834588671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 834588668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51c46cea90b294b42a0a44aa4ac99be2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &959655990 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6587215446130578789, guid: b5e6b2f343ac6d941bff8f0793ea7d75, type: 3}
