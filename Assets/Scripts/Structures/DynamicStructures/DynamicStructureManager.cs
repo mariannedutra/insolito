@@ -3,10 +3,7 @@ using System.Collections.Generic;
 
 public class DynamicStructureManager : MonoBehaviour
 {
-    // Singleton: garante que apenas uma instância exista
     public static DynamicStructureManager Instance { get; private set; }
-
-    // Lista para armazenar todas as estruturas dinâmicas registradas
     private List<DynamicStructure> dynamicStructures = new List<DynamicStructure>();
 
     private void Awake()
