@@ -17,11 +17,20 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         rigidBody = GetComponent<Rigidbody2D>();
+        Debug.Log("PlayerController Start called.", this);
     }
 
     private void OnEnable()
     {
-        EventManager.StartListening("TotemCapturado", OnTotemCapturado);
+        Debug.Log("PlayerController OnEnable called.", this);
+        if (EventManager.Instance != null)
+        {
+            EventManager.StartListening("TotemCapturado", OnTotemCapturado);
+        }
+        else
+        {
+            Debug.LogError("EventManager Instance is null in OnEnable.", this);
+        }
     }
 
     private void OnDisable()
