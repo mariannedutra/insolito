@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 [RequireComponent(typeof(SpriteRenderer))]
 [RequireComponent(typeof(Collider2D))]
-public class TotemController : MonoBehaviour
+public class TotemController : MonoBehaviour, IInteractable
 {
     public enum TotemType { True, False }
 
@@ -11,9 +11,16 @@ public class TotemController : MonoBehaviour
     [SerializeField] private TotemType totemType;
     [SerializeField] private TotemData totemData;
 
+    [Header("Interaction")]
+    [Tooltip("Se TRUE, o jogador precisa apertar a tecla de interação (Ex.: E). Se FALSE, coleta ao encostar.")]
+    [SerializeField] private bool requiresExplicitInteraction = false;
+
     private SpriteRenderer spriteRenderer;
     private Collider2D interactionCollider;
     private bool isCollected;
+
+    // Implementação da interface IInteractable
+    public bool RequiresExplicitInteraction => requiresExplicitInteraction;
 
     private void Awake()
     {
@@ -25,6 +32,7 @@ public class TotemController : MonoBehaviour
 
     private void ValidateCollider()
     {
+        // Garante que o Collider seja trigger, para evitar problemas de colisão.
         if (!interactionCollider.isTrigger)
         {
             Debug.LogWarning($"Collider in {gameObject.name} should be set as trigger! Fixing...", this);
@@ -44,10 +52,23 @@ public class TotemController : MonoBehaviour
         gameObject.name = $"{totemType} Totem - {totemData.TotemName}";
     }
 
+    // Se NÃO for necessária interação explícita, podemos manter o OnTriggerEnter2D
+    // para auto-coletar quando o Player encostar.
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Player")) return;
 
+        if (!RequiresExplicitInteraction)
+        {
+            var playerController = other.GetComponent<PlayerController>();
+            Interact(playerController); 
+        }
+    }
+
+    // Método da interface IInteractable, chamado tanto automaticamente (OnTriggerEnter2D)
+    // quanto explicitamente (pela PlayerInteraction) caso RequiresExplicitInteraction = true
+    public void Interact(PlayerController player)
+    {
         CollectTotem();
     }
 
@@ -58,21 +79,20 @@ public class TotemController : MonoBehaviour
         isCollected = true;
         interactionCollider.enabled = false;
 
-        // Dispara o evento através do EventManager
-        Dictionary<string, object> eventData = new Dictionary<string, object>()
+        // Dispara o evento quando coletado
+        var eventData = new Dictionary<string, object>()
         {
             {"nomeTotem", totemData.TotemName},
             {"valorVerdade", totemType == TotemType.True}
         };
 
         EventManager.TriggerEvent("TotemCapturado", eventData);
-
         Destroy(gameObject);
     }
 
     private void UpdateSprite()
     {
-        spriteRenderer.sprite = totemType == TotemType.False 
+        spriteRenderer.sprite = (totemType == TotemType.False) 
             ? totemData.FalseSprite 
             : totemData.TrueSprite;
     }
