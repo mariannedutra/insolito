@@ -1,3 +1,5 @@
+using UnityEngine;
+
 public interface IInteractable
 {
     bool RequiresExplicitInteraction { get; }

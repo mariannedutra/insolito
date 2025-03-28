@@ -16,7 +16,8 @@ public abstract class DynamicStructure : MonoBehaviour, IInteractable
     [SerializeField] private bool requiresExplicitInteraction = false;
     public bool RequiresExplicitInteraction => requiresExplicitInteraction;
 
-
+    private SpriteRenderer spriteRenderer;
+    private Collider2D interactionCollider;
     protected bool isActive = false;
     protected virtual void Start()
     {
@@ -24,7 +25,14 @@ public abstract class DynamicStructure : MonoBehaviour, IInteractable
         {
             DynamicStructureManager.Instance.RegisterStructure(this);
         }
+    }
+
+    private void Awake()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        interactionCollider = GetComponent<Collider2D>();
         ConfigureStructure();
+        ValidateCollider();
     }
 
     private void ConfigureStructure()
@@ -35,10 +43,26 @@ public abstract class DynamicStructure : MonoBehaviour, IInteractable
             return;
         }
         
-        // UpdateSprite();
+        UpdateSprite();
         gameObject.name = $"Estrutura {structureData.StructureType} - {structureData.Name}";
     }
+    
+    private void ValidateCollider()
+    {
+        // Garante que o Collider seja trigger, para evitar problemas de colisão.
+        if (!interactionCollider.isTrigger)
+        {
+            Debug.LogWarning($"Collider in {gameObject.name} should be set as trigger! Fixing...", this);
+            interactionCollider.isTrigger = true;
+        }
+    }
 
+    private void UpdateSprite()
+    {
+        spriteRenderer.sprite = isActive 
+            ? structureData.OnStructureSprite
+            : structureData.OffStructureSprite; 
+    }
     public abstract void Interact(PlayerController player);
 
     public virtual void Activate()
@@ -55,15 +79,23 @@ public abstract class DynamicStructure : MonoBehaviour, IInteractable
         };
 
         EventManager.TriggerEvent("DynamicStructureActivated", eventData);
-        
+        Debug.Log($"{gameObject.name} foi ativado.");
+        UpdateSprite();
     }
     public virtual void Deactivate()
     {
-        if (isActive)
+        if (!isActive) return;
+        isActive = false;
+
+        var eventData = new Dictionary<string, object>()
         {
-            isActive = false;
-            Debug.Log($"{gameObject.name} foi desativado.");
-        }
+            { "structureType", structureData.StructureType },
+            { "structureName", structureData.Name },
+            { "structureDescription", structureData.Description }
+        };
+        EventManager.TriggerEvent("DynamicStructureDeactivated", eventData);
+        Debug.Log($"{gameObject.name} foi desativado.");
+        UpdateSprite();
     }
     public bool IsActive()
     {
