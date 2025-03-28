@@ -1,9 +1,22 @@
 using UnityEngine;
 
-public abstract class DynamicStructure : MonoBehaviour
+[RequireComponent(typeof(SpriteRenderer))]
+[RequireComponent(typeof(Collider2D))]
+
+
+public abstract class DynamicStructure : MonoBehaviour, IInteractable
 {
-    [SerializeField]
-    protected bool isOpen = false;
+
+    [Header("Configuration")]
+    [SerializeField] private DynamicStructureData StructureData; 
+
+    [Header("Interaction")]
+    [Tooltip("Se TRUE, o jogador precisa apertar a tecla de interação (Ex.: E). Se FALSE, coleta ao encostar.")]
+    [SerializeField] private bool requiresExplicitInteraction = false;
+    public bool RequiresExplicitInteraction => requiresExplicitInteraction;
+
+
+    protected bool isActive = false;
     protected virtual void Start()
     {
         if (DynamicStructureManager.Instance != null)
@@ -12,26 +25,26 @@ public abstract class DynamicStructure : MonoBehaviour
         }
     }
 
-    public abstract void Interact();
+    public abstract void Interact(PlayerController player);
 
-    public virtual void Open()
+    public virtual void Activate()
     {
-        if (!isOpen)
+        if (!isActive)
         {
-            isOpen = true;
-            Debug.Log($"{gameObject.name} foi aberta.");
+            isActive = true;
+            Debug.Log($"{gameObject.name} foi ativado.");
         }
     }
-    public virtual void Close()
+    public virtual void Deactivate()
     {
-        if (isOpen)
+        if (isActive)
         {
-            isOpen = false;
-            Debug.Log($"{gameObject.name} foi fechada.");
+            isActive = false;
+            Debug.Log($"{gameObject.name} foi desativado.");
         }
     }
-    public bool IsOpen()
+    public bool IsActive()
     {
-        return isOpen;
+        return isActive;
     }
 }
