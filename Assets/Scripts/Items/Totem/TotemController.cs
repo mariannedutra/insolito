@@ -49,7 +49,7 @@ public class TotemController : MonoBehaviour, IInteractable
         }
         
         UpdateSprite();
-        gameObject.name = $"{totemType} Totem - {totemData.TotemName}";
+        gameObject.name = $"{totemType} Totem - {totemData.Name}";
     }
 
     // Se NÃO for necessária interação explícita, podemos manter o OnTriggerEnter2D
@@ -82,7 +82,7 @@ public class TotemController : MonoBehaviour, IInteractable
         // Dispara o evento quando coletado
         var eventData = new Dictionary<string, object>()
         {
-            {"nomeTotem", totemData.TotemName},
+            {"nomeTotem", totemData.Name},
             {"valorVerdade", totemType == TotemType.True}
         };
 

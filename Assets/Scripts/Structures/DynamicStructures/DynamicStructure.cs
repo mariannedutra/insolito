@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(SpriteRenderer))]
@@ -8,7 +9,7 @@ public abstract class DynamicStructure : MonoBehaviour, IInteractable
 {
 
     [Header("Configuration")]
-    [SerializeField] private DynamicStructureData StructureData; 
+    [SerializeField] private DynamicStructuresData structureData; 
 
     [Header("Interaction")]
     [Tooltip("Se TRUE, o jogador precisa apertar a tecla de interação (Ex.: E). Se FALSE, coleta ao encostar.")]
@@ -23,17 +24,38 @@ public abstract class DynamicStructure : MonoBehaviour, IInteractable
         {
             DynamicStructureManager.Instance.RegisterStructure(this);
         }
+        ConfigureStructure();
+    }
+
+    private void ConfigureStructure()
+    {
+        if (structureData == null)
+        {
+            Debug.LogError($"Missing DynamicStructureData in {gameObject.name}!", this);
+            return;
+        }
+        
+        // UpdateSprite();
+        gameObject.name = $"Estrutura {structureData.StructureType} - {structureData.Name}";
     }
 
     public abstract void Interact(PlayerController player);
 
     public virtual void Activate()
     {
-        if (!isActive)
+        if (isActive) return;
+        
+        isActive = true;
+
+        var eventData = new Dictionary<string, object>()
         {
-            isActive = true;
-            Debug.Log($"{gameObject.name} foi ativado.");
-        }
+            { "structureType", structureData.StructureType },
+            { "structureName", structureData.Name },
+            { "structureDescription", structureData.Description }
+        };
+
+        EventManager.TriggerEvent("DynamicStructureActivated", eventData);
+        
     }
     public virtual void Deactivate()
     {
