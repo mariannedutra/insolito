@@ -36,19 +36,19 @@ public class DynamicStructureManager : MonoBehaviour
 
     public List<DynamicStructure> GetDynamicStructures() => dynamicStructures;
 
-    public void OpenAllStructures()
+    public void ActivateAllStructures()
     {
         foreach (var ds in dynamicStructures)
         {
-            ds.Open();
+            ds.Activate();
         }
     }
 
-        public void CloseAllStructures()
+        public void DeactivateAllStructures()
     {
         foreach (var ds in dynamicStructures)
         {
-            ds.Close();
+            ds.Deactivate();
         }
     }
 

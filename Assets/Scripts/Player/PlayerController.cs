@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.UIElements;
 
 public class PlayerController : MonoBehaviour
 {
@@ -41,6 +42,8 @@ public class PlayerController : MonoBehaviour
         if (EventManager.Instance != null)
         {
             EventManager.StartListening("TotemCapturado", OnTotemCapturado);
+            EventManager.StartListening("ObjectEnteredFOV", OnObjectEnteredFOV);
+            EventManager.StartListening("ObjectExitedFOV", OnObjectExitedFOV);
         }
         else
         {
@@ -52,6 +55,8 @@ public class PlayerController : MonoBehaviour
     {
         Debug.Log("PlayerController OnEnable, Instance: " + (EventManager.Instance != null ? "not null" : "null"));
         EventManager.StopListening("TotemCapturado", OnTotemCapturado);
+        EventManager.StopListening("ObjectEnteredFOV", OnObjectEnteredFOV);
+        EventManager.StopListening("ObjectExitedFOV", OnObjectExitedFOV);
     }
 
     private void Update()
@@ -73,5 +78,18 @@ public class PlayerController : MonoBehaviour
 
         Debug.Log($"A Guerreira capturou o Totem {nomeTotem} ({valorTexto}).");
 
+    }
+
+    private void OnObjectEnteredFOV(Dictionary<string, object> data)
+    {
+        GameObject observedObj = data["observedObject"] as GameObject;
+        Vector3 objectPosition = observedObj.transform.position;
+        Debug.Log($"LOG: objeto {observedObj.name} entrou na visão do Player na posição {objectPosition}!");
+    }
+
+    private void OnObjectExitedFOV(Dictionary<string, object> data)
+    {
+        GameObject observedObj = data["observedObject"] as GameObject;
+        Debug.Log($"LOG: objeto {observedObj.name} saiu da visão!");
     }
 }

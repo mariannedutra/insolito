@@ -1,48 +1,59 @@
 using UnityEngine;
 
-public class AlavancaController : MonoBehaviour
+public class Alavanca : DynamicStructure
 {
-    public Sprite alavancaUpSprite;
-    public Sprite alavancaDownSprite;
-    private bool isAlavancaDown = false;
+    [Header("Sprites da Alavanca")]
+    // [SerializeField] private Sprite alavancaUpSprite;
+    // [SerializeField] private Sprite alavancaDownSprite;
+
     private SpriteRenderer sr;
 
-    void Start()
+    protected override void Start()
     {
+        base.Start();
         sr = GetComponent<SpriteRenderer>();
-        sr.sprite = alavancaUpSprite;
+        // UpdateVisual();
     }
 
-    public void AlavancaToggle()
+    public override void Interact(PlayerController player)
     {
-        isAlavancaDown = !isAlavancaDown;
-
-        if(isAlavancaDown)
+        if (IsActive())
         {
-            sr.sprite = alavancaDownSprite;
-            OnAlavancaActivated();
+            Deactivate();
         }
         else
         {
-            sr.sprite = alavancaUpSprite;
-            OnAlavancaDeactivated();
+            Activate();
         }
     }
 
-    public void OnMouseDown()
+    public override void Activate()
     {
-        AlavancaToggle();
-    }
-
-    private void OnAlavancaActivated()
-    {
+        base.Activate();
+        // UpdateVisual();
         transform.eulerAngles = new Vector2(0, 180);
-        Debug.Log("Lever activated. Execute your custom action here.");
+        Debug.Log("Alavanca ativada.");
     }
 
-    private void OnAlavancaDeactivated()
+    public override void Deactivate()
     {
+        base.Deactivate();
+        // UpdateVisual();
         transform.eulerAngles = new Vector2(0, 0);
-        Debug.Log("Lever deactivated. Execute your custom action here.");
+        Debug.Log("Alavanca desativada.");
+    }
+
+    // private void UpdateVisual()
+    // {
+    //     if (sr == null) sr = GetComponent<SpriteRenderer>();
+    //     sr.sprite = IsActive() ? alavancaDownSprite : alavancaUpSprite;
+    // }
+
+    private void OnMouseDown()
+    {
+        if (!RequiresExplicitInteraction)
+        {
+            Interact(null);
+        }
     }
 }
