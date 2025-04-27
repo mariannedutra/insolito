@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : Singleton<PlayerController>
 {
     [SerializeField] private float moveSpeed = 2f;
 
@@ -15,29 +15,19 @@ public class PlayerController : MonoBehaviour
         set { moveDirection = value; }
     }
 
-    private static PlayerController instance;
-
-    void Awake()
-    {
-        if (instance == null)
-        {
-            instance = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
+    protected override void Awake() {
+        base.Awake();
     }
 
     private void Start()
     {
         rigidBody = GetComponent<Rigidbody2D>();
-        Debug.Log("PlayerController Start called on " + gameObject.name);
+        // Debug.Log("PlayerController Start called on " + gameObject.name);
     }
 
     private void OnEnable()
     {
-        Debug.Log("PlayerController OnEnable called.", this);
+        // Debug.Log("PlayerController OnEnable called.", this);
         
         if (EventManager.Instance != null)
         {
@@ -53,7 +43,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnDisable()
     {
-        Debug.Log("PlayerController OnEnable, Instance: " + (EventManager.Instance != null ? "not null" : "null"));
+        // Debug.Log("PlayerController OnEnable, Instance: " + (EventManager.Instance != null ? "not null" : "null"));
         EventManager.StopListening("TotemCapturado", OnTotemCapturado);
         EventManager.StopListening("ObjectEnteredFOV", OnObjectEnteredFOV);
         EventManager.StopListening("ObjectExitedFOV", OnObjectExitedFOV);
@@ -72,12 +62,16 @@ public class PlayerController : MonoBehaviour
 
     private void OnTotemCapturado(Dictionary<string, object> eventData)
     {
-        string nomeTotem = eventData["nomeTotem"].ToString();
-        bool valorVerdade = (bool)eventData["valorVerdade"];
-        string valorTexto = valorVerdade ? "verdadeiro (Preto)" : "falso (Branco)";
+        var totemData  = eventData["totemData"] as TotemData;
+        bool valorTrue = (bool)eventData["valorVerdade"];
+        string nome    = eventData["nomeTotem"].ToString();
 
-        Debug.Log($"A Guerreira capturou o Totem {nomeTotem} ({valorTexto}).");
-
+        // Delegamos ao PlayerInventory
+        bool added = PlayerInventory.Instance.AddEntry(totemData, valorTrue);
+        if (added)
+            Debug.Log($"[PlayerController] Totem {nome} coletado e adicionado ao inventário.");
+        else
+            Debug.Log($"[PlayerController] Totem {nome} não foi adicionado (inventário cheio ou duplicado).");
     }
 
     private void OnObjectEnteredFOV(Dictionary<string, object> data)
