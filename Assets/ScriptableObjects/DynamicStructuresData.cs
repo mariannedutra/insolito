@@ -9,7 +9,7 @@ public class DynamicStructuresData : GameObjectData
         LogicPortal,
         Door,
         Lever,
-        Button
+        PressurePlate
     }
 
     [Header("Dynamic Structure Settings")]
