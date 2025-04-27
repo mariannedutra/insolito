@@ -7,13 +7,15 @@ public class InventoryUI : MonoBehaviour
     [Header("Slots da Hotbar (8 Images)")]
     [SerializeField] private List<Image> slotImages = new List<Image>();
 
+    [Header("Icones da Hotbar (8 Images)")]
+    [SerializeField] private List<Image> iconImages = new List<Image>();
+
     [Header("Cores")]
     [SerializeField] private Color emptyColor  = new Color(0.6f, 0.6f, 0.6f);
 
     [Header("Cores de Totens")]
-    [SerializeField] private Color trueColor  = Color.black;
-    [SerializeField] private Color falseColor = Color.white;
-
+    [SerializeField] private Color trueColor   = Color.black;
+    [SerializeField] private Color falseColor  = Color.white;
 
     private void Start()
     {
@@ -42,17 +44,22 @@ public class InventoryUI : MonoBehaviour
         {
             if (i < count)
             {
-                // Se o totem for “verdadeiro” pinta de preto, senão branco
+                // 1) pinta o fundo de acordo com true/false
                 slotImages[i].color = entries[i].IsTrue
                     ? trueColor
                     : falseColor;
+
+                // 2) mostra o ícone correto
+                iconImages[i].gameObject.SetActive(true);
+                iconImages[i].sprite = entries[i].Data.Icon;
+                // opcional: iconImages[i].preserveAspect = true;
             }
             else
             {
-                // Slot vazio
+                // slot vazio: mantém emptyColor e esconde ícone
                 slotImages[i].color = emptyColor;
+                iconImages[i].gameObject.SetActive(false);
             }
         }
     }
-
 }
