@@ -331,7 +331,7 @@ GameObject:
   - component: {fileID: 257986695}
   - component: {fileID: 257986696}
   m_Layer: 0
-  m_Name: PlayerInventoryManager
+  m_Name: PlayerInventory
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -364,7 +364,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08fff261d049cc24dbf2b52af0bc405a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxSlots: 6
+  maxSlots: 8
   allowDuplicates: 1
   inventory: []
 --- !u!1 &385563176
@@ -36862,6 +36862,7 @@ GameObject:
   - component: {fileID: 2037029509}
   - component: {fileID: 2037029508}
   - component: {fileID: 2037029507}
+  - component: {fileID: 2037029510}
   m_Layer: 5
   m_Name: HotbarPanel
   m_TagString: Untagged
@@ -36958,6 +36959,30 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2037029505}
   m_CullTransparentMesh: 1
+--- !u!114 &2037029510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2037029505}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1ec70d331d68ec43b1fb8eb69fcf796, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  slotImages:
+  - {fileID: 157836470}
+  - {fileID: 1814397174}
+  - {fileID: 1824780177}
+  - {fileID: 559559943}
+  - {fileID: 1725987095}
+  - {fileID: 696593529}
+  - {fileID: 1673908781}
+  - {fileID: 1985361267}
+  emptyColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  trueColor: {r: 0, g: 0, b: 0, a: 1}
+  falseColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!4 &2053763221 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9176524457878294432, guid: a29592a910694154db6ef199740b7f0a, type: 3}
@@ -37065,6 +37090,14 @@ PrefabInstance:
     - target: {fileID: 6587215446130578789, guid: b5e6b2f343ac6d941bff8f0793ea7d75, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8646984213633483585, guid: b5e6b2f343ac6d941bff8f0793ea7d75, type: 3}
+      propertyPath: fieldOfViewAngle
+      value: 359.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8646984213633483585, guid: b5e6b2f343ac6d941bff8f0793ea7d75, type: 3}
+      propertyPath: observationRadius
+      value: 4.18
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
