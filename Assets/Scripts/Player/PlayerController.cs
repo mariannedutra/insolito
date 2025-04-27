@@ -22,12 +22,12 @@ public class PlayerController : Singleton<PlayerController>
     private void Start()
     {
         rigidBody = GetComponent<Rigidbody2D>();
-        Debug.Log("PlayerController Start called on " + gameObject.name);
+        // Debug.Log("PlayerController Start called on " + gameObject.name);
     }
 
     private void OnEnable()
     {
-        Debug.Log("PlayerController OnEnable called.", this);
+        // Debug.Log("PlayerController OnEnable called.", this);
         
         if (EventManager.Instance != null)
         {
@@ -43,7 +43,7 @@ public class PlayerController : Singleton<PlayerController>
 
     private void OnDisable()
     {
-        Debug.Log("PlayerController OnEnable, Instance: " + (EventManager.Instance != null ? "not null" : "null"));
+        // Debug.Log("PlayerController OnEnable, Instance: " + (EventManager.Instance != null ? "not null" : "null"));
         EventManager.StopListening("TotemCapturado", OnTotemCapturado);
         EventManager.StopListening("ObjectEnteredFOV", OnObjectEnteredFOV);
         EventManager.StopListening("ObjectExitedFOV", OnObjectExitedFOV);

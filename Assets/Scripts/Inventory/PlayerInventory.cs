@@ -6,7 +6,7 @@ public class PlayerInventory : Singleton<PlayerInventory>
 {
     [Header("Configuração de Inventário")]
     [SerializeField]
-    private int maxSlots = 6;         // Limite de quantos totens o jogador pode carregar
+    private int maxSlots = 8;         // Limite de quantos totens o jogador pode carregar
 
     [SerializeField]
     private bool allowDuplicates = true;  // Permitir múltiplos do mesmo totem?
