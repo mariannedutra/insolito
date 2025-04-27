@@ -83,7 +83,8 @@ public class TotemController : MonoBehaviour, IInteractable
         var eventData = new Dictionary<string, object>()
         {
             {"nomeTotem", totemData.Name},
-            {"valorVerdade", totemType == TotemType.True}
+            {"valorVerdade", totemType == TotemType.True},
+            {"totemData", totemData}    // ScriptableObject completo
         };
 
         EventManager.TriggerEvent("TotemCapturado", eventData);

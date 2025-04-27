@@ -1,23 +1,12 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class DynamicStructureManager : MonoBehaviour
+public class DynamicStructureManager : Singleton<DynamicStructureManager>
 {
-    public static DynamicStructureManager Instance { get; private set; }
     private List<DynamicStructure> dynamicStructures = new List<DynamicStructure>();
 
-    private void Awake()
-    {
-        if (Instance == null)
-        {
-            Instance = this;
-            // Para que o gerenciador persista entre cenas:
-            DontDestroyOnLoad(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
+    protected override void Awake() {
+        base.Awake();
     }
     public void RegisterStructure(DynamicStructure ds)
     {
