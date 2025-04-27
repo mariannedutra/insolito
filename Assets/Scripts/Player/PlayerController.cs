@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : Singleton<PlayerController>
 {
     [SerializeField] private float moveSpeed = 2f;
 
@@ -15,18 +15,8 @@ public class PlayerController : MonoBehaviour
         set { moveDirection = value; }
     }
 
-    private static PlayerController instance;
-
-    void Awake()
-    {
-        if (instance == null)
-        {
-            instance = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
+    protected override void Awake() {
+        base.Awake();
     }
 
     private void Start()
