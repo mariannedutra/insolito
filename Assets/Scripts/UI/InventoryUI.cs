@@ -17,6 +17,22 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private Color trueColor   = Color.black;
     [SerializeField] private Color falseColor  = Color.white;
 
+    [Header("Seleção")]
+    [SerializeField] private Color outlineColor = Color.yellow; 
+    private int selectedSlot = -1;
+
+    private void Awake()
+    {
+        // Vincula clique de cada slot ao método SelectSlot(index)
+        for (int i = 0; i < slotImages.Count; i++)
+        {
+            int idx = i;
+            var btn = slotImages[i].GetComponent<Button>();
+            if (btn != null)
+                btn.onClick.AddListener(() => SelectSlot(idx));
+        }
+    }
+
     private void Start()
     {
         if (PlayerInventory.Instance == null)
@@ -35,31 +51,60 @@ public class InventoryUI : MonoBehaviour
             PlayerInventory.Instance.OnInventoryChanged -= UpdateUI;
     }
 
+    /// <summary>
+    /// Chamado ao clicar num slot
+    /// </summary>
+    public void SelectSlot(int index)
+    {
+        if (index < 0 || index >= slotImages.Count) return;
+        selectedSlot = index;
+        UpdateSelectionVisual();
+        // Aqui você pode notificar outra parte do jogo de qual slot está ativo
+    }
+
+    /// <summary>
+    /// Liga/desliga o Outline conforme selectedSlot
+    /// </summary>
+    private void UpdateSelectionVisual()
+    {
+        for (int i = 0; i < slotImages.Count; i++)
+        {
+            var outline = slotImages[i].GetComponent<Outline>();
+            if (outline != null)
+            {
+                outline.effectColor = outlineColor;
+                outline.enabled     = (i == selectedSlot);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Atualiza cores e ícones conforme inventário; também limpa seleção se necessário
+    /// </summary>
     private void UpdateUI()
     {
         var entries = PlayerInventory.Instance.GetAllEntries();
-        int count  = entries.Count;
+        int count   = entries.Count;
 
         for (int i = 0; i < slotImages.Count; i++)
         {
             if (i < count)
             {
-                // 1) pinta o fundo de acordo com true/false
-                slotImages[i].color = entries[i].IsTrue
-                    ? trueColor
-                    : falseColor;
-
-                // 2) mostra o ícone correto
+                slotImages[i].color    = entries[i].IsTrue ? trueColor : falseColor;
                 iconImages[i].gameObject.SetActive(true);
-                iconImages[i].sprite = entries[i].Data.Icon;
-                // opcional: iconImages[i].preserveAspect = true;
+                iconImages[i].sprite   = entries[i].Data.Icon;
             }
             else
             {
-                // slot vazio: mantém emptyColor e esconde ícone
-                slotImages[i].color = emptyColor;
+                slotImages[i].color    = emptyColor;
                 iconImages[i].gameObject.SetActive(false);
             }
         }
+
+        // Se a seleção apontar para um slot vazio, zera
+        if (selectedSlot >= count)
+            selectedSlot = -1;
+
+        UpdateSelectionVisual();
     }
 }
