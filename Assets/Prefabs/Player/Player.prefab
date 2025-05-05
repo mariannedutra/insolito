@@ -286,8 +286,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b74c330767ca9645be6e4e8912b1b33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  observationRadius: 7.63
-  fieldOfViewAngle: 360
+  observationRadius: 4.18
+  fieldOfViewAngle: 359.4
   observableLayer:
     serializedVersion: 2
     m_Bits: 4294967295
