@@ -63,15 +63,28 @@ public class PlayerController : Singleton<PlayerController>
     private void OnTotemCapturado(Dictionary<string, object> eventData)
     {
         var totemData  = eventData["totemData"] as TotemData;
-        bool valorTrue = (bool)eventData["valorVerdade"];
+        bool isTrueValue = (bool)eventData["valorTotem"];
         string nome    = eventData["nomeTotem"].ToString();
 
         // Delegamos ao PlayerInventory
-        bool added = PlayerInventory.Instance.AddEntry(totemData, valorTrue);
+        bool added = PlayerInventory.Instance.AddTotemEntry(totemData, isTrueValue);
         if (added)
             Debug.Log($"[PlayerController] Totem {nome} coletado e adicionado ao inventário.");
         else
             Debug.Log($"[PlayerController] Totem {nome} não foi adicionado (inventário cheio ou duplicado).");
+    }
+
+    private void OnItemCapturado(Dictionary<string, object> eventData)
+    {
+        var itemData  = eventData["itemData"] as ItemData;
+        string nome    = eventData["nomeItem"].ToString();
+
+        // Delegamos ao PlayerInventory
+        bool added = PlayerInventory.Instance.AddItemEntry(itemData);
+        if (added)
+            Debug.Log($"[PlayerController] Item {nome} coletado e adicionado ao inventário.");
+        else
+            Debug.Log($"[PlayerController] Item {nome} não foi adicionado (inventário cheio ou duplicado).");
     }
 
     private void OnObjectEnteredFOV(Dictionary<string, object> data)

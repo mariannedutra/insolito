@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gameObjectName: Coruja
   gameObjectSimpleDescription: Um totem no formato de coruja
+  iconSprite: {fileID: 7263380433804406651, guid: bf31caa28490ce44081e48510db7c985, type: 3}
+  itemType: 1
   trueTotemSprite: {fileID: 21300000, guid: cf05a168c860d174b9d92ba47f81496a, type: 3}
   falseTotemSprite: {fileID: 21300000, guid: ceabdf18937cc6547a2d7b1e08e9a736, type: 3}
-  iconSprite: {fileID: 7263380433804406651, guid: bf31caa28490ce44081e48510db7c985, type: 3}
