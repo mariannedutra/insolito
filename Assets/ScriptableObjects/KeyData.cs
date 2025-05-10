@@ -2,7 +2,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewKey", menuName = "Items/Key", order = 2)]
-public class KeyData : ItemData // Herda de ItemData
+public class KeyData : ItemData 
 {
     [Header("Configurações Específicas da Chave")]
     [SerializeField]

@@ -123,9 +123,6 @@ public class PlayerInventory : Singleton<PlayerInventory>
         return inventory.Any(e => e.itemDefinition == itemData);
     }
 
-    /// <summary>
-    /// Remove um totem específico (com seu estado lógico) do inventário.
-    /// </summary>
     public bool RemoveTotemEntry(TotemData totemData, bool isTrueValue) // MUDANÇA: Adaptado
     {
         if (totemData == null) return false;
@@ -144,10 +141,6 @@ public class PlayerInventory : Singleton<PlayerInventory>
         }
         return false;
     }
-
-    /// <summary>
-    /// Remove a primeira ocorrência de um item genérico do inventário.
-    /// </summary>
     public bool RemoveItemEntry(ItemData itemData) // NOVO: Para itens genéricos
     {
         if (itemData == null) return false;
@@ -167,17 +160,11 @@ public class PlayerInventory : Singleton<PlayerInventory>
         return false;
     }
 
-    /// <summary>
-    /// Retorna uma cópia somente leitura da lista de inventário.
-    /// </summary>
     public IReadOnlyList<InventoryEntry> GetAllEntries()
     {
         return inventory.AsReadOnly();
     }
 
-    /// <summary>
-    /// Limpa todo o inventário.
-    /// </summary>
     public void Clear()
     {
         inventory.Clear();
@@ -187,26 +174,16 @@ public class PlayerInventory : Singleton<PlayerInventory>
     }
 
     // --- Gerenciamento do Item Selecionado ---
-
-    /// <summary>
-    /// Atualiza o índice do slot da UI que está atualmente selecionado.
-    /// A UI deve chamar este método.
-    /// </summary>
-    /// <param name="uiIndex">O índice do slot na UI (0 a N-1), ou -1 se nada estiver selecionado.</param>
     public void UpdateSelectedUIIndex(int uiIndex) // NOVO (ou formalizado)
     {
-        // Valida se o uiIndex realmente corresponde a um item no inventário
         if (uiIndex >= 0 && uiIndex < inventory.Count)
         {
             currentSelectedUIIndex = uiIndex;
         }
         else
         {
-            currentSelectedUIIndex = -1; // Nenhum item válido selecionado
+            currentSelectedUIIndex = -1; 
         }
-        // Debug.Log($"PlayerInventory: Selected UI Index set to {currentSelectedUIIndex}");
-        // Você pode querer um evento aqui se outros sistemas precisarem reagir à MUDANÇA do item selecionado
-        // OnSelectedItemChanged?.Invoke(GetSelectedItem());
     }
 
     /// <summary>

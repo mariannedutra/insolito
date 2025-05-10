@@ -1,6 +1,5 @@
-// PortalDaNegacao.cs
 using UnityEngine;
-// using System.Collections.Generic; // Removido se EventManager não for usado aqui
+using System.Collections.Generic; // Removido se EventManager não for usado aqui
 
 public class PortalDaNegacao : MonoBehaviour, IInteractable
 {
@@ -64,13 +63,13 @@ public class PortalDaNegacao : MonoBehaviour, IInteractable
                     // Ex: if (audioSource != null && transformationSound != null) audioSource.PlayOneShot(transformationSound);
 
                     // Opcional: Disparar um evento específico do portal, se necessário para IA ou outros sistemas
-                    // var eventData = new Dictionary<string, object>()
-                    // {
-                    //     {"portalGameObject", this.gameObject},
-                    //     {"totemData", totemData},
-                    //     // O novo valor já foi atualizado no inventário, pode ser obtido se necessário
-                    // };
-                    // EventManager.TriggerEvent("PortalDaNegacao_TotemInvertido", eventData);
+                    var eventData = new Dictionary<string, object>()
+                    {
+                        {"portalGameObject", this.gameObject},
+                        {"totemData", totemData},
+                        // O novo valor já foi atualizado no inventário, pode ser obtido se necessário
+                    };
+                    EventManager.TriggerEvent("PortalDaNegacao_TotemInvertido", eventData);
                 }
                 else
                 {
