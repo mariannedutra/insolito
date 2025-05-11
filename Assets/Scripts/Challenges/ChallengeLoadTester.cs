@@ -1,0 +1,98 @@
+// ChallengeLoadTester.cs
+using UnityEngine;
+using System.Collections.Generic; // Para Dictionary
+
+public class ChallengeLoadTester : MonoBehaviour
+{
+    [Tooltip("Arraste o ScriptableObject LogicalChallengeData de teste aqui.")]
+    public LogicalChallengeData challengeToTest;
+
+    [Tooltip("Arraste o GameObject que tem o ActiveChallengeHandler aqui.")]
+
+    // Em ChallengeLoadTester.cs (modificação no Awake e remoção do campo challengeHandler)
+    // [Tooltip("Arraste o GameObject que tem o ActiveChallengeHandler aqui.")]
+    // public ActiveChallengeHandler challengeHandler; // REMOVA ESTE CAMPO
+
+    private ActiveChallengeHandler challengeHandlerInstance; // Para armazenar a referência
+
+    private void Awake()
+    {
+        challengeHandlerInstance = ActiveChallengeHandler.Instance; // ACESSA O SINGLETON
+
+        if (challengeHandlerInstance == null)
+        {
+            Debug.LogError("ChallengeLoadTester: ActiveChallengeHandler.Instance é nulo! Verifique se há um objeto com ActiveChallengeHandler na cena.", this);
+            enabled = false;
+        }
+        if (challengeToTest == null)
+        {
+            Debug.LogWarning("ChallengeLoadTester: Nenhum LogicalChallengeData atribuído para teste.", this);
+        }
+    }
+
+    // No Update, use challengeHandlerInstance em vez de challengeHandler
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.L))
+        {
+            if (challengeHandlerInstance != null && challengeToTest != null)
+            {
+                // ...
+                challengeHandlerInstance.LoadChallenge(challengeToTest);
+            }
+            // ...
+        }
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            if (challengeHandlerInstance != null)
+            {
+                // ...
+                challengeHandlerInstance.ClearCurrentChallenge();
+            }
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (EventManager.Instance != null)
+        {
+            EventManager.StartListening(ActiveChallengeHandler.ChallengeUIDataReadyEvent, OnChallengeUIDataReady);
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (EventManager.Instance != null)
+        {
+            EventManager.StopListening(ActiveChallengeHandler.ChallengeUIDataReadyEvent, OnChallengeUIDataReady);
+        }
+    }
+
+
+    private void OnChallengeUIDataReady(Dictionary<string, object> eventPayload)
+    {
+        Debug.Log("ChallengeLoadTester: Evento 'ChallengeUIDataReadyEvent' recebido!", this);
+
+        if (eventPayload.TryGetValue("challengeData", out object challengeObj) && challengeObj is LogicalChallengeData loadedChallenge)
+        {
+            Debug.Log($"ChallengeLoadTester: Desafio carregado no handler: {loadedChallenge.challengeName} (ID: {loadedChallenge.challengeID}) com {loadedChallenge.slots.Count} slots.", this);
+
+            if (eventPayload.TryGetValue("filledSlotsData", out object slotsObj) && slotsObj is List<InventoryEntry?> filledSlots)
+            {
+                Debug.Log($"ChallengeLoadTester: Estado inicial dos slots (deve estar vazio/nulo): {filledSlots.Count} slots.", this);
+                for (int i = 0; i < filledSlots.Count; i++)
+                {
+                    Debug.Log($"Slot {i}: {(filledSlots[i].HasValue ? filledSlots[i].Value.itemDefinition.Name : "VAZIO")}");
+                }
+            }
+        }
+        else if (challengeObj == null)
+        {
+             Debug.Log("ChallengeLoadTester: Desafio foi limpo (challengeData é null no evento).", this);
+        }
+        else
+        {
+             Debug.LogError("ChallengeLoadTester: Payload do evento 'ChallengeUIDataReadyEvent' não continha 'challengeData' válido ou 'filledSlotsData'.", this);
+        }
+    }
+}
