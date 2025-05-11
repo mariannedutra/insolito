@@ -160,10 +160,18 @@ public class PlayerInventory : Singleton<PlayerInventory>
         return false;
     }
 
+
+    /// <summary>
+    /// Retorna uma cópia somente leitura da lista de inventário.
+    /// </summary>
     public IReadOnlyList<InventoryEntry> GetAllEntries()
     {
         return inventory.AsReadOnly();
     }
+
+    /// <summary>
+    /// Limpa o inventário, removendo todos os itens.
+    /// </summary>
 
     public void Clear()
     {
@@ -172,6 +180,7 @@ public class PlayerInventory : Singleton<PlayerInventory>
         Debug.Log("PlayerInventory: Inventário limpo.");
         OnInventoryChanged?.Invoke();
     }
+
 
     // --- Gerenciamento do Item Selecionado ---
     public void UpdateSelectedUIIndex(int uiIndex) // NOVO (ou formalizado)
@@ -250,4 +259,87 @@ public class PlayerInventory : Singleton<PlayerInventory>
         // O item selecionado não é um totem ou seu estado é nulo
         return false;
     }
+
+    /// <summary>
+    /// Tenta consumir um uso do item atualmente selecionado no inventário.
+    /// Se for o último uso e o item for configurado para ser destruído, ele será removido.
+    /// </summary>
+    /// <param name="consumedItemEntry">Retorna os detalhes da InventoryEntry consumida (com usesRemaining atualizado, ou como era antes da remoção).</param>
+    /// <returns>True se um uso do item foi consumido com sucesso (mesmo que o item não seja removido), False caso contrário (nenhum item selecionado, sem usos, etc.).</returns>
+    public bool ConsumeSelectedItem(out InventoryEntry consumedItemEntry)
+    {
+        consumedItemEntry = default; // Valor padrão para o parâmetro out
+
+        if (currentSelectedUIIndex < 0 || currentSelectedUIIndex >= inventory.Count)
+        {
+            Debug.LogWarning("PlayerInventory.ConsumeSelectedItem: Nenhum item selecionado ou índice inválido.");
+            return false;
+        }
+
+        InventoryEntry entryToConsume = inventory[currentSelectedUIIndex]; // Obtém uma cópia da struct
+
+        if (entryToConsume.itemDefinition == null)
+        {
+            Debug.LogError("PlayerInventory.ConsumeSelectedItem: Item selecionado tem ItemDefinition nulo.", this);
+            return false; // Não deveria acontecer com a lógica de adição atual
+        }
+
+        // Verifica se o item tem usos finitos e se acabaram
+        if (entryToConsume.usesRemaining == 0) // Já sem usos (não int.MaxValue para infinito)
+        {
+            Debug.Log($"PlayerInventory.ConsumeSelectedItem: Item '{entryToConsume.itemDefinition.Name}' não tem mais usos restantes.");
+            // Se ele não tem usos e ainda está no inventário, algo está errado,
+            // ou ele não é 'destroyOnMaxUses' e simplesmente não pode mais ser usado.
+            // De qualquer forma, não pode ser "consumido" novamente.
+            consumedItemEntry = entryToConsume; // Retorna o estado atual
+            return false; 
+        }
+
+        // Se tem usos infinitos (int.MaxValue), não decrementa
+        if (entryToConsume.usesRemaining != int.MaxValue)
+        {
+            entryToConsume.usesRemaining--;
+        }
+
+        consumedItemEntry = entryToConsume; // Guarda o estado após o possível decremento para o out param
+
+        bool itemRemoved = false;
+
+        if (entryToConsume.usesRemaining <= 0 && entryToConsume.itemDefinition.DestroyOnMaxUses)
+        {
+            // Remove o item da lista se os usos acabaram e ele deve ser destruído
+            inventory.RemoveAt(currentSelectedUIIndex);
+            itemRemoved = true;
+            Debug.Log($"PlayerInventory.ConsumeSelectedItem: Item '{consumedItemEntry.itemDefinition.Name}' consumido totalmente e removido do inventário.");
+
+            // Se o item removido era o selecionado, precisamos atualizar a seleção
+            // A UI será atualizada pelo OnInventoryChanged, mas a seleção lógica precisa ser cuidada.
+            // Se o próximo item na lista for selecionado, ou o anterior, ou nada.
+            // Por simplicidade, vamos resetar a seleção. A UI pode ter uma lógica mais inteligente.
+            UpdateSelectedUIIndex(-1); // Reseta a seleção lógica
+        }
+        else
+        {
+            // Atualiza a entrada na lista com os usos restantes (structs precisam ser reatribuídas)
+            inventory[currentSelectedUIIndex] = entryToConsume;
+            Debug.Log($"PlayerInventory.ConsumeSelectedItem: Uso do item '{entryToConsume.itemDefinition.Name}' consumido. Usos restantes: {entryToConsume.usesRemaining}.");
+        }
+
+        OnInventoryChanged?.Invoke(); // Notifica a UI e outros sistemas
+        return true; // Um uso foi processado com sucesso
+    }
+
+    // Em PlayerInventory.cs (temporário para debug)
+    public ItemData testItem1_singleUse; // Arraste seu ItemData de uso único aqui no Inspector
+    public ItemData testItem2_multiUse; // Arraste seu ItemData de multi-uso
+    public ItemData testItem3_infiniteUse; // Arraste seu ItemData de uso infinito
+
+    // Chame este método de algum lugar, por exemplo, no Start do PlayerController ou de um script de teste
+    public void AddTestItems()
+    {
+        if (testItem1_singleUse != null) AddItemEntry(testItem1_singleUse);
+        if (testItem2_multiUse != null) AddItemEntry(testItem2_multiUse);
+        if (testItem3_infiniteUse != null) AddItemEntry(testItem3_infiniteUse);
+    }
 }
+

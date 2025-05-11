@@ -38183,6 +38183,9 @@ MonoBehaviour:
   maxSlots: 8
   allowDuplicates: 1
   inventory: []
+  testItem1_singleUse: {fileID: 0}
+  testItem2_multiUse: {fileID: 0}
+  testItem3_infiniteUse: {fileID: 0}
 --- !u!212 &709684530350599382
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -38256,6 +38259,7 @@ GameObject:
   - component: {fileID: 3035610993301864322}
   - component: {fileID: 3421680915110199397}
   - component: {fileID: 8646984214292821665}
+  - component: {fileID: 8646984214292821666}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -38871,6 +38875,18 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   observationConfig: {fileID: 11400000, guid: 8690ba0ddb82ffa4b9273f17552e892b, type: 2}
+--- !u!114 &8646984214292821666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 979036945376590941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f2e047022924f4d90e6dea83f14a5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &9169839248026146660
 GameObject:
   m_ObjectHideFlags: 0
