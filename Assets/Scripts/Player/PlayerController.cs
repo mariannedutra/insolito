@@ -31,7 +31,7 @@ public class PlayerController : Singleton<PlayerController>
         
         if (EventManager.Instance != null)
         {
-            EventManager.StartListening("TotemCapturado", OnTotemCapturado);
+            EventManager.StartListening("ItemColetado", OnItemColetado);
             EventManager.StartListening("ObjectEnteredFOV", OnObjectEnteredFOV);
             EventManager.StartListening("ObjectExitedFOV", OnObjectExitedFOV);
         }
@@ -44,7 +44,7 @@ public class PlayerController : Singleton<PlayerController>
     private void OnDisable()
     {
         // Debug.Log("PlayerController OnEnable, Instance: " + (EventManager.Instance != null ? "not null" : "null"));
-        EventManager.StopListening("TotemCapturado", OnTotemCapturado);
+        EventManager.StopListening("ItemColetado", OnItemColetado);
         EventManager.StopListening("ObjectEnteredFOV", OnObjectEnteredFOV);
         EventManager.StopListening("ObjectExitedFOV", OnObjectExitedFOV);
     }
@@ -60,18 +60,23 @@ public class PlayerController : Singleton<PlayerController>
         rigidBody.MovePosition(rigidBody.position + moveDirection * moveSpeed * Time.fixedDeltaTime);
     }
 
-    private void OnTotemCapturado(Dictionary<string, object> eventData)
+    private void OnItemColetado(Dictionary<string, object> eventData)
     {
-        var totemData  = eventData["totemData"] as TotemData;
-        bool valorTrue = (bool)eventData["valorVerdade"];
-        string nome    = eventData["nomeTotem"].ToString();
+        if (!eventData.TryGetValue("itemData", out object itemDataObject) || !(itemDataObject is ItemData collectedItemData))
+        {
+            Debug.LogError("[PlayerController] OnItemColetado: 'itemData' ausente ou inválido nos dados do evento.", this);
+            return;
+        }
 
-        // Delegamos ao PlayerInventory
-        bool added = PlayerInventory.Instance.AddEntry(totemData, valorTrue);
-        if (added)
-            Debug.Log($"[PlayerController] Totem {nome} coletado e adicionado ao inventário.");
-        else
-            Debug.Log($"[PlayerController] Totem {nome} não foi adicionado (inventário cheio ou duplicado).");
+        string logMessage = $"[PlayerController] Evento 'ItemColetado' recebido para o item: '{collectedItemData.Name}'.";
+        
+        if (collectedItemData is TotemData && eventData.TryGetValue("totemState", out object totemStateObject) && totemStateObject is bool totemStateValue)
+        {
+            logMessage += $" (Totem, Estado: {totemStateValue})";
+        }
+        
+        Debug.Log(logMessage + " O ItemController tratou a adição ao inventário.");
+
     }
 
     private void OnObjectEnteredFOV(Dictionary<string, object> data)

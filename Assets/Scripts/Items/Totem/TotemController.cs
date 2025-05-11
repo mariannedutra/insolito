@@ -1,100 +1,55 @@
 using UnityEngine;
-using System.Collections.Generic;
 
-[RequireComponent(typeof(SpriteRenderer))]
-[RequireComponent(typeof(Collider2D))]
-public class TotemController : MonoBehaviour, IInteractable
+public class TotemController : ItemController
 {
-    public enum TotemType { True, False }
-
-    [Header("Configuration")]
-    [SerializeField] private TotemType totemType;
-    [SerializeField] private TotemData totemData;
-
-    [Header("Interaction")]
-    [Tooltip("Se TRUE, o jogador precisa apertar a tecla de interação (Ex.: E). Se FALSE, coleta ao encostar.")]
-    [SerializeField] private bool requiresExplicitInteraction = false;
-
-    private SpriteRenderer spriteRenderer;
-    private Collider2D interactionCollider;
-    private bool isCollected;
-
-    // Implementação da interface IInteractable
-    public bool RequiresExplicitInteraction => requiresExplicitInteraction;
-
-    private void Awake()
+    [Header("Configuração Específica do Totem no Mundo")]
+    [Tooltip("Define o estado lógico (Verdadeiro/Falso) deste totem quando ele está no mundo.")]
+    [SerializeField] private bool isTrueInWorld = true;
+    private TotemData SpecificTotemData
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        interactionCollider = GetComponent<Collider2D>();
-        ValidateCollider();
-        ConfigureTotem();
+        get { return itemData as TotemData; }
     }
-
-    private void ValidateCollider()
+    protected override void ConfigureItemAppearance()
     {
-        // Garante que o Collider seja trigger, para evitar problemas de colisão.
-        if (!interactionCollider.isTrigger)
+        // Primeiro, valida se o itemData atribuído é realmente um TotemData.
+        if (SpecificTotemData == null)
         {
-            Debug.LogWarning($"Collider in {gameObject.name} should be set as trigger! Fixing...", this);
-            interactionCollider.isTrigger = true;
-        }
-    }
-
-    private void ConfigureTotem()
-    {
-        if (totemData == null)
-        {
-            Debug.LogError($"Missing TotemData in {gameObject.name}!", this);
+            if (itemData != null) // itemData foi atribuído, mas não é do tipo TotemData
+            {
+                Debug.LogError($"TotemController ('{gameObject.name}'): O ItemData atribuído ('{itemData.Name}') não é um TotemData. Por favor, atribua um ScriptableObject do tipo TotemData no campo 'Item Data'. Usando configuração de aparência base como fallback.", this);
+                base.ConfigureItemAppearance(); // Chama a configuração da classe base
+            }
+            else // Nenhum ItemData foi atribuído no Inspector
+            {
+                Debug.LogError($"TotemController ('{gameObject.name}'): Nenhum ItemData (esperado TotemData) atribuído no campo 'Item Data'! O totem não pode ser configurado corretamente.", this);
+                gameObject.name = "Totem_Sem_ItemData";
+                if (spriteRenderer != null) spriteRenderer.enabled = false;
+            }
             return;
         }
-        
-        UpdateSprite();
-        gameObject.name = $"{totemType} Totem - {totemData.Name}";
-    }
 
-    // Se NÃO for necessária interação explícita, podemos manter o OnTriggerEnter2D
-    // para auto-coletar quando o Player encostar.
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (!other.CompareTag("Player")) return;
-
-        if (!RequiresExplicitInteraction)
+        if (spriteRenderer != null)
         {
-            var playerController = other.GetComponent<PlayerController>();
-            Interact(playerController); 
+            spriteRenderer.sprite = isTrueInWorld ? SpecificTotemData.TrueSprite : SpecificTotemData.FalseSprite;
+
+            // Validação do sprite (opcional, mas útil para debug)
+            if (spriteRenderer.sprite == null)
+            {
+                Debug.LogWarning($"TotemController ('{gameObject.name}'): Sprite para o estado '{(isTrueInWorld ? "Verdadeiro" : "Falso")}' não está definido no TotemData '{SpecificTotemData.Name}'.", this);
+            }
         }
+
+        // Define o nome do GameObject para fácil identificação na hierarquia
+        gameObject.name = $"Totem_{(isTrueInWorld ? "V" : "F")}_{SpecificTotemData.Name}";
     }
 
-    // Método da interface IInteractable, chamado tanto automaticamente (OnTriggerEnter2D)
-    // quanto explicitamente (pela PlayerInteraction) caso RequiresExplicitInteraction = true
-    public void Interact(PlayerController player)
+    /// <summary>
+    /// Sobrescreve o método da classe base para fornecer o estado lógico (Verdadeiro/Falso)
+    /// deste totem específico no mundo. A lógica de coleta da classe base usará isso.
+    /// </summary>
+    /// <returns>O estado lógico (true ou false) do totem no mundo.</returns>
+    protected override bool GetTotemStateFromWorld()
     {
-        CollectTotem();
-    }
-
-    private void CollectTotem()
-    {
-        if (isCollected) return;
-
-        isCollected = true;
-        interactionCollider.enabled = false;
-
-        // Dispara o evento quando coletado
-        var eventData = new Dictionary<string, object>()
-        {
-            {"nomeTotem", totemData.Name},
-            {"valorVerdade", totemType == TotemType.True},
-            {"totemData", totemData}    // ScriptableObject completo
-        };
-
-        EventManager.TriggerEvent("TotemCapturado", eventData);
-        Destroy(gameObject);
-    }
-
-    private void UpdateSprite()
-    {
-        spriteRenderer.sprite = (totemType == TotemType.False) 
-            ? totemData.FalseSprite 
-            : totemData.TrueSprite;
+        return isTrueInWorld;
     }
 }
