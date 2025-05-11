@@ -19,6 +19,7 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
     public const string ChallengeSlotUpdatedEvent = "ChallengeSlotUpdated";
     public const string ChallengeAttemptResultEvent = "ChallengeAttemptResult";
     public const string ChallengeCompletedEvent = "ChallengeCompleted";
+    public const string PlayerAttemptPlaceItemEvent = "PlayerAttemptPlaceItemInChallengeSlot";
 
     protected override void Awake()
     {

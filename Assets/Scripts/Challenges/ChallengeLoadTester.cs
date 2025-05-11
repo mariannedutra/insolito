@@ -57,6 +57,7 @@ public class ChallengeLoadTester : MonoBehaviour
         if (EventManager.Instance != null)
         {
             EventManager.StartListening(ActiveChallengeHandler.ChallengeUIDataReadyEvent, OnChallengeUIDataReady);
+            EventManager.StartListening(ActiveChallengeHandler.PlayerAttemptPlaceItemEvent, OnPlayerAttemptPlaceItem);
         }
     }
 
@@ -65,6 +66,7 @@ public class ChallengeLoadTester : MonoBehaviour
         if (EventManager.Instance != null)
         {
             EventManager.StopListening(ActiveChallengeHandler.ChallengeUIDataReadyEvent, OnChallengeUIDataReady);
+            EventManager.StopListening(ActiveChallengeHandler.PlayerAttemptPlaceItemEvent, OnPlayerAttemptPlaceItem);
         }
     }
 
@@ -93,6 +95,23 @@ public class ChallengeLoadTester : MonoBehaviour
         else
         {
              Debug.LogError("ChallengeLoadTester: Payload do evento 'ChallengeUIDataReadyEvent' não continha 'challengeData' válido ou 'filledSlotsData'.", this);
+        }
+    }
+    // Novo método handler:
+    private void OnPlayerAttemptPlaceItem(Dictionary<string, object> payload)
+    {
+        Debug.Log("ChallengeLoadTester: Evento 'PlayerAttemptPlaceItemEvent' RECEBIDO!", this);
+        if (payload.TryGetValue("consumedItemEntry", out object entryObj) && entryObj is InventoryEntry consumedEntry)
+        {
+            Debug.Log($"ChallengeLoadTester: Item '{consumedEntry.itemDefinition.Name}' (Usos restantes: {consumedEntry.usesRemaining}) foi tentado no...");
+        }
+        if (payload.TryGetValue("targetSlotIndex", out object slotIdxObj) && slotIdxObj is int slotIndex)
+        {
+            Debug.Log($"ChallengeLoadTester: ...slot de índice {slotIndex}.");
+        }
+        if (payload.TryGetValue("challengeID", out object challengeIdObj) && challengeIdObj is string challengeId)
+        {
+            Debug.Log($"ChallengeLoadTester: ...para o desafio ID '{challengeId}'.");
         }
     }
 }
