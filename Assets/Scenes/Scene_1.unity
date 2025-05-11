@@ -1434,6 +1434,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7797951722979889701, guid: a29592a910694154db6ef199740b7f0a, type: 3}
+      propertyPath: itemData
+      value: 
+      objectReference: {fileID: 11400000, guid: 5a510a9536dd47a41b951b534aead788, type: 2}
+    - target: {fileID: 7797951722979889701, guid: a29592a910694154db6ef199740b7f0a, type: 3}
       propertyPath: totemData
       value: 
       objectReference: {fileID: 11400000, guid: 5a510a9536dd47a41b951b534aead788, type: 2}
@@ -1443,6 +1447,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7797951722979889701, guid: a29592a910694154db6ef199740b7f0a, type: 3}
       propertyPath: isTotemFalse
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7797951722979889701, guid: a29592a910694154db6ef199740b7f0a, type: 3}
+      propertyPath: isTrueInWorld
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7797951722979889701, guid: a29592a910694154db6ef199740b7f0a, type: 3}
@@ -2500,6 +2508,10 @@ PrefabInstance:
       propertyPath: m_WasSpriteAssigned
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7797951722979889701, guid: a29592a910694154db6ef199740b7f0a, type: 3}
+      propertyPath: itemData
+      value: 
+      objectReference: {fileID: 11400000, guid: 5a510a9536dd47a41b951b534aead788, type: 2}
     - target: {fileID: 7797951722979889701, guid: a29592a910694154db6ef199740b7f0a, type: 3}
       propertyPath: totemData
       value: 
