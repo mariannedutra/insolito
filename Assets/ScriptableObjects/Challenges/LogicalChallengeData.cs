@@ -17,9 +17,15 @@ public class LogicalChallengeData : ScriptableObject
     [Tooltip("Descrição ou fórmula a ser exibida no painel do desafio (ex: P → Q, P ⊢ Q).")]
     public string uiDescription = "Complete a fórmula.";
 
-    [Header("Configuração dos Slots do Desafio")]
-    [Tooltip("Lista ordenada dos 'espaços' que o jogador precisa preencher com itens/totens.")]
-    public List<ChallengeSlotData> slots = new List<ChallengeSlotData>();
+    [Header("Configuração dos Slots Interativos")]
+    [Tooltip("Define os slots que o JOGADOR precisa preencher. A ordem aqui é importante se 'playerSlotDataIndex' em FormulaDisplayElement se refere a estes.")]
+    public List<ChallengeSlotData> playerSlots = new List<ChallengeSlotData>(); // MUDANÇA: Renomeado de 'slots' para 'playerSlots' para clareza
+
+    // NOVO: Define a sequência completa de elementos visuais para a fórmula na UI
+    [Header("Configuração da Exibição da Fórmula na UI")]
+    [Tooltip("Define como a fórmula completa é exibida, misturando slots do jogador, ícones fixos e operadores.")]
+    public List<FormulaDisplayElement> formulaDisplaySequence = new List<FormulaDisplayElement>();
+
 
     [Header("Lógica de Solução")]
     [Tooltip("Referência ao ScriptableObject que define como este desafio é validado.")]

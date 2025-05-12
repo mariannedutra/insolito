@@ -1,7 +1,8 @@
 // ChallengeUISlot.cs
 using UnityEngine;
-using UnityEngine.UI; // Para Image
-using TMPro; // Descomente se estiver usando TextMeshPro
+using UnityEngine.UI;    // Para Image
+using System.Collections; // Para IEnumerator (Coroutines)
+using TMPro;             // Para TextMeshProUGUI
 
 public class ChallengeUISlot : MonoBehaviour
 {
@@ -10,20 +11,40 @@ public class ChallengeUISlot : MonoBehaviour
     [SerializeField] private Image itemIconImage;
 
     [Tooltip("Opcional: Imagem para exibir um ícone de placeholder quando o slot está vazio.")]
-    [SerializeField] private Image placeholderIconImage; // Pode ser a mesma Image que itemIconImage, apenas trocando o sprite
+    [SerializeField] private Image placeholderIconImage;
 
     [Tooltip("Opcional: Texto para exibir um identificador ou label do slot (ex: P, Q).")]
-    [SerializeField] private TextMeshProUGUI slotIdentifierText; // Use Text se não for TextMeshPro
-    // [SerializeField] private Text slotIdentifierText;
+    [SerializeField] private TextMeshProUGUI slotIdentifierText;
 
+    [Tooltip("Imagem de fundo deste slot, usada para feedback de cor (estado do totem, falha).")]
+    [SerializeField] private Image slotBackgroundFeedbackImage; // NOVO: Para cor de fundo e feedback
+
+    [Header("Configuração de Cores de Feedback")]
+    [SerializeField] private Color defaultBackgroundColor = Color.grey; // Cor quando um item não-totem está no slot, ou slot vazio sem placeholder
+    [SerializeField] private Color emptyWithPlaceholderColor = new Color(0.8f, 0.8f, 0.8f, 0.5f); // Cor quando placeholder é visível
+    [SerializeField] private Color trueTotemBackgroundColor = Color.black;
+    [SerializeField] private Color falseTotemBackgroundColor = Color.white;
+    [SerializeField] private Color failureFlashColor = Color.red;
+    [SerializeField] private float feedbackFlashDuration = 0.5f;
+
+    private Coroutine currentFeedbackCoroutine; // Para controlar a coroutine de piscar
+
+    private void Awake()
+    {
+        // Validações iniciais
+        if (itemIconImage == null) Debug.LogError($"ChallengeUISlot ('{gameObject.name}'): 'itemIconImage' não atribuído!", this);
+        if (slotBackgroundFeedbackImage == null) Debug.LogWarning($"ChallengeUISlot ('{gameObject.name}'): 'slotBackgroundFeedbackImage' não atribuído. Feedbacks de cor de fundo não funcionarão.", this);
+        // Placeholder e Identifier são opcionais
+    }
 
     /// <summary>
     /// Configura a aparência deste slot da UI com base nos dados do desafio e se já foi preenchido.
     /// </summary>
-    /// <param name="slotDefinition">Os dados que definem o que este slot espera.</param>
-    /// <param name="filledEntry">O InventoryEntry do item que preenche este slot, ou null se estiver vazio.</param>
     public void SetupSlot(ChallengeSlotData slotDefinition, InventoryEntry? filledEntry)
     {
+        // Para qualquer feedback anterior que ainda possa estar rodando
+        StopFeedbackCoroutine();
+
         // Configura o identificador do slot (se houver)
         if (slotIdentifierText != null)
         {
@@ -33,60 +54,115 @@ public class ChallengeUISlot : MonoBehaviour
 
         if (filledEntry.HasValue && filledEntry.Value.itemDefinition != null)
         {
-            // Slot está PREENCHIDO
+            // --- Slot está PREENCHIDO ---
             ItemData itemInSlot = filledEntry.Value.itemDefinition;
             if (itemIconImage != null)
             {
-                itemIconImage.sprite = itemInSlot.Icon; // Usa o ícone do ItemData
+                itemIconImage.sprite = itemInSlot.Icon;
                 itemIconImage.enabled = true;
-
-                // Se for um totem com estado, você pode querer tingir o ícone ou o fundo do slot
-                // Esta é uma personalização que pode ser adicionada depois.
-                // Por exemplo, se itemIconImage fosse o fundo:
-                // if (itemInSlot is TotemData totemData && filledEntry.Value.totem_IsTrue.HasValue) {
-                //    itemIconImage.color = filledEntry.Value.totem_IsTrue.Value ? Color.black : Color.white; // Exemplo
-                // } else {
-                //    itemIconImage.color = Color.grey; // Cor padrão para outros itens preenchidos
-                // }
             }
 
             if (placeholderIconImage != null)
             {
                 placeholderIconImage.gameObject.SetActive(false); // Esconde o placeholder
             }
+
+            // Configura a cor de fundo do slot
+            if (slotBackgroundFeedbackImage != null)
+            {
+                if (itemInSlot is TotemData && filledEntry.Value.totem_IsTrue.HasValue)
+                {
+                    slotBackgroundFeedbackImage.color = filledEntry.Value.totem_IsTrue.Value ? trueTotemBackgroundColor : falseTotemBackgroundColor;
+                }
+                else
+                {
+                    slotBackgroundFeedbackImage.color = defaultBackgroundColor; // Cor para itens genéricos preenchidos
+                }
+            }
         }
         else
         {
-            // Slot está VAZIO
+            // --- Slot está VAZIO ---
             if (itemIconImage != null)
             {
+                itemIconImage.sprite = null; // Limpa o sprite
                 itemIconImage.enabled = false; // Esconde o ícone do item
-                // itemIconImage.color = Color.clear; // Garante que o fundo fique limpo se for o mesmo Image
             }
 
+            bool placeholderVisible = false;
             if (placeholderIconImage != null)
             {
                 if (slotDefinition.uiPlaceholderIcon != null)
                 {
                     placeholderIconImage.sprite = slotDefinition.uiPlaceholderIcon;
                     placeholderIconImage.gameObject.SetActive(true);
+                    placeholderVisible = true;
                 }
                 else
                 {
-                    // Sem placeholder específico, pode esconder ou mostrar um genérico
                     placeholderIconImage.gameObject.SetActive(false);
                 }
+            }
+            
+            // Define a cor de fundo para slot vazio
+            if(slotBackgroundFeedbackImage != null)
+            {
+                slotBackgroundFeedbackImage.color = placeholderVisible ? emptyWithPlaceholderColor : defaultBackgroundColor;
             }
         }
     }
 
     /// <summary>
-    /// (A ser implementado depois) Mostra um feedback visual de falha neste slot.
+    /// Mostra um feedback visual de falha neste slot (ex: piscar a cor de fundo).
     /// </summary>
     public void ShowFailureFeedback()
     {
-        // Exemplo: Piscar a cor do fundo do slot para vermelho rapidamente
-        Debug.Log($"ChallengeUISlot '{gameObject.name}': Mostrar feedback de falha.");
-        // Implementar animação de piscar ou mudança de cor temporária
+        if (slotBackgroundFeedbackImage != null && gameObject.activeInHierarchy) // Só pisca se estiver ativo
+        {
+            Debug.Log($"ChallengeUISlot '{slotIdentifierText?.text ?? gameObject.name}': Feedback de FALHA ativado.");
+            StopFeedbackCoroutine(); // Para qualquer feedback anterior
+            currentFeedbackCoroutine = StartCoroutine(FlashBackgroundColor(failureFlashColor, feedbackFlashDuration));
+        }
+    }
+    
+    private void StopFeedbackCoroutine()
+    {
+        if (currentFeedbackCoroutine != null)
+        {
+            StopCoroutine(currentFeedbackCoroutine);
+            currentFeedbackCoroutine = null;
+            // Idealmente, resetar a cor para o estado normal aqui,
+            // mas SetupSlot já é chamado para redefinir a cor após falha e reset dos slots.
+        }
+    }
+
+    private IEnumerator FlashBackgroundColor(Color flashColor, float duration)
+    {
+        if (slotBackgroundFeedbackImage == null) yield break;
+
+        Color originalColor = slotBackgroundFeedbackImage.color; // Cor atual do fundo
+        float flashHalfDuration = duration / 2f;
+        if (flashHalfDuration <= 0) flashHalfDuration = 0.1f; // Evita divisão por zero ou duração inválida
+
+        // Fade para a cor do flash
+        float t = 0;
+        while (t < 1.0f)
+        {
+            t += Time.deltaTime / flashHalfDuration;
+            slotBackgroundFeedbackImage.color = Color.Lerp(originalColor, flashColor, t);
+            yield return null;
+        }
+        slotBackgroundFeedbackImage.color = flashColor;
+
+        // Fade de volta para a cor original
+        t = 0;
+        while (t < 1.0f)
+        {
+            t += Time.deltaTime / flashHalfDuration;
+            slotBackgroundFeedbackImage.color = Color.Lerp(flashColor, originalColor, t);
+            yield return null;
+        }
+        slotBackgroundFeedbackImage.color = originalColor;
+        currentFeedbackCoroutine = null; // Marca a coroutine como concluída
     }
 }

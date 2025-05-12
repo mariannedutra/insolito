@@ -59,7 +59,7 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
         }
         currentChallengeData = challengeToLoad;
         InitializeChallengeSlots();
-        Debug.Log($"ActiveChallengeHandler: Desafio '{currentChallengeData.challengeName}' (ID: {currentChallengeData.challengeID}) carregado com {currentChallengeData.slots.Count} slots.", this);
+        Debug.Log($"ActiveChallengeHandler: Desafio '{currentChallengeData.challengeName}' (ID: {currentChallengeData.challengeID}) carregado com {currentChallengeData.playerSlots.Count} slots.", this);
 
         var eventData = new Dictionary<string, object>
         {
@@ -74,12 +74,12 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
     /// </summary>
     private void InitializeChallengeSlots()
     {
-        if (currentChallengeData == null || currentChallengeData.slots == null)
+        if (currentChallengeData == null || currentChallengeData.playerSlots == null)
         {
             currentFilledSlots = new List<InventoryEntry?>();
             return;
         }
-        currentFilledSlots = Enumerable.Repeat<InventoryEntry?>(null, currentChallengeData.slots.Count).ToList();
+        currentFilledSlots = Enumerable.Repeat<InventoryEntry?>(null, currentChallengeData.playerSlots.Count).ToList();
     }
 
     public void ClearCurrentChallenge()
@@ -167,7 +167,7 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
 
         bool success = currentChallengeData.solutionRule.Evaluate(
             new List<InventoryEntry?>(currentFilledSlots), // Passa uma cópia para o avaliador
-            currentChallengeData.slots
+            currentChallengeData.playerSlots
         );
 
         var resultPayload = new Dictionary<string, object>

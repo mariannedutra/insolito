@@ -5,9 +5,9 @@ using System.Linq; // Para Count()
 [CreateAssetMenu(fileName = "NewOrderedExactMatchSolution", menuName = "Challenges/Solution Rules/Ordered Exact Match")]
 public class OrderedExactMatchSolution : LogicalSolutionRule
 {
-    public override bool Evaluate(List<InventoryEntry?> submittedItems, List<ChallengeSlotData> requiredSlots)
+    public override bool Evaluate(List<InventoryEntry?> submittedItems, List<ChallengeSlotData> playerSlots)
     {
-        if (submittedItems == null || requiredSlots == null)
+        if (submittedItems == null || playerSlots == null)
         {
             Debug.LogError("OrderedExactMatchSolution: Listas de itens submetidos ou slots requeridos são nulas.");
             return false;
@@ -15,24 +15,24 @@ public class OrderedExactMatchSolution : LogicalSolutionRule
 
         // Verifica se o número de itens submetidos corresponde ao número de slots requeridos
         // Para esta regra, todos os slots devem ser preenchidos.
-        if (submittedItems.Count(entry => entry.HasValue) != requiredSlots.Count || submittedItems.Any(entry => !entry.HasValue))
+        if (submittedItems.Count(entry => entry.HasValue) != playerSlots.Count || submittedItems.Any(entry => !entry.HasValue))
         {
             // Diferente número de itens preenchidos do que slots, ou algum slot obrigatório ficou nulo.
             Debug.Log("OrderedExactMatchSolution: Falha - Nem todos os slots foram preenchidos ou número incorreto de itens.");
             return false;
         }
-         // Se submittedItems puder ter tamanho diferente de requiredSlots e alguns slots puderem ser opcionais,
+         // Se submittedItems puder ter tamanho diferente de playerSlots e alguns slots puderem ser opcionais,
          // a lógica acima e o loop abaixo precisariam ser ajustados.
-         // Por agora, assumimos que submittedItems.Count == requiredSlots.Count.
-         if (submittedItems.Count != requiredSlots.Count) {
+         // Por agora, assumimos que submittedItems.Count == playerSlots.Count.
+         if (submittedItems.Count != playerSlots.Count) {
             Debug.LogWarning("OrderedExactMatchSolution: Contagem de itens submetidos não corresponde à contagem de slots requeridos. Isso pode indicar um problema na lógica de submissão.");
             return false;
          }
 
 
-        for (int i = 0; i < requiredSlots.Count; i++)
+        for (int i = 0; i < playerSlots.Count; i++)
         {
-            ChallengeSlotData requiredSlot = requiredSlots[i];
+            ChallengeSlotData requiredSlot = playerSlots[i];
             InventoryEntry? submittedEntryOpt = submittedItems[i];
 
             // Se um slot requerido não foi preenchido (não deveria acontecer com a checagem acima, mas por segurança)

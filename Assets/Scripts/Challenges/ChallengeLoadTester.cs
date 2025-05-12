@@ -83,7 +83,7 @@ public class ChallengeLoadTester : MonoBehaviour
 
         if (eventPayload.TryGetValue("challengeData", out object challengeObj) && challengeObj is LogicalChallengeData loadedChallenge)
         {
-            Debug.Log($"ChallengeLoadTester: Desafio carregado no handler: {loadedChallenge.challengeName} (ID: {loadedChallenge.challengeID}) com {loadedChallenge.slots.Count} slots.", this);
+            Debug.Log($"ChallengeLoadTester: Desafio carregado no handler: {loadedChallenge.challengeName} (ID: {loadedChallenge.challengeID}) com {loadedChallenge.playerSlots.Count} slots.", this);
 
             if (eventPayload.TryGetValue("filledSlotsData", out object slotsObj) && slotsObj is List<InventoryEntry?> filledSlots)
             {
