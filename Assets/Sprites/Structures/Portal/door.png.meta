@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 95db217eb05a29b4b9e97ff2412aa2f0
+guid: ed5b96bc1b5651345b8bc15fa0667d15
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 698811562295621257
-    second: OpenDoor_0
+      213: -7341407202210888751
+    second: door_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
