@@ -9,10 +9,6 @@ public class ChallengeLoadTester : MonoBehaviour
 
     [Tooltip("Arraste o GameObject que tem o ActiveChallengeHandler aqui.")]
 
-    // Em ChallengeLoadTester.cs (modificação no Awake e remoção do campo challengeHandler)
-    // [Tooltip("Arraste o GameObject que tem o ActiveChallengeHandler aqui.")]
-    // public ActiveChallengeHandler challengeHandler; // REMOVA ESTE CAMPO
-
     private ActiveChallengeHandler challengeHandlerInstance; // Para armazenar a referência
 
     private void Awake()
