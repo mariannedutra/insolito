@@ -94,10 +94,10 @@ MonoBehaviour:
   placeholderIconImage: {fileID: 0}
   slotIdentifierText: {fileID: 2999043265594288106}
   slotBackgroundFeedbackImage: {fileID: 6269820613682805301}
-  defaultBackgroundColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.36078432}
-  emptyWithPlaceholderColor: {r: 0.8, g: 0.8, b: 0.8, a: 0.5}
-  trueTotemBackgroundColor: {r: 0, g: 0, b: 0, a: 1}
-  falseTotemBackgroundColor: {r: 1, g: 1, b: 1, a: 1}
+  defaultBackgroundColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.21960784}
+  emptyWithPlaceholderColor: {r: 0.8, g: 0.8, b: 0.8, a: 0.24705882}
+  trueTotemBackgroundColor: {r: 0, g: 0, b: 0, a: 0}
+  falseTotemBackgroundColor: {r: 1, g: 1, b: 1, a: 0}
   failureFlashColor: {r: 1, g: 0, b: 0, a: 1}
   feedbackFlashDuration: 0.5
 --- !u!1 &6609680521476041146
