@@ -58,6 +58,9 @@ public class ChallengeLoadTester : MonoBehaviour
         {
             EventManager.StartListening(ActiveChallengeHandler.ChallengeUIDataReadyEvent, OnChallengeUIDataReady);
             EventManager.StartListening(ActiveChallengeHandler.PlayerAttemptPlaceItemEvent, OnPlayerAttemptPlaceItem);
+            EventManager.StartListening(ActiveChallengeHandler.ChallengeSlotUpdatedEvent, OnChallengeSlotUpdated);
+            EventManager.StartListening(ActiveChallengeHandler.ChallengeAttemptResultEvent, OnChallengeAttemptResult);
+            EventManager.StartListening(ActiveChallengeHandler.ChallengeCompletedEvent, OnChallengeCompleted);
         }
     }
 
@@ -67,6 +70,9 @@ public class ChallengeLoadTester : MonoBehaviour
         {
             EventManager.StopListening(ActiveChallengeHandler.ChallengeUIDataReadyEvent, OnChallengeUIDataReady);
             EventManager.StopListening(ActiveChallengeHandler.PlayerAttemptPlaceItemEvent, OnPlayerAttemptPlaceItem);
+            EventManager.StopListening(ActiveChallengeHandler.ChallengeSlotUpdatedEvent, OnChallengeSlotUpdated);
+            EventManager.StopListening(ActiveChallengeHandler.ChallengeAttemptResultEvent, OnChallengeAttemptResult);
+            EventManager.StopListening(ActiveChallengeHandler.ChallengeCompletedEvent, OnChallengeCompleted);
         }
     }
 
@@ -113,5 +119,31 @@ public class ChallengeLoadTester : MonoBehaviour
         {
             Debug.Log($"ChallengeLoadTester: ...para o desafio ID '{challengeId}'.");
         }
+    }
+
+    private void OnChallengeSlotUpdated(Dictionary<string, object> payload)
+    {
+        int slotIndex = (int)payload["slotIndex"];
+        InventoryEntry itemEntry = (InventoryEntry)payload["itemEntry"];
+        Debug.Log($"ChallengeLoadTester: Evento ChallengeSlotUpdated - Slot {slotIndex} atualizado com item '{itemEntry.itemDefinition.Name}'.", this);
+    }
+
+    private void OnChallengeAttemptResult(Dictionary<string, object> payload)
+    {
+        bool success = (bool)payload["wasSuccessful"];
+        LogicalChallengeData challenge = payload["challengeData"] as LogicalChallengeData;
+        Debug.Log($"ChallengeLoadTester: Evento ChallengeAttemptResult - Desafio '{challenge.challengeName}' Tentativa: {(success ? "SUCESSO" : "FALHA")}.", this);
+
+        if (!success && payload.ContainsKey("submittedItems"))
+        {
+            List<InventoryEntry?> itemsToReturn = payload["submittedItems"] as List<InventoryEntry?>;
+            Debug.Log($"ChallengeLoadTester: Itens a serem devolvidos (se configurado no portal): {itemsToReturn?.Count ?? 0} itens.", this);
+        }
+    }
+
+    private void OnChallengeCompleted(Dictionary<string, object> payload)
+    {
+        LogicalChallengeData challenge = payload["challengeData"] as LogicalChallengeData;
+        Debug.Log($"ChallengeLoadTester: Evento ChallengeCompleted - Desafio '{challenge.challengeName}' FOI CONCLUÍDO COM SUCESSO!", this);
     }
 }

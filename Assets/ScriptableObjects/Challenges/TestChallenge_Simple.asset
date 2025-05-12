@@ -14,14 +14,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   challengeID: TEST001
   challengeName: Desafio de Teste Simples
-  uiDescription: Coloque o Totem da Coruja Verdadeiro aqui.
+  uiDescription: Coruja Verdadeira E Coruja Falsa
   slots:
-  - slotIdentifier: "Slot \xDAnico"
+  - slotIdentifier: Slot 1
     expectedItemType: 1
     expectedSpecificItem: {fileID: 11400000, guid: 5a510a9536dd47a41b951b534aead788, type: 2}
     expectedTotemStateIsTruly: 1
     requireSpecificTotemState: 1
-    uiPlaceholderIcon: {fileID: 7263380433804406651, guid: bf31caa28490ce44081e48510db7c985, type: 3}
+    uiPlaceholderIcon: {fileID: 0}
+  - slotIdentifier: Slot 2
+    expectedItemType: 1
+    expectedSpecificItem: {fileID: 11400000, guid: 5a510a9536dd47a41b951b534aead788, type: 2}
+    expectedTotemStateIsTruly: 0
+    requireSpecificTotemState: 1
+    uiPlaceholderIcon: {fileID: 0}
   solutionRule: {fileID: 11400000, guid: fcc38cab175b61844b2f5d2e71628201, type: 2}
   rewardsOnSuccess: []
   returnItemsOnFail: 1

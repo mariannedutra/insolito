@@ -303,13 +303,11 @@ public class PlayerInventory : Singleton<PlayerInventory>
 
         consumedItemEntry = entryToConsume; // Guarda o estado após o possível decremento para o out param
 
-        bool itemRemoved = false;
 
         if (entryToConsume.usesRemaining <= 0 && entryToConsume.itemDefinition.DestroyOnMaxUses)
         {
             // Remove o item da lista se os usos acabaram e ele deve ser destruído
             inventory.RemoveAt(currentSelectedUIIndex);
-            itemRemoved = true;
             Debug.Log($"PlayerInventory.ConsumeSelectedItem: Item '{consumedItemEntry.itemDefinition.Name}' consumido totalmente e removido do inventário.");
 
             // Se o item removido era o selecionado, precisamos atualizar a seleção
@@ -327,6 +325,32 @@ public class PlayerInventory : Singleton<PlayerInventory>
 
         OnInventoryChanged?.Invoke(); // Notifica a UI e outros sistemas
         return true; // Um uso foi processado com sucesso
+    }
+
+    public bool ForceAddItem(InventoryEntry entryToAdd)
+    {
+        // Este método tenta adicionar uma InventoryEntry diretamente.
+        // Pode precisar adaptar a lógica de AddTotemEntry/AddItemEntry ou criar uma nova.
+        // Por simplicidade, vamos tentar chamar os métodos existentes.
+        // Cuidado: usesRemaining em entryToAdd pode já estar decrementado.
+        // A lógica ideal seria restaurar o item como ele era ANTES do consumo.
+        // Para isso, ConsumeSelectedItem deveria retornar o estado *antes* do consumo se a ideia é uma devolução perfeita.
+        // Por ora, vamos adicionar o que foi passado:
+
+        Debug.LogWarning($"PlayerInventory.ForceAddItem: Tentando adicionar item '{entryToAdd.itemDefinition.Name}' de volta. Usos restantes: {entryToAdd.usesRemaining}. Este método pode precisar de refinamento para restaurar o estado original do item.");
+
+        if (entryToAdd.itemDefinition is TotemData td && entryToAdd.totem_IsTrue.HasValue)
+        {
+            // Se o AddTotemEntry não considerar usesRemaining, esta adição pode resetar os usos.
+            // Idealmente, AddTotemEntry poderia ter um parâmetro opcional para usesRemaining.
+            return AddTotemEntry(td, entryToAdd.totem_IsTrue.Value);
+        }
+        else if (entryToAdd.itemDefinition != null)
+        {
+            return AddItemEntry(entryToAdd.itemDefinition);
+            // Similarmente, AddItemEntry pode não considerar usesRemaining de uma entrada existente.
+        }
+        return false;
     }
 
     // Em PlayerInventory.cs (temporário para debug)
