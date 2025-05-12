@@ -38557,11 +38557,8 @@ MonoBehaviour:
   - {fileID: 1774972257}
   - {fileID: 279799686}
   - {fileID: 724655665}
-  emptySlotColor: {r: 0.7584905, g: 0.7584905, b: 0.7584905, a: 0.5}
-  defaultItemColor: {r: 0.554717, g: 0.554717, b: 0.554717, a: 1}
-  trueTotemColor: {r: 0.22264141, g: 0.22264141, b: 0.22264141, a: 1}
-  falseTotemColor: {r: 1, g: 1, b: 1, a: 1}
-  selectionOutlineColor: {r: 0.15319847, g: 0, b: 0.4245283, a: 1}
+  universalSlotBackgroundColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
+  selectionOutlineColor: {r: 0.0066193645, g: 0.005028492, b: 0.009433985, a: 0.6431373}
 --- !u!4 &2053763221 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9176524457878294432, guid: a29592a910694154db6ef199740b7f0a, type: 3}
