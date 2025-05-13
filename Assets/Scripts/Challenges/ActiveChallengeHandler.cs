@@ -189,8 +189,8 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
                     if (reward != null) reward.GrantReward(PlayerController.Instance); // Supondo que PlayerController seja Singleton
                 }
             }
+            ClearCurrentChallenge();
             TriggerEventIfPossible(ChallengeCompletedEvent, new Dictionary<string, object> { { "challengeData", currentChallengeData } });
-            ClearCurrentChallenge(); // Limpa para possivelmente carregar o próximo
         }
         else
         {
