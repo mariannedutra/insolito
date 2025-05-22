@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecb885005129678449022325774fa2c1, type: 3}
+  m_Name: TotemFantasma
+  m_EditorClassIdentifier: 
+  gameObjectName: Fantasma
+  gameObjectSimpleDescription: Um totem no formato de um fantasminha
+  iconSprite: {fileID: 21300000, guid: 177d29774a194254bb3857814bc070c3, type: 3}
+  itemType: 1
+  maxUses: 1
+  destroyOnMaxUses: 1
+  trueTotemSprite: {fileID: 21300000, guid: c6107cc32b8a55349be0f7c56c792c6e, type: 3}
+  falseTotemSprite: {fileID: 21300000, guid: 3cd4ab98b49c0384b91a03b09eeb85f5, type: 3}
+  uiIcon_FalseState: {fileID: 21300000, guid: 9fb2613f4ccb78147989dd52757b857a, type: 3}
+  uiIcon_TrueState: {fileID: 21300000, guid: f5c04fda47fae2c48abbe9574af9088d, type: 3}
