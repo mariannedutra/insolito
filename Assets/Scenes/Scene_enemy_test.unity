@@ -38280,15 +38280,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1ec70d331d68ec43b1fb8eb69fcf796, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  slotImages:
-  - {fileID: 1206488828}
-  - {fileID: 654121969}
-  - {fileID: 36983545}
-  - {fileID: 787219134}
-  - {fileID: 198236876}
-  - {fileID: 662502202}
-  - {fileID: 497482195}
-  - {fileID: 157836470}
+  slotBackgroundImages: []
   iconImages:
   - {fileID: 1519304618}
   - {fileID: 42732380}
@@ -38298,10 +38290,8 @@ MonoBehaviour:
   - {fileID: 1774972257}
   - {fileID: 279799686}
   - {fileID: 724655665}
-  emptyColor: {r: 0.40784317, g: 0.40784317, b: 0.40784317, a: 1}
-  trueColor: {r: 0.49400988, g: 0.7830189, b: 0.4764596, a: 1}
-  falseColor: {r: 0.6603774, g: 0.26477396, b: 0.26477396, a: 1}
-  outlineColor: {r: 0.8773585, g: 0.8773585, b: 0.8773585, a: 1}
+  universalSlotBackgroundColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
+  selectionOutlineColor: {r: 0.15, g: 0, b: 0.4, a: 1}
 --- !u!4 &2053763221 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9176524457878294432, guid: a29592a910694154db6ef199740b7f0a, type: 3}
@@ -38532,6 +38522,9 @@ MonoBehaviour:
   maxSlots: 8
   allowDuplicates: 1
   inventory: []
+  testItem1_singleUse: {fileID: 0}
+  testItem2_multiUse: {fileID: 0}
+  testItem3_infiniteUse: {fileID: 0}
 --- !u!212 &709684530350599382
 SpriteRenderer:
   m_ObjectHideFlags: 0
