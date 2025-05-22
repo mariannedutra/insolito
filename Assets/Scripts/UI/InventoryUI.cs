@@ -7,18 +7,17 @@ public class InventoryUI : MonoBehaviour
 {
     [Header("Referências da UI")]
     [Tooltip("Lista das Imagens que representam os fundos dos slots na hotbar.")]
-    [SerializeField] private List<Image> slotBackgroundImages = new List<Image>(); // MUDANÇA: Renomeado para clareza
+    [SerializeField] private List<Image> slotBackgroundImages = new List<Image>();
 
     [Tooltip("Lista das Imagens que exibem os ícones dos itens na hotbar.")]
     [SerializeField] private List<Image> iconImages = new List<Image>();
 
-    [Header("Configuração de Cores")]
-    [SerializeField] private Color emptySlotColor = new Color(0.6f, 0.6f, 0.6f, 0.5f); // Cor para slots vazios
-    [SerializeField] private Color defaultItemColor = new Color(0.8f, 0.8f, 0.8f, 1f); // NOVO: Cor para itens genéricos (não-totens)
+    // <--- MUDANÇA: Removidas trueTotemColor, falseTotemColor e defaultItemColor.
+    //               emptySlotColor será substituída pela nova cor de fundo padrão.
 
-    [Header("Cores Específicas de Totens")]
-    [SerializeField] private Color trueTotemColor = Color.gray;
-    [SerializeField] private Color falseTotemColor = Color.white;
+    [Header("Configuração de Cores")]
+    [Tooltip("Cor de fundo padrão para todos os slots, preenchidos ou vazios.")] // <--- NOVO: Descrição atualizada
+    [SerializeField] private Color universalSlotBackgroundColor = new Color(0.5f, 0.5f, 0.5f, 0.5f); // <--- NOVO: Cor padrão cinza translúcida
 
     [Header("Configuração de Seleção")]
     [SerializeField] private Color selectionOutlineColor = new Color(0.15f, 0f, 0.4f, 1f);
@@ -27,7 +26,6 @@ public class InventoryUI : MonoBehaviour
     private void Awake()
     {
         // Vincula o clique de cada slot ao método SelectSlotVisual(index)
-        // Usamos slotBackgroundImages como referência para os botões
         for (int i = 0; i < slotBackgroundImages.Count; i++)
         {
             int visualIndex = i; // Captura o índice para a closure do lambda
@@ -42,8 +40,11 @@ public class InventoryUI : MonoBehaviour
             {
                 iconImages[i].gameObject.SetActive(false);
             }
+
+            // <--- MUDANÇA: Define a cor de fundo padrão para todos os slots no Awake.
+            // Isso garante que mesmo antes do primeiro RefreshInventoryDisplay, eles tenham a cor correta.
+            slotBackgroundImages[i].color = universalSlotBackgroundColor;
         }
-        // Garante que todos os Outlines comecem desabilitados
         UpdateSelectionVisuals();
     }
 
@@ -52,12 +53,12 @@ public class InventoryUI : MonoBehaviour
         if (PlayerInventory.Instance == null)
         {
             Debug.LogError("InventoryUI: PlayerInventory.Instance é nulo! A UI não será atualizada.");
-            enabled = false; // Desabilita o script se não houver inventário
+            enabled = false;
             return;
         }
 
         PlayerInventory.Instance.OnInventoryChanged += RefreshInventoryDisplay;
-        RefreshInventoryDisplay(); // Atualiza a UI no início
+        RefreshInventoryDisplay();
     }
 
     private void OnDestroy()
@@ -68,10 +69,6 @@ public class InventoryUI : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Chamado quando um slot visual na UI é clicado.
-    /// </summary>
-    /// <param name="visualIndex">O índice do slot na UI (0 a N-1).</param>
     public void SelectSlotVisual(int visualIndex)
     {
         if (visualIndex < 0 || visualIndex >= slotBackgroundImages.Count) return;
@@ -79,11 +76,8 @@ public class InventoryUI : MonoBehaviour
         currentSelectedVisualSlot = visualIndex;
         UpdateSelectionVisuals();
 
-        // Notifica o PlayerInventory sobre o slot da UI selecionado.
-        // PlayerInventory irá internamente verificar se este slot corresponde a um item real.
         if (PlayerInventory.Instance != null)
         {
-            // Verifica se o slot clicado realmente contém um item no inventário
             var entries = PlayerInventory.Instance.GetAllEntries();
             if (visualIndex < entries.Count)
             {
@@ -91,38 +85,25 @@ public class InventoryUI : MonoBehaviour
             }
             else
             {
-                // O slot clicado está visualmente presente, mas não corresponde a um item no inventário (está vazio)
                 PlayerInventory.Instance.UpdateSelectedUIIndex(-1);
             }
         }
-         // Debug.Log($"InventoryUI: Slot visual {visualIndex} selecionado.");
     }
 
-    /// <summary>
-    /// Atualiza a aparência dos outlines de seleção nos slots da UI.
-    /// </summary>
     private void UpdateSelectionVisuals()
     {
         for (int i = 0; i < slotBackgroundImages.Count; i++)
         {
-            // Tenta obter o componente Outline. Adiciona se não existir e for configurável.
             Outline outline = slotBackgroundImages[i].GetComponent<Outline>();
             if (outline == null) {
-                 // Para que o outline funcione, geralmente é adicionado via editor.
-                 // Se quiser adicionar via código, precisaria configurar effectDistance também.
-                 // Debug.LogWarning($"Slot {i} não possui componente Outline.", slotBackgroundImages[i]);
-                 continue;
+                continue;
             }
-
             outline.effectColor = selectionOutlineColor;
             outline.enabled = (i == currentSelectedVisualSlot);
         }
     }
 
-    /// <summary>
-    /// Atualiza toda a exibição da UI do inventário com base nos dados do PlayerInventory.
-    /// </summary>
-    private void RefreshInventoryDisplay() // MUDANÇA: Renomeado de UpdateUI para clareza de propósito
+    private void RefreshInventoryDisplay()
     {
         if (PlayerInventory.Instance == null) return;
 
@@ -131,56 +112,82 @@ public class InventoryUI : MonoBehaviour
 
         for (int i = 0; i < slotBackgroundImages.Count; i++)
         {
-            Image slotBG = slotBackgroundImages[i]; // Fundo do slot
-            Image iconImg = (i < iconImages.Count) ? iconImages[i] : null; // Ícone do item
+            Image slotBG = slotBackgroundImages[i];
+            Image iconImg = (i < iconImages.Count) ? iconImages[i] : null;
+
+            // <--- MUDANÇA: Define a cor de fundo padrão para todos os slots.
+            // Esta linha é redundante se já feito no Awake e a cor não mudar dinamicamente,
+            // mas mantê-la aqui garante consistência caso algo externo altere a cor.
+            slotBG.color = universalSlotBackgroundColor;
 
             if (i < itemCount) // Se este slot da UI corresponde a um item no inventário
             {
                 InventoryEntry currentEntry = entries[i];
-                if (currentEntry.itemDefinition == null) // Segurança extra
+                if (currentEntry.itemDefinition == null)
                 {
-                    slotBG.color = emptySlotColor;
+                    // <--- MUDANÇA: Não é mais necessário mudar a cor de fundo para emptySlotColor aqui.
+                    // A cor de fundo já é universalSlotBackgroundColor.
                     if (iconImg != null) iconImg.gameObject.SetActive(false);
                     continue;
                 }
 
-                // Configura o ícone do item
                 if (iconImg != null)
                 {
                     iconImg.gameObject.SetActive(true);
-                    iconImg.sprite = currentEntry.itemDefinition.Icon; // MUDANÇA: Usa o Icon do ItemData
-                    iconImg.color = Color.white; // Garante que o ícone não seja tingido pela cor de fundo, a menos que desejado
-                }
+                    iconImg.color = Color.white; // Garante que o ícone não seja tingido
 
-                // Configura a cor de fundo do slot
-                if (currentEntry.itemDefinition is TotemData && currentEntry.totem_IsTrue.HasValue)
-                {
-                    slotBG.color = currentEntry.totem_IsTrue.Value ? trueTotemColor : falseTotemColor;
+                    // <--- MUDANÇA: Lógica para definir o sprite do ícone
+                    if (currentEntry.itemDefinition is TotemData totemData && currentEntry.totem_IsTrue.HasValue)
+                    {
+                        // É um Totem com estado definido
+                        bool state = currentEntry.totem_IsTrue.Value;
+                        Sprite totemSprite = state ? totemData.UiIcon_TrueState : totemData.UiIcon_FalseState;
+
+                        if (totemSprite != null)
+                        {
+                            iconImg.sprite = totemSprite;
+                        }
+                        else
+                        {
+                            // Fallback: Se o sprite específico do estado não existir, usar o ícone genérico do totem
+                            // ou mostrar um placeholder/aviso. Por ora, usaremos o ícone genérico.
+                            Debug.LogWarning($"InventoryUI: Totem '{totemData.name}' (Estado: {state}) não possui UiIcon atribuído. Usando ícone padrão.");
+                            iconImg.sprite = totemData.Icon; // Ou null, se preferir que nada apareça
+                        }
+                    }
+                    else
+                    {
+                        // Item genérico ou Totem sem estado definido (usa o ícone padrão do ItemDefinition)
+                        iconImg.sprite = currentEntry.itemDefinition.Icon;
+                    }
+
+                    // Se, após todas as tentativas, o sprite ainda for nulo, desative o ícone.
+                    if (iconImg.sprite == null)
+                    {
+                        Debug.LogWarning($"InventoryUI: Ícone final para o item '{currentEntry.itemDefinition.name}' (Slot {i}) é NULO. Desativando imagem do ícone.");
+                        iconImg.gameObject.SetActive(false);
+                    }
                 }
-                else // Item genérico ou totem com estado indefinido (que não deveria ocorrer)
-                {
-                    slotBG.color = defaultItemColor; // MUDANÇA: Usa a nova cor padrão para itens
-                }
+                // <--- MUDANÇA: Bloco de configuração da cor de fundo do slot foi removido daqui,
+                // pois a cor de fundo é agora universal e definida no início do loop.
             }
             else // Este slot da UI está além da quantidade de itens no inventário (slot vazio)
             {
-                slotBG.color = emptySlotColor;
+                // <--- MUDANÇA: Não é mais necessário mudar a cor de fundo para emptySlotColor aqui.
                 if (iconImg != null)
                 {
                     iconImg.gameObject.SetActive(false);
-                    iconImg.sprite = null; // Limpa o sprite para evitar que um antigo persista
+                    iconImg.sprite = null;
                 }
             }
         }
 
-        // Se o slot visualmente selecionado agora aponta para um índice além dos itens reais,
-        // ou se não há itens, reseta a seleção lógica no PlayerInventory.
         if (currentSelectedVisualSlot >= itemCount)
         {
-            currentSelectedVisualSlot = (itemCount > 0) ? 0 : -1; // Seleciona o primeiro se houver itens, ou nada
+            currentSelectedVisualSlot = (itemCount > 0) ? 0 : -1;
             if (PlayerInventory.Instance != null) PlayerInventory.Instance.UpdateSelectedUIIndex(currentSelectedVisualSlot);
         }
         
-        UpdateSelectionVisuals(); // Atualiza qual slot tem o outline
+        UpdateSelectionVisuals();
     }
 }

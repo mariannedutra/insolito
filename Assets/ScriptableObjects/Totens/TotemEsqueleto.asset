@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecb885005129678449022325774fa2c1, type: 3}
+  m_Name: TotemEsqueleto
+  m_EditorClassIdentifier: 
+  gameObjectName: Esqueleto
+  gameObjectSimpleDescription: Totem no formato de um esqueleto
+  iconSprite: {fileID: 21300000, guid: 7ab679f95c3523b48b5e22b6f2de1be2, type: 3}
+  itemType: 1
+  maxUses: 1
+  destroyOnMaxUses: 1
+  trueTotemSprite: {fileID: 21300000, guid: 8b4033622b0efd544ad2353abdb70e46, type: 3}
+  falseTotemSprite: {fileID: 21300000, guid: dca8c52c96f7ab74393dadded619495d, type: 3}
+  uiIcon_FalseState: {fileID: 21300000, guid: 76c8c0efeb8a5494d83c99c6635529f6, type: 3}
+  uiIcon_TrueState: {fileID: 21300000, guid: 83640cf42ff18824a8a71e51794fef4d, type: 3}

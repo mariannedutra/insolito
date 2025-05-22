@@ -23,6 +23,7 @@ public class PlayerController : Singleton<PlayerController>
     {
         rigidBody = GetComponent<Rigidbody2D>();
         // Debug.Log("PlayerController Start called on " + gameObject.name);
+        PlayerInventory.Instance?.AddTestItems();
     }
 
     private void OnEnable()
