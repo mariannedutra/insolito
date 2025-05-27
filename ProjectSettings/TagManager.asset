@@ -8,6 +8,7 @@ TagManager:
   - GlobalLight
   - Totem
   - Iteractable
+  - Enemies
   layers:
   - Default
   - TransparentFX
@@ -18,7 +19,6 @@ TagManager:
   - Iteractable
   - Plants
   - Wall
-  - 
   - 
   - 
   - 
