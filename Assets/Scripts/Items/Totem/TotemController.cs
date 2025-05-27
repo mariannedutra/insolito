@@ -5,6 +5,8 @@ public class TotemController : ItemController
     [Header("Configuração Específica do Totem no Mundo")]
     [Tooltip("Define o estado lógico (Verdadeiro/Falso) deste totem quando ele está no mundo.")]
     [SerializeField] private bool isTrueInWorld = true;
+
+    public bool IsTrueInWorldState => isTrueInWorld;
     private TotemData SpecificTotemData
     {
         get { return itemData as TotemData; }

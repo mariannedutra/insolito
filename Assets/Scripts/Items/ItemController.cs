@@ -10,6 +10,8 @@ public class ItemController : MonoBehaviour, IInteractable
     [Tooltip("O ScriptableObject que define as propriedades deste item (nome, ícone, tipo, usos, etc.).")]
     [SerializeField] protected ItemData itemData;
 
+    public ItemData ItemData => itemData;
+
     [Header("Interação")]
     [Tooltip("Se TRUE, o jogador precisa apertar uma tecla de interação (Ex.: E). Se FALSE, coleta ao encostar.")]
     [SerializeField] private bool requiresExplicitInteraction = false;
