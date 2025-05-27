@@ -6134,6 +6134,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 247742383}
+  - component: {fileID: 247742384}
   m_Layer: 0
   m_Name: EventExporter
   m_TagString: Untagged
@@ -6156,6 +6157,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &247742384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 247742382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8eda1726263b8ff4cad20fc844dd0fe5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  saveToFileKey: 291
+  fileNamePrefix: GameEventLog_
 --- !u!4 &258708052 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 700093053404553223, guid: 3583ced377f79fb468889a7ad10c5b5b, type: 3}
@@ -14074,6 +14089,7 @@ GameObject:
   - component: {fileID: 1804030930}
   - component: {fileID: 1804030929}
   - component: {fileID: 1804030933}
+  - component: {fileID: 1804030934}
   m_Layer: 6
   m_Name: PortalLogico
   m_TagString: Iteractable
@@ -14299,6 +14315,19 @@ MonoBehaviour:
   - {x: 1.396498, y: -1.3696152, z: 0}
   - {x: 1.3932886, y: 1.2888783, z: 0}
   - {x: -1.3737057, y: 1.3124903, z: 0}
+--- !u!114 &1804030934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1804030927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fce0ffbe1fc844b4abf096f8eb7ebd06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  data: {fileID: 11400000, guid: 2f29bb8fafc86944c9cba0e3a1af4763, type: 2}
 --- !u!1 &1862938754
 GameObject:
   m_ObjectHideFlags: 0
@@ -94965,7 +94994,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b74c330767ca9645be6e4e8912b1b33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  observationRadius: 4.18
+  observationRadius: 4.77
+  analysisRadius: 1.5
   fieldOfViewAngle: 359.4
   observableLayer:
     serializedVersion: 2

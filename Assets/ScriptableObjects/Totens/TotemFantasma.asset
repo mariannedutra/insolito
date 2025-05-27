@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: TotemFantasma
   m_EditorClassIdentifier: 
   gameObjectName: Fantasma
-  gameObjectSimpleDescription: Um totem no formato de um fantasminha
+  gameObjectSimpleDescription: Um totem
+  gameObjectAnalysisDescription: Um totem no formato de um fantasminha
   iconSprite: {fileID: 21300000, guid: 177d29774a194254bb3857814bc070c3, type: 3}
   itemType: 1
   maxUses: 1

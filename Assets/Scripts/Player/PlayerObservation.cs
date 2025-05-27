@@ -1,4 +1,3 @@
-// Assets/Scripts/Player/PlayerObservation.cs
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,9 +8,9 @@ public class PlayerObservation : MonoBehaviour
 {
     [Header("Observation Settings")]
     [Tooltip("Raio maior para a detecção inicial e evento de 'observacao'.")]
-    [SerializeField] private float observationRadius = 5f; // Ex: Raio maior
+    [SerializeField] private float observationRadius = 6f; // Ex: Raio maior
     [Tooltip("Raio menor, dentro do observationRadius, para o evento de 'analise'.")]
-    [SerializeField] private float analysisRadius = 2f;  // Ex: Raio menor
+    [SerializeField] private float analysisRadius = 3f;  // Ex: Raio menor
     [SerializeField] private float fieldOfViewAngle = 360f;
 
     [Header("Layer for Overlap Detection")]
@@ -30,12 +29,6 @@ public class PlayerObservation : MonoBehaviour
         public bool HasTriggeredAnalysisInCurrentProximity;
         // Não precisamos de um flag para observacao aqui, pois ela dispara na primeira adição ao dicionário.
     }
-
-    public const string PlayerObservedObjectEventName = "PlayerObservedObject";
-    public const string PlayerAnalyzedObjectEventName = "PlayerAnalyzedObject";
-    public const string LegacyObjectEnteredFOVEventName = "ObjectEnteredFOV";
-    public const string LegacyObjectExitedFOVEventName = "ObjectExitedFOV";
-
 
     private void Start()
     {
@@ -72,7 +65,7 @@ public class PlayerObservation : MonoBehaviour
             // Objeto acabou de entrar no raio de observação (mais longe)
             if (!trackedObjects.ContainsKey(obj))
             {
-                FireLegacyObjectEnteredFOVEvent(obj); // Dispara o evento antigo
+                // FireLegacyObjectEnteredFOVEvent(obj); // Dispara o evento antigo
 
                 genericData = GetGameObjectDataFromObserved(obj);
                 if (genericData != null)
@@ -125,7 +118,6 @@ public class PlayerObservation : MonoBehaviour
 
         foreach (GameObject objThatLeft in objectsThatLeftView)
         {
-            FireLegacyObjectExitedFOVEvent(objThatLeft); // Dispara o evento antigo de saída
             trackedObjects.Remove(objThatLeft);
         }
     }
@@ -179,55 +171,22 @@ public class PlayerObservation : MonoBehaviour
         return data;
     }
 
-    private void FireLegacyObjectEnteredFOVEvent(GameObject obj)
-    {
-        Debug.Log($"LOG: (Legacy) objeto {obj.name} entrou na visão do Player.");
-        Dictionary<string, object> payload = new Dictionary<string, object>()
-        {
-            {"observedObjectName", obj.name},
-            {"objectPositionX", obj.transform.position.x},
-            {"objectPositionY", obj.transform.position.y}
-        };
-        if (EventManager.Instance != null)
-            EventManager.TriggerEvent(LegacyObjectEnteredFOVEventName, payload);
-    }
-
-    private void FireLegacyObjectExitedFOVEvent(GameObject obj)
-    {
-        if (obj == null) return;
-        Debug.Log($"LOG: (Legacy) objeto {obj.name} saiu da visão!");
-        Dictionary<string, object> payload = new Dictionary<string, object>()
-        {
-            {"observedObjectName", obj.name},
-            {"objectPositionX", obj.transform.position.x},
-            {"objectPositionY", obj.transform.position.y}
-        };
-        if (EventManager.Instance != null)
-            EventManager.TriggerEvent(LegacyObjectExitedFOVEventName, payload);
-    }
-
     private void FirePlayerObservationEvent(GameObject obj, GameObjectData genericData)
     {
         string timestamp = DateTime.Now.ToString("o");
         string location = SceneManager.GetActiveScene().name;
-        Dictionary<string, float> position = new Dictionary<string, float>
-        {
-            { "x", obj.transform.position.x },
-            { "y", obj.transform.position.y }
-        };
-
         Dictionary<string, object> observacaoPayload = new Dictionary<string, object>()
         {
-            { "type", "observacao" },
             { "timestamp", timestamp },
             { "description", genericData.Description },
             { "location", location },
-            { "position", position }
+            { "posicao-x", obj.transform.position.x },
+            { "posicao-y", obj.transform.position.y }
         };
         if (EventManager.Instance != null)
         {
-            Debug.Log($"Disparando PlayerObservedObjectEvent para {obj.name}");
-            EventManager.TriggerEvent(PlayerObservedObjectEventName, observacaoPayload);
+            Debug.Log($"Disparando evento de observacao para {obj.name}");
+            EventManager.TriggerEvent("obervacao", observacaoPayload);
         }
     }
 
@@ -235,12 +194,6 @@ public class PlayerObservation : MonoBehaviour
     {
         string analysisTimestamp = DateTime.Now.ToString("o");
         string location = SceneManager.GetActiveScene().name;
-        Dictionary<string, float> position = new Dictionary<string, float>
-        {
-            { "x", obj.transform.position.x },
-            { "y", obj.transform.position.y }
-        };
-
         Dictionary<string, object> analisePayload = new Dictionary<string, object>()
         {
             { "type", "analise" },
@@ -248,7 +201,8 @@ public class PlayerObservation : MonoBehaviour
             { "name", genericData.Name },
             { "description", genericData.AnalysisDescription },
             { "location", location },
-            { "position", position }
+            { "posicao-x", obj.transform.position.x },
+            { "posicao-y", obj.transform.position.y },
         };
 
         TotemController totemCtrl = obj.GetComponent<TotemController>();
@@ -259,8 +213,8 @@ public class PlayerObservation : MonoBehaviour
         
         if (EventManager.Instance != null)
         {
-            Debug.Log($"Disparando PlayerAnalyzedObjectEvent para {obj.name}");
-            EventManager.TriggerEvent(PlayerAnalyzedObjectEventName, analisePayload);
+            Debug.Log($"Disparando evento de analise para {obj.name}");
+            EventManager.TriggerEvent("analise", analisePayload);
         }
     }
 
@@ -286,9 +240,7 @@ public class PlayerObservation : MonoBehaviour
             // Desenha o FOV baseado no observationRadius para visualização
             Vector3 leftBoundary = Quaternion.Euler(0, 0, fieldOfViewAngle / 2) * forward * observationRadius;
             Vector3 rightBoundary = Quaternion.Euler(0, 0, -fieldOfViewAngle / 2) * forward * observationRadius;
-            
-            // Para desenhar um arco/cone, precisaríamos de mais pontos ou usar Handles.DrawSolidArc
-            // Simplesmente desenhando as linhas de limite do FOV
+    
             Gizmos.DrawLine(transform.position, transform.position + leftBoundary);
             Gizmos.DrawLine(transform.position, transform.position + rightBoundary);
 

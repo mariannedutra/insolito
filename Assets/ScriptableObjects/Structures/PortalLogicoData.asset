@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88486633be1a40b44baa8b8ce17da1a4, type: 3}
   m_Name: PortalLogicoData
   m_EditorClassIdentifier: 
-  gameObjectName: 
-  gameObjectSimpleDescription: 
-  gameObjectAnalysisDescription: 
+  gameObjectName: Portal Logico
+  gameObjectSimpleDescription: Uma porta grande
+  gameObjectAnalysisDescription: "Um portal l\xF3gico grande com uma abertura no
+    meio para encaixar totens\n"

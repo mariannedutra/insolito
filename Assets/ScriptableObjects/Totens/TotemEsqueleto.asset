@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: TotemEsqueleto
   m_EditorClassIdentifier: 
   gameObjectName: Esqueleto
-  gameObjectSimpleDescription: Totem no formato de um esqueleto
+  gameObjectSimpleDescription: Um totem
+  gameObjectAnalysisDescription: Totem no formato de um esqueleto
   iconSprite: {fileID: 21300000, guid: 7ab679f95c3523b48b5e22b6f2de1be2, type: 3}
   itemType: 1
   maxUses: 1

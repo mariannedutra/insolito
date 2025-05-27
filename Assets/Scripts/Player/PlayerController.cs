@@ -22,7 +22,6 @@ public class PlayerController : Singleton<PlayerController>
     private void Start()
     {
         rigidBody = GetComponent<Rigidbody2D>();
-        // Debug.Log("PlayerController Start called on " + gameObject.name);
         PlayerInventory.Instance?.AddTestItems();
     }
 
@@ -33,8 +32,6 @@ public class PlayerController : Singleton<PlayerController>
         if (EventManager.Instance != null)
         {
             EventManager.StartListening("ItemColetado", OnItemColetado);
-            EventManager.StartListening("ObjectEnteredFOV", OnObjectEnteredFOV);
-            EventManager.StartListening("ObjectExitedFOV", OnObjectExitedFOV);
         }
         else
         {
@@ -44,10 +41,7 @@ public class PlayerController : Singleton<PlayerController>
 
     private void OnDisable()
     {
-        // Debug.Log("PlayerController OnEnable, Instance: " + (EventManager.Instance != null ? "not null" : "null"));
         EventManager.StopListening("ItemColetado", OnItemColetado);
-        EventManager.StopListening("ObjectEnteredFOV", OnObjectEnteredFOV);
-        EventManager.StopListening("ObjectExitedFOV", OnObjectExitedFOV);
     }
 
     private void Update()
@@ -78,42 +72,5 @@ public class PlayerController : Singleton<PlayerController>
         
         Debug.Log(logMessage + " O ItemController tratou a adição ao inventário.");
 
-    }
-
-    // Método CORRIGIDO
-    private void OnObjectEnteredFOV(Dictionary<string, object> data)
-    {
-        // Tenta obter o nome do objeto
-        if (data.TryGetValue("observedObjectName", out object nameObject) && nameObject is string objectName)
-        {
-            // Tenta obter as posições X e Y
-            if (data.TryGetValue("objectPositionX", out object posXObject) && posXObject is float posX &&
-                data.TryGetValue("objectPositionY", out object posYObject) && posYObject is float posY)
-            {
-                Debug.Log($"LOG: objeto {objectName} entrou na visão do Player na posição ({posX}, {posY})!");
-            }
-            else
-            {
-                Debug.Log($"LOG: objeto {objectName} entrou na visão do Player (posição não disponível nos dados do evento).");
-            }
-        }
-        else
-        {
-            Debug.LogError("[PlayerController] OnObjectEnteredFOV: 'observedObjectName' ausente ou inválido nos dados do evento.", this);
-        }
-    }
-
-    // Método CORRIGIDO
-    private void OnObjectExitedFOV(Dictionary<string, object> data)
-    {
-        // Tenta obter o nome do objeto
-        if (data.TryGetValue("observedObjectName", out object nameObject) && nameObject is string objectName)
-        {
-            Debug.Log($"LOG: objeto {objectName} saiu da visão!");
-        }
-        else
-        {
-            Debug.LogError("[PlayerController] OnObjectExitedFOV: 'observedObjectName' ausente ou inválido nos dados do evento.", this);
-        }
     }
 }
