@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 2916975163099960752}
   - component: {fileID: 6240682616420186801}
   - component: {fileID: 733263653577051073}
-  m_Layer: 0
+  - component: {fileID: 9181676698777066857}
+  m_Layer: 7
   m_Name: Tree_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -122,6 +123,73 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.01, y: 0.37}
-  m_Size: {x: 0.36, y: 1.24}
+  m_Offset: {x: -0.04231739, y: 0.13457441}
+  m_Size: {x: 0.3600006, y: 1.7108512}
   m_Direction: 0
+--- !u!114 &9181676698777066857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4915026220788636615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ComponentVersion: 2
+  m_LightType: 1
+  m_BlendStyleIndex: 0
+  m_FalloffIntensity: 0.8
+  m_Color: {r: 0.990566, g: 0.990566, b: 0.990566, a: 1}
+  m_Intensity: 0.15
+  m_LightVolumeIntensity: 0.06
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: 00000000
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 10
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 1
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_LocalBounds:
+    m_Center: {x: -0.04159999, y: 0.85965014, z: 0}
+    m_Extent: {x: 2.2224, y: 3.46035, z: 0}
+  m_PointLightInnerAngle: 49.5
+  m_PointLightOuterAngle: 349.5
+  m_PointLightInnerRadius: 0
+  m_PointLightOuterRadius: 8.49
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 1.55
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.54523945, y: -0.63633585, z: 0}
+  - {x: -0.34478283, y: -0.85162544, z: 0.00000015087426}
+  - {x: -0.030683517, y: -1.0516758, z: 0}
+  - {x: 0.20200634, y: -0.92753434, z: 0.00000015087426}
+  - {x: 0.33794022, y: -0.6904962, z: -0.00000008754432}
+  - {x: 0.3317585, y: -0.29136372, z: 0.00000015087426}
+  - {x: 0.19433594, y: -0.14337039, z: 0.00000015087426}
+  - {x: 0.14841843, y: 0.7022228, z: -0.00000008754432}
+  - {x: 0.27471447, y: 1.1582897, z: -0.00000008754432}
+  - {x: 0.6325512, y: 1.2284538, z: -0.00000008754432}
+  - {x: 0.583436, y: 1.4950774, z: -0.00000008754432}
+  - {x: 0.30622196, y: 1.7014449, z: 0}
+  - {x: -0.01507473, y: 2.7716627, z: 0.00000015087426}
+  - {x: -0.3076868, y: 1.7114922, z: 0}
+  - {x: -0.7145996, y: 1.4459625, z: -0.00000008754432}
+  - {x: -0.47040653, y: 0.9722799, z: -0.00000008754432}
+  - {x: -0.4131317, y: 0.72429013, z: -0.00000008754432}
+  - {x: -0.3553543, y: -0.10108638, z: 0.00000015087426}
+  - {x: -0.4610653, y: -0.2807932, z: 0.00000015087426}
