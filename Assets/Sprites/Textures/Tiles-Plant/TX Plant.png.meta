@@ -176,12 +176,12 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 20
-        y: 356
+        y: 354
         width: 122
-        height: 150
+        height: 152
       alignment: 9
-      pivot: {x: 0.50000006, y: 0.0825765}
-      border: {x: 0, y: 0, z: 0, w: 79}
+      pivot: {x: 0.48360652, y: 0.19375001}
+      border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
@@ -197,12 +197,12 @@ TextureImporter:
       name: TX Plant_4
       rect:
         serializedVersion: 2
-        x: 158
-        y: 353
+        x: 159
+        y: 352
         width: 104
-        height: 145
+        height: 154
       alignment: 9
-      pivot: {x: 0.4713311, y: 0.047620893}
+      pivot: {x: 0.48076925, y: 0.19135803}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -219,12 +219,12 @@ TextureImporter:
       name: TX Plant_6
       rect:
         serializedVersion: 2
-        x: 292
-        y: 356
-        width: 85
-        height: 128
+        x: 290
+        y: 353
+        width: 92
+        height: 140
       alignment: 9
-      pivot: {x: 0.5210467, y: 0.08071303}
+      pivot: {x: 0.5326087, y: 0.1}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
