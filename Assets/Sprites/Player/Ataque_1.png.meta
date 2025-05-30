@@ -1,19 +1,25 @@
 fileFormatVersion: 2
-guid: bc1a3b0f3c361b747940f67fa8259f9b
+guid: 2e51c46b002709d4da5322d456922bce
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1935573272734197207
-    second: ladders_KG_1_0
+      213: -4790106172902506793
+    second: Ataque_1_0
   - first:
-      213: 8152076205012253083
-    second: ladders_KG_1_1
+      213: 8260986535451221017
+    second: Ataque_1_1
   - first:
-      213: 5207972706448791625
-    second: ladders_KG_1_2
+      213: 6214037867704489694
+    second: Ataque_1_2
   - first:
-      213: -1377423841854430436
-    second: ladders_KG_1_3
+      213: -6614584504695865893
+    second: Ataque_1_3
+  - first:
+      213: -779594740589111682
+    second: Ataque_1_4
+  - first:
+      213: -398479531979986225
+    second: Ataque_1_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -109,7 +115,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ladders_KG_1_0
+      name: Ataque_1_0
       rect:
         serializedVersion: 2
         x: 0
@@ -122,16 +128,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: fde44094b7831024bbeb9688f06a662a
-      internalID: -321132008
+      spriteID: 7de7db790df168db0800000000000000
+      internalID: -4790106172902506793
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ladders_KG_1_1
+      name: Ataque_1_1
       rect:
         serializedVersion: 2
         x: 100
@@ -144,16 +150,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: a25f9d25072bd714d892d4620d3272ff
-      internalID: 532202283
+      spriteID: 91cdad34c7be4a270800000000000000
+      internalID: 8260986535451221017
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ladders_KG_1_2
+      name: Ataque_1_2
       rect:
         serializedVersion: 2
         x: 200
@@ -166,16 +172,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: e6d855810e289b040907291fa9ef7267
-      internalID: -1388343540
+      spriteID: ed61a5d6482bc3650800000000000000
+      internalID: 6214037867704489694
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ladders_KG_1_3
+      name: Ataque_1_3
       rect:
         serializedVersion: 2
         x: 300
@@ -188,10 +194,54 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 09f600ee6b8a95e49919d56ec350277d
-      internalID: 187204983
+      spriteID: bddbcc440764434a0800000000000000
+      internalID: -6614584504695865893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ataque_1_4
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 100
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e765c62c6b25e25f0800000000000000
+      internalID: -779594740589111682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ataque_1_5
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 0
+        width: 100
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcaa1161af0587af0800000000000000
+      internalID: -398479531979986225
       vertices: []
       indices: 
       edges: []
@@ -200,7 +250,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: b0f4751601870794a821cd49a4bcca57
+    spriteID: 38ff422f60ba943469d3af13fd2f767b
     internalID: 0
     vertices: []
     indices: 
@@ -210,10 +260,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ladders_KG_1_0: -321132008
-      ladders_KG_1_1: 532202283
-      ladders_KG_1_2: -1388343540
-      ladders_KG_1_3: 187204983
+      Ataque_1_0: -4790106172902506793
+      Ataque_1_1: 8260986535451221017
+      Ataque_1_2: 6214037867704489694
+      Ataque_1_3: -6614584504695865893
+      Ataque_1_4: -779594740589111682
+      Ataque_1_5: -398479531979986225
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

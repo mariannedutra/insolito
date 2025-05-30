@@ -1,19 +1,19 @@
 fileFormatVersion: 2
-guid: 5e1318b2976205f4c9d2b9d31fada166
+guid: 0c2ac8ba1cffac843af4a59028bde122
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4057652279525399919
-    second: Idle_KG_1_0
+      213: -7784009452189988802
+    second: Dano_0
   - first:
-      213: -6427918337461709574
-    second: Idle_KG_1_1
+      213: -4827235475358640339
+    second: Dano_1
   - first:
-      213: -4001876867000536830
-    second: Idle_KG_1_2
+      213: -5007277658039764637
+    second: Dano_2
   - first:
-      213: -8182655624047820708
-    second: Idle_KG_1_3
+      213: -604520713022018542
+    second: Dano_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -109,7 +109,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Idle_KG_1_0
+      name: Dano_0
       rect:
         serializedVersion: 2
         x: 0
@@ -124,14 +124,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 192a5d800c250b7c0800000000000000
-      internalID: -4057652279525399919
+      spriteID: e38cee905a4a9f390800000000000000
+      internalID: -7784009452189988802
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Idle_KG_1_1
+      name: Dano_1
       rect:
         serializedVersion: 2
         x: 100
@@ -146,14 +146,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: af4106224527bc6a0800000000000000
-      internalID: -6427918337461709574
+      spriteID: d27951439e6320db0800000000000000
+      internalID: -4827235475358640339
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Idle_KG_1_2
+      name: Dano_2
       rect:
         serializedVersion: 2
         x: 200
@@ -168,14 +168,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 201749b313a7678c0800000000000000
-      internalID: -4001876867000536830
+      spriteID: 3693accef73928ab0800000000000000
+      internalID: -5007277658039764637
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Idle_KG_1_3
+      name: Dano_3
       rect:
         serializedVersion: 2
         x: 300
@@ -190,8 +190,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c500741401e517e80800000000000000
-      internalID: -8182655624047820708
+      spriteID: 21ce4f84d9f4c97f0800000000000000
+      internalID: -604520713022018542
       vertices: []
       indices: 
       edges: []
@@ -200,7 +200,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: b0f4751601870794a821cd49a4bcca57
+    spriteID: be31d53e65b915745a12317aad17fc28
     internalID: 0
     vertices: []
     indices: 
@@ -210,10 +210,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Idle_KG_1_0: -4057652279525399919
-      Idle_KG_1_1: -6427918337461709574
-      Idle_KG_1_2: -4001876867000536830
-      Idle_KG_1_3: -8182655624047820708
+      Dano_0: -7784009452189988802
+      Dano_1: -4827235475358640339
+      Dano_2: -5007277658039764637
+      Dano_3: -604520713022018542
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

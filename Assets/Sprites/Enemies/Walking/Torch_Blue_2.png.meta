@@ -1,0 +1,297 @@
+fileFormatVersion: 2
+guid: a3c6a2acbdc0d2c4caf5e2ca0be8b039
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4460340333809602039
+    second: Torch_Blue_2_0
+  - first:
+      213: 7392356078073848625
+    second: Torch_Blue_2_1
+  - first:
+      213: 4194444334387913191
+    second: Torch_Blue_2_2
+  - first:
+      213: 2700621916672308962
+    second: Torch_Blue_2_3
+  - first:
+      213: -5047702347853506237
+    second: Torch_Blue_2_4
+  - first:
+      213: -4957866532682511815
+    second: Torch_Blue_2_5
+  - first:
+      213: -4372923985085775860
+    second: Torch_Blue_2_6
+  - first:
+      213: 8816348122958736823
+    second: Torch_Blue_2_7
+  - first:
+      213: 2693034337541467941
+    second: Torch_Blue_2_8
+  - first:
+      213: -3892171300333063110
+    second: Torch_Blue_2_9
+  - first:
+      213: 5251471085666028953
+    second: Torch_Blue_2_10
+  - first:
+      213: -4871642241050729055
+    second: Torch_Blue_2_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Torch_Blue_2_1
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 49
+        width: 124
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5959857, y: 0.18119028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 133aac6cface69660800000000000000
+      internalID: 7392356078073848625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Blue_2_3
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 47
+        width: 122
+        height: 110
+      alignment: 9
+      pivot: {x: 0.6300789, y: 0.21867462}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e633ef13598a7520800000000000000
+      internalID: 2700621916672308962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Blue_2_5
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 51
+        width: 131
+        height: 104
+      alignment: 9
+      pivot: {x: 0.60902834, y: 0.19481476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93a49ab08ae123bb0800000000000000
+      internalID: -4957866532682511815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Blue_2_7
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 47
+        width: 133
+        height: 108
+      alignment: 9
+      pivot: {x: 0.5894904, y: 0.22081213}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bd232528e5f95a70800000000000000
+      internalID: 8816348122958736823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Blue_2_9
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 52
+        width: 119
+        height: 104
+      alignment: 9
+      pivot: {x: 0.6333587, y: 0.17955539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a347daee2da3cf9c0800000000000000
+      internalID: -3892171300333063110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Torch_Blue_2_11
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 50
+        width: 127
+        height: 103
+      alignment: 9
+      pivot: {x: 0.5937183, y: 0.16874059}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a5226d5133746cb0800000000000000
+      internalID: -4871642241050729055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0f7501c430e68704ba57d943c3467fca
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Torch_Blue_2_0: 4460340333809602039
+      Torch_Blue_2_1: 7392356078073848625
+      Torch_Blue_2_10: 5251471085666028953
+      Torch_Blue_2_11: -4871642241050729055
+      Torch_Blue_2_2: 4194444334387913191
+      Torch_Blue_2_3: 2700621916672308962
+      Torch_Blue_2_4: -5047702347853506237
+      Torch_Blue_2_5: -4957866532682511815
+      Torch_Blue_2_6: -4372923985085775860
+      Torch_Blue_2_7: 8816348122958736823
+      Torch_Blue_2_8: 2693034337541467941
+      Torch_Blue_2_9: -3892171300333063110
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
