@@ -7513,6 +7513,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -3536587929894471414, guid: a1ba76bfaf3063448a98e6499205d9d9, type: 3}
+      propertyPath: enemyType
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 716850804882967182, guid: a1ba76bfaf3063448a98e6499205d9d9, type: 3}
       propertyPath: m_Name
       value: Enemy (1)

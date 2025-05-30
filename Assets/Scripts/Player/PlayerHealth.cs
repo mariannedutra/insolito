@@ -6,6 +6,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private int maxHealth = 100;
 
     [SerializeField] private int currentHealth;
+    private GameTime GameTime;
 
     void Start()
     {
@@ -36,6 +37,7 @@ public class PlayerHealth : MonoBehaviour
 
     void Die()
     {
+        GameTime.Instance.PlayerDied();
         Destroy(gameObject);
     }
 
