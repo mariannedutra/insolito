@@ -6135,6 +6135,7 @@ GameObject:
   m_Component:
   - component: {fileID: 247742383}
   - component: {fileID: 247742384}
+  - component: {fileID: 247742385}
   m_Layer: 0
   m_Name: EventExporter
   m_TagString: Untagged
@@ -6164,13 +6165,27 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 247742382}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8eda1726263b8ff4cad20fc844dd0fe5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   saveToFileKey: 291
   fileNamePrefix: GameEventLog_
+--- !u!114 &247742385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 247742382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b34a0f746c056f46919532365b6e952, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  saveKey: 292
+  fileNamePrefix: GameStateLog_
 --- !u!4 &258708052 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 700093053404553223, guid: 3583ced377f79fb468889a7ad10c5b5b, type: 3}
@@ -93835,7 +93850,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dca782ed82d93f44ca50800559cf431c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  initialTimeInSeconds: 5
+  initialTimeInSeconds: 20
   startAutomatically: 1
 --- !u!4 &2134442390
 Transform:
@@ -95224,6 +95239,7 @@ GameObject:
   - component: {fileID: 3333594818481017792}
   - component: {fileID: 5322877578570902983}
   - component: {fileID: 9169839248026146661}
+  - component: {fileID: 9169839248026146662}
   m_Layer: 0
   m_Name: EventManager
   m_TagString: Untagged
@@ -95245,6 +95261,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   saveToFileKey: 291
   fileNamePrefix: GameEventLog_
+--- !u!114 &9169839248026146662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9169839248026146660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4859de22a47b894699c9a0fd142fc5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &9176524458422432145
 Transform:
   m_ObjectHideFlags: 0
