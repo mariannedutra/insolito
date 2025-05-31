@@ -93850,7 +93850,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dca782ed82d93f44ca50800559cf431c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  initialTimeInSeconds: 20
+  initialTimeInSeconds: 1000
   startAutomatically: 1
 --- !u!4 &2134442390
 Transform:
@@ -95207,8 +95207,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b74c330767ca9645be6e4e8912b1b33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  observationRadius: 4.77
-  analysisRadius: 1.5
+  observationRadius: 8
+  analysisRadius: 4
   fieldOfViewAngle: 359.4
   observableLayer:
     serializedVersion: 2

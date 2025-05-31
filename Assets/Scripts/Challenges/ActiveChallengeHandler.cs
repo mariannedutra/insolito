@@ -1,10 +1,12 @@
 using UnityEngine;
 using System.Collections.Generic; // Para List<>
 using System.Linq; // Para Enumerable.Repeat e ToList
+using UnityEngine.SceneManagement; // NECESSÁRIO para SceneManager.GetActiveScene().name
+
 public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
 {
     [Header("Estado Atual do Desafio")]
-    [SerializeField] // Apenas para debug no Inspector, o desafio é carregado via LoadChallenge
+    [SerializeField] 
     private LogicalChallengeData currentChallengeData;
 
     // Lista dos itens atualmente colocados nos slots do desafio.
@@ -19,7 +21,7 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
     public const string ChallengeSlotUpdatedEvent = "ChallengeSlotUpdated";
     public const string ChallengeAttemptResultEvent = "ChallengeAttemptResult";
     public const string ChallengeCompletedEvent = "ChallengeCompleted";
-    public const string PlayerAttemptPlaceItemEvent = "PlayerAttemptPlaceItemInChallengeSlot";
+    public const string PlayerAttemptPlaceItemEvent = "PlayerAttemptPlaceItemInChallengeSlot"; // Evento que este handler OUVE
 
     protected override void Awake()
     {
@@ -55,23 +57,33 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
         if (challengeToLoad == null)
         {
             Debug.LogError("ActiveChallengeHandler: Tentativa de carregar um LogicalChallengeData nulo.", this);
+            // Não dispara evento para GameStateManager, conforme solicitado
             return;
         }
         currentChallengeData = challengeToLoad;
         InitializeChallengeSlots();
         Debug.Log($"ActiveChallengeHandler: Desafio '{currentChallengeData.challengeName}' (ID: {currentChallengeData.challengeID}) carregado com {currentChallengeData.playerSlots.Count} slots.", this);
 
-        var eventData = new Dictionary<string, object>
+        // Dispara evento de "observacao" para GameStateManager
+        var gameStateEventPayload = new Dictionary<string, object>
+        {
+            { "game_event_type", "observacao" },
+            { "game_event_description", $"O portal lógico da sala está atualmente com o desafio: {currentChallengeData.challengeName}" },
+            { "game_event_location", SceneManager.GetActiveScene().name },
+            { "game_event_position", new Position(PlayerController.Instance.transform.position.x, PlayerController.Instance.transform.position.y) }
+            // game_event_success não é aplicável para "observacao"
+        };
+        TriggerEventIfPossible(GameStateManager.STRUCTURED_GAME_EVENT, gameStateEventPayload);
+
+        // Evento original para UI
+        var uiEventData = new Dictionary<string, object>
         {
             { "challengeData", currentChallengeData },
             { "filledSlotsData", new List<InventoryEntry?>(currentFilledSlots) }
         };
-        TriggerEventIfPossible(ChallengeUIDataReadyEvent, eventData);
+        TriggerEventIfPossible(ChallengeUIDataReadyEvent, uiEventData);
     }
 
-    /// <summary>
-    /// Carrega um novo desafio lógico para se tornar o desafio ativo.
-    /// </summary>
     private void InitializeChallengeSlots()
     {
         if (currentChallengeData == null || currentChallengeData.playerSlots == null)
@@ -84,139 +96,201 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
 
     public void ClearCurrentChallenge()
     {
-        if (currentChallengeData != null) // Só loga e dispara evento se realmente havia um desafio
+        if (currentChallengeData != null) 
         {
             Debug.Log($"ActiveChallengeHandler: Limpando desafio atual '{currentChallengeData.challengeName}'.");
+            // Não dispara evento para GameStateManager, conforme solicitado
         }
         currentChallengeData = null;
-        InitializeChallengeSlots(); // Reseta os slots para uma lista vazia (ou de nulos se um novo desafio fosse carregado imediatamente)
+        InitializeChallengeSlots(); 
 
         var eventData = new Dictionary<string, object>
         {
             { "challengeData", null },
-            { "filledSlotsData", new List<InventoryEntry?>(currentFilledSlots) } // Envia a lista agora vazia
+            { "filledSlotsData", new List<InventoryEntry?>(currentFilledSlots) } 
         };
         TriggerEventIfPossible(ChallengeUIDataReadyEvent, eventData);       
     }
-        // NOVO: Handler para quando o jogador tenta colocar um item
-    private void HandlePlayerAttemptPlaceItem(Dictionary<string, object> payload)
+
+    private void HandlePlayerAttemptPlaceItem(Dictionary<string, object> eventPayloadFromController)
     {
+        bool placementSuccess = false;
+        string placementDescription = "";
+        InventoryEntry? placedItemEntry = null; // Usar Nullable para InventoryEntry
+        Position eventPosition = new Position(0,0); // Posição padrão
+
+        if (PlayerController.Instance != null) // Garante que PlayerController exista para pegar a posição
+        {
+            eventPosition = new Position(PlayerController.Instance.transform.position.x, PlayerController.Instance.transform.position.y);
+        }
+        else
+        {
+            Debug.LogWarning("ActiveChallengeHandler: PlayerController.Instance não encontrado para definir a posição do evento de colocação de item.");
+        }
+
+
         if (currentChallengeData == null)
         {
             Debug.LogWarning("ActiveChallengeHandler: Recebido PlayerAttemptPlaceItemEvent, mas nenhum desafio está ativo.", this);
-            // Considerar devolver o item se a lógica de consumo já ocorreu.
-            // No fluxo atual, o LogicalPortalController já consumiu. Precisamos de um mecanismo para devolver.
-            // Por ora, a falha na avaliação (se o desafio estivesse ativo) cuidaria disso.
-            return;
+            placementDescription = "O jogador tentou inserir um item, mas nenhum desafio estava ativo.";
+            // Tenta obter o nome do item se possível do payload, mesmo em falha
+            if (eventPayloadFromController.TryGetValue("consumedItemEntry", out object itemEntryObjForDesc) && itemEntryObjForDesc is InventoryEntry castedItemEntryForDesc)
+            {
+                placementDescription = $"O jogador tentou inserir o {castedItemEntryForDesc.itemDefinition.Name}, mas nenhum desafio estava ativo.";
+            }
         }
-
-        if (!payload.TryGetValue("consumedItemEntry", out object itemEntryObj) || !(itemEntryObj is InventoryEntry placedItemEntry) ||
-            !payload.TryGetValue("targetSlotIndex", out object slotIndexObj) || !(slotIndexObj is int targetSlotIndex) ||
-            !payload.TryGetValue("challengeID", out object challengeIdObj) || !(challengeIdObj is string eventChallengeID))
+        else if (!eventPayloadFromController.TryGetValue("consumedItemEntry", out object itemEntryObj) || !(itemEntryObj is InventoryEntry castedItemEntry) ||
+                 !eventPayloadFromController.TryGetValue("targetSlotIndex", out object slotIndexObj) || !(slotIndexObj is int targetSlotIndex) ||
+                 !eventPayloadFromController.TryGetValue("challengeID", out object challengeIdObj) || !(challengeIdObj is string eventChallengeID))
         {
             Debug.LogError("ActiveChallengeHandler: Payload inválido para PlayerAttemptPlaceItemEvent.", this);
-            return;
+            placementDescription = "O jogador tentou inserir um item, mas os dados da tentativa são inválidos.";
+        }
+        else
+        {
+            placedItemEntry = castedItemEntry; // Armazena para uso posterior na descrição e lógica
+
+            if (eventChallengeID != currentChallengeData.challengeID)
+            {
+                Debug.LogWarning($"ActiveChallengeHandler: PlayerAttemptPlaceItemEvent recebido para um desafio diferente (Esperado: {currentChallengeData.challengeID}, Recebido: {eventChallengeID}). Ignorando.", this);
+                placementDescription = $"O jogador tentou inserir o {placedItemEntry.Value.itemDefinition.Name} no desafio errado.";
+                // Considerar devolver o item aqui também, se a lógica de "ForceAddItem" for robusta
+            }
+            else if (targetSlotIndex < 0 || targetSlotIndex >= currentFilledSlots.Count)
+            {
+                Debug.LogError($"ActiveChallengeHandler: targetSlotIndex ({targetSlotIndex}) inválido para o desafio atual.", this);
+                placementDescription = $"O jogador tentou inserir o {placedItemEntry.Value.itemDefinition.Name} no Portal Lógico, mas o slot era inválido.";
+                if (PlayerInventory.Instance != null && placedItemEntry.HasValue)
+                {
+                     // Supondo que ForceAddItem existe e aceita InventoryEntry
+                    PlayerInventory.Instance.ForceAddItem(placedItemEntry.Value);
+                }
+            }
+            else
+            {
+                // Lógica de colocação bem-sucedida
+                currentFilledSlots[targetSlotIndex] = placedItemEntry;
+                Debug.Log($"ActiveChallengeHandler: Item '{placedItemEntry.Value.itemDefinition.Name}' colocado no slot {targetSlotIndex} do desafio '{currentChallengeData.challengeName}'.");
+                placementDescription = $"O jogador tentou inserir o {placedItemEntry.Value.itemDefinition.Name} no Portal Lógico.";
+                placementSuccess = true;
+
+                // Notifica a UI que o slot foi atualizado (evento original)
+                var slotUpdatePayload = new Dictionary<string, object>
+                {
+                    { "slotIndex", targetSlotIndex },
+                    { "itemEntry", placedItemEntry.Value } 
+                };
+                TriggerEventIfPossible(ChallengeSlotUpdatedEvent, slotUpdatePayload);
+            }
         }
 
-        // Verifica se o evento é para o desafio atualmente ativo
-        if (eventChallengeID != currentChallengeData.challengeID)
+        // Dispara o evento de "tentativa" para GameStateManager
+        var gameStateEventPayload = new Dictionary<string, object>
         {
-            Debug.LogWarning($"ActiveChallengeHandler: PlayerAttemptPlaceItemEvent recebido para um desafio diferente (Esperado: {currentChallengeData.challengeID}, Recebido: {eventChallengeID}). Ignorando.", this);
-            // Neste caso, o item já foi consumido. Isso indica um potencial descompasso ou necessidade de devolver o item.
-            // O LogicalPortalController deveria verificar o desafio ativo antes de consumir e disparar.
-            // Para devolver: PlayerInventory.Instance.AddItemEntry(placedItemEntry.itemDefinition, ...) ou similar.
-            return;
-        }
-
-        if (targetSlotIndex < 0 || targetSlotIndex >= currentFilledSlots.Count)
-        {
-            Debug.LogError($"ActiveChallengeHandler: targetSlotIndex ({targetSlotIndex}) inválido para o desafio atual.", this);
-            // Devolver item ao inventário
-            PlayerInventory.Instance.ForceAddItem(placedItemEntry); // Necessário criar este método em PlayerInventory
-            return;
-        }
-
-        // Coloca o item no slot
-        currentFilledSlots[targetSlotIndex] = placedItemEntry;
-        Debug.Log($"ActiveChallengeHandler: Item '{placedItemEntry.itemDefinition.Name}' colocado no slot {targetSlotIndex} do desafio '{currentChallengeData.challengeName}'.");
-
-        // Notifica a UI que o slot foi atualizado
-        var slotUpdatePayload = new Dictionary<string, object>
-        {
-            { "slotIndex", targetSlotIndex },
-            { "itemEntry", placedItemEntry } // Envia a InventoryEntry completa
+            { "game_event_type", "tentativa" },
+            { "game_event_description", placementDescription },
+            { "game_event_location", SceneManager.GetActiveScene().name },
+            { "game_event_position", eventPosition },
+            { "game_event_success", placementSuccess }
         };
-        TriggerEventIfPossible(ChallengeSlotUpdatedEvent, slotUpdatePayload);
+        TriggerEventIfPossible(GameStateManager.STRUCTURED_GAME_EVENT, gameStateEventPayload);
 
-        // Verifica se todos os slots estão preenchidos para tentar avaliar
-        if (currentFilledSlots.All(slot => slot.HasValue))
+        // Continua para avaliar o desafio SE a colocação foi bem-sucedida e todos os slots estão preenchidos
+        if (placementSuccess && currentChallengeData != null && currentFilledSlots.All(slot => slot.HasValue))
         {
             Debug.Log("ActiveChallengeHandler: Todos os slots preenchidos. Avaliando desafio...");
             EvaluateChallenge();
         }
     }
 
-    // NOVO: Método para avaliar a solução do desafio
     private void EvaluateChallenge()
     {
         if (currentChallengeData == null || currentChallengeData.solutionRule == null)
         {
             Debug.LogError("ActiveChallengeHandler: Não é possível avaliar. Desafio atual ou regra de solução é nulo.", this);
+            // Não dispara evento para GameStateManager se não puder avaliar
             return;
         }
 
-        bool success = currentChallengeData.solutionRule.Evaluate(
-            new List<InventoryEntry?>(currentFilledSlots), // Passa uma cópia para o avaliador
+        bool evaluationSuccess = currentChallengeData.solutionRule.Evaluate(
+            new List<InventoryEntry?>(currentFilledSlots), 
             currentChallengeData.playerSlots
         );
 
-        var resultPayload = new Dictionary<string, object>
+        string gameStateDescription;
+        if (evaluationSuccess)
+        {
+            gameStateDescription = $"O desafio '{currentChallengeData.challengeName}' foi resolvido.";
+            Debug.Log($"ActiveChallengeHandler: Desafio '{currentChallengeData.challengeName}' completado COM SUCESSO!");
+        }
+        else
+        {
+            gameStateDescription = $"O desafio '{currentChallengeData.challengeName}' não foi resolvido.";
+            Debug.Log($"ActiveChallengeHandler: Desafio '{currentChallengeData.challengeName}' FALHOU.");
+        }
+
+        // Dispara evento de "tentativa" para GameStateManager sobre o resultado da avaliação
+        Position eventPosition = new Position(0,0);
+         if (PlayerController.Instance != null)
+        {
+            eventPosition = new Position(PlayerController.Instance.transform.position.x, PlayerController.Instance.transform.position.y);
+        }
+        else
+        {
+             Debug.LogWarning("ActiveChallengeHandler: PlayerController.Instance não encontrado para definir a posição do evento de avaliação.");
+        }
+
+        var gameStateEventPayload = new Dictionary<string, object>
+        {
+            { "game_event_type", "tentativa" },
+            { "game_event_description", gameStateDescription },
+            { "game_event_location", SceneManager.GetActiveScene().name },
+            { "game_event_position", eventPosition },
+            { "game_event_success", evaluationSuccess }
+        };
+        TriggerEventIfPossible(GameStateManager.STRUCTURED_GAME_EVENT, gameStateEventPayload);
+
+        // Lógica original de resultado e recompensas/falhas
+        var resultPayloadForUI = new Dictionary<string, object>
         {
             { "challengeData", currentChallengeData },
-            { "wasSuccessful", success }
+            { "wasSuccessful", evaluationSuccess }
         };
 
-        if (success)
+        if (evaluationSuccess)
         {
-            Debug.Log($"ActiveChallengeHandler: Desafio '{currentChallengeData.challengeName}' completado COM SUCESSO!");
-            TriggerEventIfPossible(ChallengeAttemptResultEvent, resultPayload); // Notifica resultado geral
+            TriggerEventIfPossible(ChallengeAttemptResultEvent, resultPayloadForUI); 
 
-            // Conceder recompensas
             if (currentChallengeData.rewardsOnSuccess != null)
             {
                 foreach (var reward in currentChallengeData.rewardsOnSuccess)
                 {
-                    if (reward != null) reward.GrantReward(PlayerController.Instance); // Supondo que PlayerController seja Singleton
+                    if (reward != null && PlayerController.Instance != null) reward.GrantReward(PlayerController.Instance);
                 }
             }
-            ClearCurrentChallenge();
-            TriggerEventIfPossible(ChallengeCompletedEvent, new Dictionary<string, object> { { "challengeData", currentChallengeData } });
+            // Guarda o nome do desafio antes de limpar
+            var completedChallengeDataForEvent = currentChallengeData; 
+            ClearCurrentChallenge(); // Limpa o desafio atual APÓS todas as operações que dependem dele.
+            TriggerEventIfPossible(ChallengeCompletedEvent, new Dictionary<string, object> { { "challengeData", completedChallengeDataForEvent } }); // Usa o nome guardado
         }
         else
         {
-            Debug.Log($"ActiveChallengeHandler: Desafio '{currentChallengeData.challengeName}' FALHOU.");
-            // Adiciona os itens submetidos ao payload para devolução, se necessário
             if (currentChallengeData.returnItemsOnFail)
             {
-                resultPayload.Add("submittedItems", new List<InventoryEntry?>(currentFilledSlots));
+                resultPayloadForUI.Add("submittedItems", new List<InventoryEntry?>(currentFilledSlots));
             }
-            TriggerEventIfPossible(ChallengeAttemptResultEvent, resultPayload);
+            TriggerEventIfPossible(ChallengeAttemptResultEvent, resultPayloadForUI);
 
-            // Limpa os slots para nova tentativa se os itens são devolvidos (ou sempre, dependendo da regra do jogo)
-            // O LogicalPortalController ouvirá ChallengeAttemptResultEvent e devolverá os itens se estiverem no payload.
-            // Após a devolução (ou se não houver devolução), os slots aqui precisam ser resetados para permitir nova tentativa.
-            InitializeChallengeSlots(); // Reseta os slots para vazios
-                                        // E notifica a UI para refletir os slots vazios novamente
+            InitializeChallengeSlots(); 
             var uiRefreshPayload = new Dictionary<string, object>
             {
-                { "challengeData", currentChallengeData },
+                { "challengeData", currentChallengeData }, // currentChallengeData ainda existe aqui
                 { "filledSlotsData", new List<InventoryEntry?>(currentFilledSlots) }
             };
             TriggerEventIfPossible(ChallengeUIDataReadyEvent, uiRefreshPayload);
         }
     }
 
-    // Método auxiliar para disparar eventos verificando se EventManager existe
     private void TriggerEventIfPossible(string eventName, Dictionary<string, object> payload)
     {
         if (EventManager.Instance != null)

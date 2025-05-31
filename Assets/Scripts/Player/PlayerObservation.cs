@@ -4,13 +4,6 @@ using System.Linq;
 using System;
 using UnityEngine.SceneManagement;
 
-// Certifique-se de que a struct Position esteja acessível.
-// Se estiver em um namespace, adicione o using correspondente.
-// Ex: using MyGame.EventData; (se Position estiver nesse namespace)
-// Se Position.cs estiver na pasta Events/EventData e não tiver namespace,
-// e PlayerObservation.cs estiver em uma pasta diferente mas no mesmo assembly,
-// deve funcionar.
-
 public class PlayerObservation : MonoBehaviour
 {
     [Header("Observation Settings")]
@@ -24,7 +17,7 @@ public class PlayerObservation : MonoBehaviour
     [SerializeField] private LayerMask observableLayer;
 
     [Header("Tags Observáveis")]
-    [SerializeField] private ObservationSettings observationConfig; // Supondo que ObservationSettings e GameObjectData existam e estejam configurados
+    [SerializeField] private ObservationSettings observationConfig; 
 
     private PlayerController playerController;
 
