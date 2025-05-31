@@ -243,11 +243,6 @@ public class PlayerObservation : MonoBehaviour
                                 : (Vector2)transform.up; // Use transform.up (forward in 2D for a top-down view)
             
             Vector3 forwardV3 = new Vector3(playerDir.x, playerDir.y, 0); // Convert to Vector3 for rotation
-
-            // Handles.color = new Color(0, 0, 1, 0.1f); // Use UnityEditor.Handles for a filled arc
-            // Handles.DrawSolidArc(transform.position, Vector3.forward, Quaternion.AngleAxis(-fieldOfViewAngle / 2, Vector3.forward) * forwardV3, fieldOfViewAngle, observationRadius);
-            
-            // Fallback lines if Handles not preferred or for non-editor builds (though Gizmos are editor-only anyway)
             Gizmos.color = new Color(0, 0, 1, 0.5f);
             Vector3 leftBoundary = Quaternion.Euler(0, 0, fieldOfViewAngle / 2) * forwardV3 * observationRadius;
             Vector3 rightBoundary = Quaternion.Euler(0, 0, -fieldOfViewAngle / 2) * forwardV3 * observationRadius;
@@ -256,7 +251,6 @@ public class PlayerObservation : MonoBehaviour
         }
     }
 
-    // Adicione using UnityEditor; no topo do arquivo se for usar Handles
     #if UNITY_EDITOR
     void OnDrawGizmos() // OnDrawGizmosSelected só é chamado quando o objeto está selecionado
     {
@@ -272,7 +266,6 @@ public class PlayerObservation : MonoBehaviour
 }
 
 // Definições Dummy para ObservationSettings, GameObjectData, ItemController, ObservableObjectDataHolder, TotemController
-// Remova ou substitua pelas suas definições reais.
 #if DUMMY_DEFINITIONS
 public class ObservationSettings : ScriptableObject { public List<string> observableTags = new List<string>(); }
 public class GameObjectData { public string Name; public string Description; public string AnalysisDescription; }
@@ -280,6 +273,3 @@ public class ItemController : MonoBehaviour { public GameObjectData ItemData; }
 public class ObservableObjectDataHolder : MonoBehaviour { public GameObjectData Data; }
 public class TotemController : MonoBehaviour { public bool IsTrueInWorldState; }
 #endif
-
-// Adicione `using UnityEditor;` no topo se for usar Handles nos Gizmos.
-// Se `Position` estiver em um namespace, por exemplo `MyGame.Events`, adicione `using MyGame.Events;`
