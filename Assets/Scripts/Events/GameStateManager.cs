@@ -83,7 +83,7 @@ public class GameStateManager : Singleton<GameStateManager>
 
         // --- 3. Check if GameState should be recorded ---
         string lowerEventType = eventType.ToLower();
-        if (lowerEventType == "tentativa" || lowerEventType == "análise")
+        if (lowerEventType == "tentativa" || lowerEventType == "analise")
         {
             RecordCurrentGameState();
             InitializeNewInternalGameState(); // Prepare for the next GameState

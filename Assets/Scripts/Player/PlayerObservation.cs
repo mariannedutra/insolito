@@ -4,30 +4,35 @@ using System.Linq;
 using System;
 using UnityEngine.SceneManagement;
 
+// Certifique-se de que a struct Position esteja acessível.
+// Se estiver em um namespace, adicione o using correspondente.
+// Ex: using MyGame.EventData; (se Position estiver nesse namespace)
+// Se Position.cs estiver na pasta Events/EventData e não tiver namespace,
+// e PlayerObservation.cs estiver em uma pasta diferente mas no mesmo assembly,
+// deve funcionar.
+
 public class PlayerObservation : MonoBehaviour
 {
     [Header("Observation Settings")]
     [Tooltip("Raio maior para a detecção inicial e evento de 'observacao'.")]
-    [SerializeField] private float observationRadius = 6f; // Ex: Raio maior
+    [SerializeField] private float observationRadius = 6f;
     [Tooltip("Raio menor, dentro do observationRadius, para o evento de 'analise'.")]
-    [SerializeField] private float analysisRadius = 3f;  // Ex: Raio menor
+    [SerializeField] private float analysisRadius = 3f;
     [SerializeField] private float fieldOfViewAngle = 360f;
 
     [Header("Layer for Overlap Detection")]
     [SerializeField] private LayerMask observableLayer;
 
     [Header("Tags Observáveis")]
-    [SerializeField] private ObservationSettings observationConfig;
+    [SerializeField] private ObservationSettings observationConfig; // Supondo que ObservationSettings e GameObjectData existam e estejam configurados
 
     private PlayerController playerController;
 
-    // Dicionário para rastrear o estado dos objetos
     private Dictionary<GameObject, ObservationStateData> trackedObjects = new Dictionary<GameObject, ObservationStateData>();
 
     private struct ObservationStateData
     {
         public bool HasTriggeredAnalysisInCurrentProximity;
-        // Não precisamos de um flag para observacao aqui, pois ela dispara na primeira adição ao dicionário.
     }
 
     private void Start()
@@ -56,26 +61,22 @@ public class PlayerObservation : MonoBehaviour
         {
             GameObject obj = col.gameObject;
 
-            if (!IsValidTarget(obj)) // Combina verificação de tag e campo de visão
+            if (!IsValidTarget(obj))
                 continue;
 
             objectsInViewThisFrame.Add(obj);
-            GameObjectData genericData = null; // Obter os dados do objeto uma vez, se necessário
+            GameObjectData genericData = null; 
 
-            // Objeto acabou de entrar no raio de observação (mais longe)
             if (!trackedObjects.ContainsKey(obj))
             {
-                // FireLegacyObjectEnteredFOVEvent(obj); // Dispara o evento antigo
-
                 genericData = GetGameObjectDataFromObserved(obj);
                 if (genericData != null)
                 {
-                    FirePlayerObservationEvent(obj, genericData); // Dispara o novo evento "observacao"
+                    FirePlayerObservationEvent(obj, genericData); // Modificado para novo formato
                 }
                 trackedObjects.Add(obj, new ObservationStateData { HasTriggeredAnalysisInCurrentProximity = false });
             }
 
-            // Verifica se objetos já rastreados entraram no raio de análise (mais perto)
             if (trackedObjects.TryGetValue(obj, out ObservationStateData currentState))
             {
                 float distanceToObj = Vector2.Distance(transform.position, obj.transform.position);
@@ -84,29 +85,27 @@ public class PlayerObservation : MonoBehaviour
                 {
                     if (!currentState.HasTriggeredAnalysisInCurrentProximity)
                     {
-                        if (genericData == null) genericData = GetGameObjectDataFromObserved(obj); // Busca dados se ainda não buscou
-
+                        if (genericData == null) genericData = GetGameObjectDataFromObserved(obj);
+                        
                         if (genericData != null)
                         {
-                            FirePlayerAnalysisEvent(obj, genericData); // Dispara o novo evento "analise"
+                            FirePlayerAnalysisEvent(obj, genericData); // Modificado para novo formato
                             currentState.HasTriggeredAnalysisInCurrentProximity = true;
-                            trackedObjects[obj] = currentState; // Atualiza o estado no dicionário
+                            trackedObjects[obj] = currentState;
                         }
                     }
                 }
-                else // Objeto está fora do raio de análise (mas dentro do raio de observação)
+                else
                 {
                     if (currentState.HasTriggeredAnalysisInCurrentProximity)
                     {
-                        // Reseta o flag se saiu do raio de análise, para poder disparar de novo se entrar
                         currentState.HasTriggeredAnalysisInCurrentProximity = false;
-                        trackedObjects[obj] = currentState; // Atualiza o estado
+                        trackedObjects[obj] = currentState;
                     }
                 }
             }
         }
 
-        // Lida com objetos que saíram completamente do raio de observação
         List<GameObject> objectsThatLeftView = new List<GameObject>();
         foreach (var trackedObjectPair in trackedObjects)
         {
@@ -126,7 +125,7 @@ public class PlayerObservation : MonoBehaviour
     {
         if (observationConfig == null || !IsInObservableTags(obj.tag))
             return false;
-        if (!IsInFieldOfView(obj.transform.position)) // Usa a posição do objeto para FOV
+        if (!IsInFieldOfView(obj.transform.position))
             return false;
         return true;
     }
@@ -138,7 +137,7 @@ public class PlayerObservation : MonoBehaviour
 
         Vector2 playerDir = (playerController != null && playerController.direction.sqrMagnitude > 0.01f)
             ? playerController.direction.normalized
-            : transform.up; // Default direction if player is still
+            : (Vector2)transform.up; // Use transform.up (2D forward) if PlayerController not moving or not available
         Vector2 dirToTarget = (targetPosition - (Vector2)transform.position).normalized;
 
         float angle = Vector2.Angle(playerDir, dirToTarget);
@@ -147,20 +146,22 @@ public class PlayerObservation : MonoBehaviour
 
     private bool IsInObservableTags(string objTag)
     {
-        // observationConfig já é verificado como não nulo em IsValidTarget
         return observationConfig.observableTags.Contains(objTag);
     }
 
+    // Supondo que GameObjectData é uma classe ou struct que você tem definida
+    // e que ItemController e ObservableObjectDataHolder a utilizam.
+    // Se GameObjectData não existir, você precisará adaptar esta parte.
     private GameObjectData GetGameObjectDataFromObserved(GameObject obj)
     {
         GameObjectData data = null;
         ItemController itemCtrl = obj.GetComponent<ItemController>();
-        if (itemCtrl != null && itemCtrl.ItemData != null) // Usando a propriedade pública ItemData
+        if (itemCtrl != null && itemCtrl.ItemData != null)
         {
             data = itemCtrl.ItemData;
         }
         
-        if (data == null) // Se não encontrou via ItemController, tenta o Holder genérico
+        if (data == null)
         {
             ObservableObjectDataHolder dataHolder = obj.GetComponent<ObservableObjectDataHolder>();
             if (dataHolder != null && dataHolder.Data != null)
@@ -168,82 +169,117 @@ public class PlayerObservation : MonoBehaviour
                 data = dataHolder.Data;
             }
         }
+        if (data == null)
+        {
+            // Debug.LogWarning($"Não foi possível obter GameObjectData para {obj.name}", obj);
+        }
         return data;
     }
 
     private void FirePlayerObservationEvent(GameObject obj, GameObjectData genericData)
     {
-        string timestamp = DateTime.Now.ToString("o");
-        string location = SceneManager.GetActiveScene().name;
-        Dictionary<string, object> observacaoPayload = new Dictionary<string, object>()
+        // Os campos 'timestamp' e outros específicos do evento antigo podem ser mantidos
+        // pois o LoggedEvent ainda os capturaria.
+        // O GameStateManager só usará os campos que ele espera.
+        
+        Dictionary<string, object> payload = new Dictionary<string, object>()
         {
-            { "timestamp", timestamp },
-            { "description", genericData.Description },
-            { "location", location },
-            { "posicao-x", obj.transform.position.x },
-            { "posicao-y", obj.transform.position.y }
+            { "game_event_type", "observacao" }, // Tipo de evento para GameEventData
+            { "game_event_description", genericData.Description }, // Descrição para GameEventData
+            { "game_event_location", SceneManager.GetActiveScene().name }, // Localização para GameEventData
+            { "game_event_position", new Position(obj.transform.position.x, obj.transform.position.y) }, // Posição para GameEventData
+            
+            // Campos adicionais (opcionais, serão ignorados pelo GameEventData mas podem ser úteis para LoggedEvent)
+            { "observed_object_name", obj.name },
+            { "original_timestamp", DateTime.Now.ToString("o") } 
         };
+
         if (EventManager.Instance != null)
         {
-            Debug.Log($"Disparando evento de observacao para {obj.name}");
-            EventManager.TriggerEvent("obervacao", observacaoPayload);
+            Debug.Log($"Disparando evento ESTRUTURADO de OBSERVACAO para {obj.name} via GameStateManager.STRUCTURED_GAME_EVENT");
+            EventManager.TriggerEvent(GameStateManager.STRUCTURED_GAME_EVENT, payload);
         }
     }
 
     private void FirePlayerAnalysisEvent(GameObject obj, GameObjectData genericData)
     {
-        string analysisTimestamp = DateTime.Now.ToString("o");
-        string location = SceneManager.GetActiveScene().name;
-        Dictionary<string, object> analisePayload = new Dictionary<string, object>()
+        Dictionary<string, object> payload = new Dictionary<string, object>()
         {
-            { "type", "analise" },
-            { "timestamp", analysisTimestamp },
-            { "name", genericData.Name },
-            { "description", genericData.AnalysisDescription },
-            { "location", location },
-            { "posicao-x", obj.transform.position.x },
-            { "posicao-y", obj.transform.position.y },
+            { "game_event_type", "analise" }, // Tipo de evento para GameEventData
+            { "game_event_description", genericData.AnalysisDescription }, // Descrição para GameEventData
+            { "game_event_location", SceneManager.GetActiveScene().name }, // Localização para GameEventData
+            { "game_event_position", new Position(obj.transform.position.x, obj.transform.position.y) }, // Posição para GameEventData
+
+            // Campos adicionais (opcionais, serão ignorados pelo GameEventData mas podem ser úteis para LoggedEvent)
+            { "analyzed_object_name", genericData.Name }, // Mantendo o nome original para possível uso no LoggedEvent
+            { "original_timestamp", DateTime.Now.ToString("o") }
         };
 
         TotemController totemCtrl = obj.GetComponent<TotemController>();
         if (totemCtrl != null)
         {
-            analisePayload["isTotemTrue"] = totemCtrl.IsTrueInWorldState;
+            payload["isTotemTrue"] = totemCtrl.IsTrueInWorldState; // Campo específico do totem
         }
         
         if (EventManager.Instance != null)
         {
-            Debug.Log($"Disparando evento de analise para {obj.name}");
-            EventManager.TriggerEvent("analise", analisePayload);
+            Debug.Log($"Disparando evento ESTRUTURADO de ANALISE para {obj.name} via GameStateManager.STRUCTURED_GAME_EVENT");
+            EventManager.TriggerEvent(GameStateManager.STRUCTURED_GAME_EVENT, payload);
         }
     }
 
     private void OnDrawGizmosSelected()
     {
-        // Gizmo para o raio de observação (maior)
         Gizmos.color = Color.blue;
         Gizmos.DrawWireSphere(transform.position, observationRadius);
 
-        // Gizmo para o raio de análise (menor)
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, analysisRadius);
 
-        // Gizmo para o campo de visão (se não for 360 graus)
-        if (fieldOfViewAngle < 360f && playerController != null)
+        if (fieldOfViewAngle < 360f) // FOV Gizmo
         {
-            Gizmos.color = new Color(0, 0, 1, 0.1f); // Azul semi-transparente para FOV
-             Vector2 playerDir = (playerController.direction.sqrMagnitude > 0.01f)
-                ? playerController.direction.normalized
-                : (Vector2)transform.up; // Default direction
+            Vector2 playerDir = Application.isPlaying && playerController != null && playerController.direction.sqrMagnitude > 0.01f
+                                ? playerController.direction.normalized
+                                : (Vector2)transform.up; // Use transform.up (forward in 2D for a top-down view)
+            
+            Vector3 forwardV3 = new Vector3(playerDir.x, playerDir.y, 0); // Convert to Vector3 for rotation
 
-            Vector3 forward = playerDir;
-            // Desenha o FOV baseado no observationRadius para visualização
-            Vector3 leftBoundary = Quaternion.Euler(0, 0, fieldOfViewAngle / 2) * forward * observationRadius;
-            Vector3 rightBoundary = Quaternion.Euler(0, 0, -fieldOfViewAngle / 2) * forward * observationRadius;
-    
+            // Handles.color = new Color(0, 0, 1, 0.1f); // Use UnityEditor.Handles for a filled arc
+            // Handles.DrawSolidArc(transform.position, Vector3.forward, Quaternion.AngleAxis(-fieldOfViewAngle / 2, Vector3.forward) * forwardV3, fieldOfViewAngle, observationRadius);
+            
+            // Fallback lines if Handles not preferred or for non-editor builds (though Gizmos are editor-only anyway)
+            Gizmos.color = new Color(0, 0, 1, 0.5f);
+            Vector3 leftBoundary = Quaternion.Euler(0, 0, fieldOfViewAngle / 2) * forwardV3 * observationRadius;
+            Vector3 rightBoundary = Quaternion.Euler(0, 0, -fieldOfViewAngle / 2) * forwardV3 * observationRadius;
             Gizmos.DrawLine(transform.position, transform.position + leftBoundary);
             Gizmos.DrawLine(transform.position, transform.position + rightBoundary);
-
         }
     }
+
+    // Adicione using UnityEditor; no topo do arquivo se for usar Handles
+    #if UNITY_EDITOR
+    void OnDrawGizmos() // OnDrawGizmosSelected só é chamado quando o objeto está selecionado
+    {
+        if (!Application.isPlaying && playerController == null) // Tenta pegar o PlayerController no editor se não estiver em play mode
+        {
+            // playerController = GetComponent<PlayerController>(); // Pode ser útil, mas arriscado fora de Start/Awake
+        }
+         // Se quiser que os gizmos do FOV apareçam mesmo sem selecionar, mova a lógica do FOV de OnDrawGizmosSelected para cá.
+         // A lógica do Handles do FOV já está aqui implicitamente por causa do OnDrawGizmosSelected.
+         // Para que funcione sempre, e não só ao selecionar, pode copiar a parte do FOV para cá.
+    }
+    #endif
 }
+
+// Definições Dummy para ObservationSettings, GameObjectData, ItemController, ObservableObjectDataHolder, TotemController
+// Remova ou substitua pelas suas definições reais.
+#if DUMMY_DEFINITIONS
+public class ObservationSettings : ScriptableObject { public List<string> observableTags = new List<string>(); }
+public class GameObjectData { public string Name; public string Description; public string AnalysisDescription; }
+public class ItemController : MonoBehaviour { public GameObjectData ItemData; }
+public class ObservableObjectDataHolder : MonoBehaviour { public GameObjectData Data; }
+public class TotemController : MonoBehaviour { public bool IsTrueInWorldState; }
+#endif
+
+// Adicione `using UnityEditor;` no topo se for usar Handles nos Gizmos.
+// Se `Position` estiver em um namespace, por exemplo `MyGame.Events`, adicione `using MyGame.Events;`
