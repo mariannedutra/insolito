@@ -96,7 +96,7 @@ public class GameStateManager : Singleton<GameStateManager>
         {
             Debug.LogError("[GameStateManager] PlayerController.Instance is null. Cannot get PlayerState.", this);
             // Assign a default/empty PlayerState or handle error as preferred
-            currentGameStateInternal.player = new PlayerState("Unknown", new Position(0,0), new string[0]);
+            currentGameStateInternal.player = new PlayerState("Unknown", new Position(0, 0), new string[0]);
         }
         else
         {
@@ -104,11 +104,22 @@ public class GameStateManager : Singleton<GameStateManager>
         }
 
         currentGameStateInternal.eventStack = currentEventDataList.ToArray();
-        
-        currentGameStateInternal.idleness_score = null; 
+
+        currentGameStateInternal.idleness_score = null;
 
         recordedGameStates.Add(currentGameStateInternal);
         Debug.Log($"[GameStateManager] GameState recorded with {currentGameStateInternal.eventStack.Length} events. Player location: {currentGameStateInternal.player.location}. Total recorded GameStates: {recordedGameStates.Count}", this);
+        
+        // --- INÍCIO DA MODIFICAÇÃO: CHAMAR CallGhost ---
+        if (CallGhost.Instance != null)
+        {
+            CallGhost.Instance.ProcessAndSendGameStates();
+        }
+        else
+        {
+            Debug.LogWarning("[GameStateManager] CallGhost.Instance não encontrado. Não foi possível chamar o processamento do Ghost.");
+        }
+        // --- FIM DA MODIFICAÇÃO ---
     }
 
     // --- Public accessor for the history ---

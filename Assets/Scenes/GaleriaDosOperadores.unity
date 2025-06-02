@@ -642,6 +642,7 @@ Transform:
   - {fileID: 1973257033}
   - {fileID: 2134442390}
   - {fileID: 2125298472}
+  - {fileID: 1456407250}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &150872085
@@ -6135,7 +6136,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 247742383}
-  - component: {fileID: 247742384}
   - component: {fileID: 247742385}
   m_Layer: 0
   m_Name: EventExporter
@@ -6159,20 +6159,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &247742384
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 247742382}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8eda1726263b8ff4cad20fc844dd0fe5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  saveToFileKey: 291
-  fileNamePrefix: GameEventLog_
 --- !u!114 &247742385
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9294,6 +9280,53 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   uiText: {fileID: 0}
   tmpText: {fileID: 1408996223}
+--- !u!1 &1456407249
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1456407250}
+  - component: {fileID: 1456407251}
+  m_Layer: 0
+  m_Name: GhostService
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1456407250
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1456407249}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 150872084}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1456407251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1456407249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb044d670a28e8f42bf9ae89d60a3d20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ghostPanelUI: {fileID: 510720509}
+  ghostTextUI: {fileID: 1528040816}
+  endpointSendData: http://localhost:3000/gamestate
 --- !u!1 &1519304616
 GameObject:
   m_ObjectHideFlags: 0
@@ -95479,7 +95512,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3333594818481017792}
   - component: {fileID: 5322877578570902983}
-  - component: {fileID: 9169839248026146661}
   - component: {fileID: 9169839248026146662}
   m_Layer: 0
   m_Name: EventManager
@@ -95488,20 +95520,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &9169839248026146661
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9169839248026146660}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8eda1726263b8ff4cad20fc844dd0fe5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  saveToFileKey: 291
-  fileNamePrefix: GameEventLog_
 --- !u!114 &9169839248026146662
 MonoBehaviour:
   m_ObjectHideFlags: 0

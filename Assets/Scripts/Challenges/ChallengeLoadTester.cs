@@ -1,6 +1,5 @@
-// ChallengeLoadTester.cs
 using UnityEngine;
-using System.Collections.Generic; // Para Dictionary
+using System.Collections.Generic;
 
 public class ChallengeLoadTester : MonoBehaviour
 {
