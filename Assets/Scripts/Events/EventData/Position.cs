@@ -1,4 +1,4 @@
-// Scripts/EventData/Position.cs
+// Scripts/Events/EventData/Position.cs
 // Representa uma posição 2D no mapa.
 [System.Serializable] // Permite que seja visualizado e editado no Inspector do Unity
 public struct Position

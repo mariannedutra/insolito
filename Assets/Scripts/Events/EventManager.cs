@@ -2,9 +2,6 @@ using UnityEngine;
 using System;
 using System.Collections.Generic;
 
-// Se LoggedEvent estiver em outro arquivo, certifique-se de que está acessível.
-// Se estiver no mesmo arquivo, pode ficar acima da classe EventManager.
-
 public class EventManager : Singleton<EventManager>
 {
     private Dictionary<string, Action<Dictionary<string, object>>> eventDictionary;
@@ -74,11 +71,6 @@ public class EventManager : Singleton<EventManager>
         {
             thisEvent?.Invoke(message);
         }
-        // Opcional: Adicionar um log se nenhum listener estiver registrado para um evento disparado
-        // else
-        // {
-        //     Debug.LogWarning($"[EventManager] Event '{eventName}' triggered, but no listeners are registered.");
-        // }
     }
 
     // Novo: Método para obter uma cópia do histórico de eventos
