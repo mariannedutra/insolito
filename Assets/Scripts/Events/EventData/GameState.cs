@@ -5,7 +5,7 @@ public struct GameState
 {
     public PlayerState player;
     public GameEventData[] eventStack; 
-    public float idleness_score;     
+    public float? idleness_score;     
 
     public GameState(PlayerState player, GameEventData[] eventStack, float idlenessScore)
     {
