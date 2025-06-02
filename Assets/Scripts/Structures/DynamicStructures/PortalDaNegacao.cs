@@ -1,5 +1,6 @@
 using UnityEngine;
-using System.Collections.Generic; // Removido se EventManager não for usado aqui
+using System.Collections.Generic;
+using UnityEngine.SceneManagement; 
 
 public class PortalDaNegacao : MonoBehaviour, IInteractable
 {
@@ -7,28 +8,8 @@ public class PortalDaNegacao : MonoBehaviour, IInteractable
     [Tooltip("O jogador precisa pressionar uma tecla para interagir?")]
     [SerializeField] private bool requiresExplicitInteraction = true;
 
-    // Opcional: Efeitos para a transformação
-    // [SerializeField] private GameObject transformationEffectPrefab;
-    // [SerializeField] private AudioClip transformationSound;
-    // private AudioSource audioSource; // Descomente se for usar som
-
-    // Propriedade da interface IInteractable
     public bool RequiresExplicitInteraction => requiresExplicitInteraction;
 
-    private void Awake()
-    {
-        // Opcional: Obter AudioSource se for usar som
-        // audioSource = GetComponent<AudioSource>();
-        // if (audioSource == null && transformationSound != null)
-        // {
-        //     audioSource = gameObject.AddComponent<AudioSource>();
-        // }
-    }
-
-    /// <summary>
-    /// Método chamado quando o jogador interage com o portal.
-    /// </summary>
-    /// <param name="player">O PlayerController que iniciou a interação (pode ser usado para feedback específico do jogador ou outras lógicas).</param>
     public void Interact(PlayerController player)
     {
         if (PlayerInventory.Instance == null)
@@ -45,51 +26,68 @@ public class PortalDaNegacao : MonoBehaviour, IInteractable
         {
             InventoryEntry selectedEntry = selectedEntryOpt.Value;
 
-            // Verifica se o item selecionado é um totem e se tem um estado lógico definido
             if (selectedEntry.itemDefinition is TotemData totemData && selectedEntry.totem_IsTrue.HasValue)
             {
-                Debug.Log($"PortalDaNegacao: Tentando inverter o totem selecionado: '{totemData.Name}', Estado Atual: {selectedEntry.totem_IsTrue.Value}.");
+                bool originalValue = selectedEntry.totem_IsTrue.Value;
+                string totemName = totemData.Name; 
+
+                Debug.Log($"PortalDaNegacao: Tentando inverter o totem selecionado: '{totemName}', Estado Atual: {originalValue}.");
 
                 bool inversionSuccess = PlayerInventory.Instance.InvertSelectedTotemValue();
+                string gameStateDescription;
 
                 if (inversionSuccess)
                 {
-                    // O PlayerInventory.InvertSelectedTotemValue já loga o sucesso da inversão.
-                    // O evento OnInventoryChanged no PlayerInventory notificará a UI para atualizar.
-                    Debug.Log($"PortalDaNegacao: Inversão do totem '{totemData.Name}' solicitada com sucesso ao PlayerInventory.");
+                    bool newValue = !originalValue; // The new value after successful inversion
+                    gameStateDescription = $"O totem {totemName} (valor: {originalValue}) foi invertido para {newValue}.";
+                    Debug.Log($"PortalDaNegacao: Inversão do totem '{totemName}' solicitada com sucesso ao PlayerInventory. Novo valor: {newValue}");
 
-                    // Adicionar efeitos visuais ou sonoros para a transformação aqui
-                    // Ex: if (transformationEffectPrefab != null) Instantiate(transformationEffectPrefab, transform.position, Quaternion.identity);
-                    // Ex: if (audioSource != null && transformationSound != null) audioSource.PlayOneShot(transformationSound);
-
-                    // Opcional: Disparar um evento específico do portal, se necessário para IA ou outros sistemas
-                    var eventData = new Dictionary<string, object>()
+                    // --- Dispatch GameState Event ---
+                    var gameStateEventPayload = new Dictionary<string, object>
                     {
-                        {"portalGameObject", this.gameObject},
-                        {"totemData", totemData},
-                        // O novo valor já foi atualizado no inventário, pode ser obtido se necessário
+                        { "game_event_type", "tentativa" },
+                        { "game_event_description", gameStateDescription },
+                        { "game_event_location", SceneManager.GetActiveScene().name },
+                        { "game_event_position", new Position(transform.position.x, transform.position.y) }, // Position of this portal
+                        { "game_event_success", true }
                     };
-                    EventManager.TriggerEvent("PortalDaNegacao_TotemInvertido", eventData);
+                    EventManager.TriggerEvent(GameStateManager.STRUCTURED_GAME_EVENT, gameStateEventPayload);
+
+            
+                    // Original event dispatch
+                    // var portalSpecificEventData = new Dictionary<string, object>()
+                    // {
+                    //     {"portalGameObject", this.gameObject},
+                    //     {"totemData", totemData},
+                    //     // The new value is reflected in the inventory now
+                    // };
+                    // EventManager.TriggerEvent("PortalDaNegacao_TotemInvertido", portalSpecificEventData);
                 }
                 else
                 {
-                    // PlayerInventory.InvertSelectedTotemValue() retorna false se não puder inverter
-                    // (ex: item não é totem, ou regra de duplicatas impede).
-                    // O PlayerInventory já deve ter logado o motivo.
-                    Debug.LogWarning($"PortalDaNegacao: Falha ao inverter o totem '{totemData.Name}' via PlayerInventory. Verifique os logs do PlayerInventory.");
-                    // Feedback para o jogador (ex: som de falha)
+                    gameStateDescription = $"Tentativa de inverter o totem {totemName} (valor: {originalValue}) falhou.";
+                    Debug.LogWarning($"PortalDaNegacao: Falha ao inverter o totem '{totemName}' via PlayerInventory.");
+
+                    // --- Dispatch GameState Event for failed attempt ---
+                    var gameStateEventPayload = new Dictionary<string, object>
+                    {
+                        { "game_event_type", "tentativa" },
+                        { "game_event_description", gameStateDescription },
+                        { "game_event_location", SceneManager.GetActiveScene().name },
+                        { "game_event_position", new Position(transform.position.x, transform.position.y) }, // Position of this portal
+                        { "game_event_success", false }
+                    };
+                    EventManager.TriggerEvent(GameStateManager.STRUCTURED_GAME_EVENT, gameStateEventPayload);
                 }
             }
             else
             {
                 Debug.Log("PortalDaNegacao: O item selecionado no inventário não é um totem com estado lógico válido para inversão.");
-                // Feedback para o jogador: "Este item não pode ser usado aqui."
             }
         }
         else
         {
             Debug.Log("PortalDaNegacao: Nenhum item selecionado no inventário para interagir.");
-            // Feedback para o jogador: "Selecione um totem em seu inventário primeiro."
         }
     }
 }
