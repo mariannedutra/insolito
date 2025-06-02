@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: TotemCorujaData
   m_EditorClassIdentifier: 
   gameObjectName: Coruja
-  gameObjectSimpleDescription: Um totem no formato de coruja
+  gameObjectSimpleDescription: Um totem
+  gameObjectAnalysisDescription: Um totem no formato de coruja
   iconSprite: {fileID: 21300000, guid: 1226af71e50c2984088a6a97bd4c087d, type: 3}
   itemType: 1
   maxUses: 1

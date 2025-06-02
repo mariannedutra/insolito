@@ -12,8 +12,6 @@ public class LoggedEvent
     {
         Timestamp = timestamp;
         EventName = eventName;
-        // Criamos uma nova cópia do dicionário para garantir que o log não seja alterado
-        // se o dicionário original for modificado após o disparo do evento.
         MessageData = new Dictionary<string, object>(messageData); 
     }
 

@@ -18,7 +18,7 @@ public class LoadSceneRewardSO : ChallengeReward
         }
 
         Debug.Log($"LoadSceneRewardSO: Carregando cena '{sceneNameToLoad}'.");
-        // Adicionar lógica de transição de cena (fade, tela de loading) aqui se desejar.
+        // Local para adicionar lógica de transição de cena (fade, tela de loading) aqui se desejar.
         SceneManager.LoadScene(sceneNameToLoad);
     }
 }

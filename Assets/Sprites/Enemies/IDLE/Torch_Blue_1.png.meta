@@ -1,28 +1,40 @@
 fileFormatVersion: 2
-guid: a147085d3ffff414486e13eadb47c064
+guid: 5f771ff79d96a254993af1c34afe6192
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8526924235537896037
-    second: Walking_KG_1_0
+      213: -164545597454530646
+    second: Torch_Blue_1_0
   - first:
-      213: -7127673563720156795
-    second: Walking_KG_1_1
+      213: 4235722492471439914
+    second: Torch_Blue_1_1
   - first:
-      213: 5649021147266211616
-    second: Walking_KG_1_2
+      213: -8640775343542540295
+    second: Torch_Blue_1_2
   - first:
-      213: -4821684825124360125
-    second: Walking_KG_1_3
+      213: 7206850407405264525
+    second: Torch_Blue_1_3
   - first:
-      213: 6457927373338470402
-    second: Walking_KG_1_4
+      213: 7193617232011937059
+    second: Torch_Blue_1_4
   - first:
-      213: -8340497476409617238
-    second: Walking_KG_1_5
+      213: 3776237798226186472
+    second: Torch_Blue_1_5
   - first:
-      213: 4715443989489359142
-    second: Walking_KG_1_6
+      213: 2408628205876905910
+    second: Torch_Blue_1_6
+  - first:
+      213: -912285871578141816
+    second: Torch_Blue_1_7
+  - first:
+      213: -3239113457524741136
+    second: Torch_Blue_1_8
+  - first:
+      213: -1062580433100390019
+    second: Torch_Blue_1_9
+  - first:
+      213: -4007538675629417473
+    second: Torch_Blue_1_10
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -118,155 +130,155 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Walking_KG_1_0
+      name: Torch_Blue_1_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 100
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 38
+        y: 46
+        width: 104
+        height: 108
+      alignment: 9
+      pivot: {x: 0.51525915, y: 0.21346495}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: ea1b86701d652a84e9da1153711a20d1
-      internalID: -1361220842
+      spriteID: aa74e52a6aa67bdf0800000000000000
+      internalID: -164545597454530646
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Walking_KG_1_1
+      name: Torch_Blue_1_1
       rect:
         serializedVersion: 2
-        x: 100
-        y: 0
-        width: 100
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 224
+        y: 46
+        width: 103
+        height: 110
+      alignment: 9
+      pivot: {x: 0.59244454, y: 0.2042479}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 441685b8ae8d2a84e8055d759d3cd72e
-      internalID: -1759718863
+      spriteID: a2274e24a2f48ca30800000000000000
+      internalID: 4235722492471439914
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Walking_KG_1_2
+      name: Torch_Blue_1_2
       rect:
         serializedVersion: 2
-        x: 200
-        y: 0
-        width: 100
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 421
+        y: 46
+        width: 97
+        height: 113
+      alignment: 9
+      pivot: {x: 0.5899828, y: 0.18401155}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: a11a6cad53bf0ae4d878c62bdacd40f2
-      internalID: -503070445
+      spriteID: 9f761381b9cc51880800000000000000
+      internalID: -8640775343542540295
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Walking_KG_1_3
+      name: Torch_Blue_1_4
       rect:
         serializedVersion: 2
-        x: 300
-        y: 0
-        width: 100
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 614
+        y: 44
+        width: 104
+        height: 116
+      alignment: 9
+      pivot: {x: 0.5686669, y: 0.21954517}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: e73a2de99b97700439ead89d2a0618ca
-      internalID: -1407120926
+      spriteID: 325433452ccd4d360800000000000000
+      internalID: 7193617232011937059
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Walking_KG_1_4
+      name: Torch_Blue_1_7
       rect:
         serializedVersion: 2
-        x: 400
-        y: 0
-        width: 100
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 807
+        y: 47
+        width: 97
+        height: 107
+      alignment: 9
+      pivot: {x: 0.61452335, y: 0.24044992}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 4a5b4a800ff17df43b6ffe420382e8f6
-      internalID: -1087588853
+      spriteID: 88b2af255d8e653f0800000000000000
+      internalID: -912285871578141816
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Walking_KG_1_5
+      name: Torch_Blue_1_9
       rect:
         serializedVersion: 2
-        x: 500
-        y: 0
-        width: 100
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 998
+        y: 47
+        width: 111
+        height: 110
+      alignment: 9
+      pivot: {x: 0.52859414, y: 0.15375349}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: a4a544d3833ac2f4397c98e5cd153fc8
-      internalID: -1490597391
+      spriteID: d7145c3d9b4f041f0800000000000000
+      internalID: -1062580433100390019
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Walking_KG_1_6
+      name: Torch_Blue_1_10
       rect:
         serializedVersion: 2
-        x: 600
-        y: 0
+        x: 1189
+        y: 48
         width: 100
-        height: 64
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        height: 119
+      alignment: 9
+      pivot: {x: 0.5872827, y: 0.1999438}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 952a89115c70dc54f9ff5ed2ac8d689c
-      internalID: -556110183
+      spriteID: ffb187faecc5268c0800000000000000
+      internalID: -4007538675629417473
       vertices: []
       indices: 
       edges: []
@@ -275,7 +287,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: b0f4751601870794a821cd49a4bcca57
+    spriteID: c325cba1c8f849c41ae938872a67543c
     internalID: 0
     vertices: []
     indices: 
@@ -285,13 +297,17 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Walking_KG_1_0: -1361220842
-      Walking_KG_1_1: -1759718863
-      Walking_KG_1_2: -503070445
-      Walking_KG_1_3: -1407120926
-      Walking_KG_1_4: -1087588853
-      Walking_KG_1_5: -1490597391
-      Walking_KG_1_6: -556110183
+      Torch_Blue_1_0: -164545597454530646
+      Torch_Blue_1_1: 4235722492471439914
+      Torch_Blue_1_10: -4007538675629417473
+      Torch_Blue_1_2: -8640775343542540295
+      Torch_Blue_1_3: 7206850407405264525
+      Torch_Blue_1_4: 7193617232011937059
+      Torch_Blue_1_5: 3776237798226186472
+      Torch_Blue_1_6: 2408628205876905910
+      Torch_Blue_1_7: -912285871578141816
+      Torch_Blue_1_8: -3239113457524741136
+      Torch_Blue_1_9: -1062580433100390019
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
