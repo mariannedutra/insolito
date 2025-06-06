@@ -259,12 +259,12 @@ TextureImporter:
       name: Tilemap_Elevation_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 448
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 346
+        y: 257
+        width: 46
+        height: 86
+      alignment: 9
+      pivot: {x: 0.47233382, y: 0.18182977}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -281,12 +281,12 @@ TextureImporter:
       name: Tilemap_Elevation_1
       rect:
         serializedVersion: 2
-        x: 64
-        y: 448
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 158
+        y: 192
+        width: 36
+        height: 41
+      alignment: 9
+      pivot: {x: 0.51767606, y: 0.29823303}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -303,12 +303,12 @@ TextureImporter:
       name: Tilemap_Elevation_2
       rect:
         serializedVersion: 2
-        x: 128
+        x: 91
         y: 448
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 42
+        height: 40
+      alignment: 9
+      pivot: {x: 0.5303034, y: 0.2613724}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -325,12 +325,12 @@ TextureImporter:
       name: Tilemap_Elevation_3
       rect:
         serializedVersion: 2
-        x: 192
-        y: 448
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 285
+        y: 384
+        width: 69
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5276675, y: 0.31616822}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -347,12 +347,12 @@ TextureImporter:
       name: Tilemap_Elevation_4
       rect:
         serializedVersion: 2
-        x: 0
-        y: 384
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 22
+        y: 355
+        width: 50
+        height: 57
+      alignment: 9
+      pivot: {x: 0.51272714, y: 0.20973928}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -369,12 +369,12 @@ TextureImporter:
       name: Tilemap_Elevation_5
       rect:
         serializedVersion: 2
-        x: 64
-        y: 384
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 91
+        y: 381
+        width: 43
+        height: 57
+      alignment: 9
+      pivot: {x: 0.49999964, y: 0.23206691}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -391,12 +391,12 @@ TextureImporter:
       name: Tilemap_Elevation_6
       rect:
         serializedVersion: 2
-        x: 128
-        y: 384
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 282
+        y: 157
+        width: 44
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5144619, y: 0.20728363}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -413,12 +413,12 @@ TextureImporter:
       name: Tilemap_Elevation_7
       rect:
         serializedVersion: 2
-        x: 192
-        y: 384
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 223
+        y: 350
+        width: 36
+        height: 77
+      alignment: 9
+      pivot: {x: 0.57070583, y: 0.16943319}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -435,12 +435,12 @@ TextureImporter:
       name: Tilemap_Elevation_8
       rect:
         serializedVersion: 2
-        x: 0
-        y: 320
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 288
+        y: 448
+        width: 67
+        height: 47
+      alignment: 9
+      pivot: {x: 0.49050173, y: 0.20213805}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -457,12 +457,12 @@ TextureImporter:
       name: Tilemap_Elevation_9
       rect:
         serializedVersion: 2
-        x: 64
-        y: 320
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 281
+        y: 228
+        width: 44
+        height: 37
+      alignment: 9
+      pivot: {x: 0.55785024, y: 0.27642122}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -479,12 +479,12 @@ TextureImporter:
       name: Tilemap_Elevation_10
       rect:
         serializedVersion: 2
-        x: 128
-        y: 320
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 158
+        y: 317
+        width: 38
+        height: 48
+      alignment: 9
+      pivot: {x: 0.48325467, y: 0.2746296}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -501,12 +501,12 @@ TextureImporter:
       name: Tilemap_Elevation_11
       rect:
         serializedVersion: 2
-        x: 192
-        y: 320
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 347
+        y: 168
+        width: 106
+        height: 81
+      alignment: 9
+      pivot: {x: 0.50594723, y: 0.46818295}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -523,12 +523,12 @@ TextureImporter:
       name: Tilemap_Elevation_12
       rect:
         serializedVersion: 2
-        x: 0
-        y: 256
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 381
+        y: 442
+        width: 39
+        height: 70
+      alignment: 9
+      pivot: {x: 0.30420157, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -545,12 +545,12 @@ TextureImporter:
       name: Tilemap_Elevation_13
       rect:
         serializedVersion: 2
-        x: 64
+        x: 413
         y: 256
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 38
+        height: 66
+      alignment: 9
+      pivot: {x: 0.53349143, y: 0.18182974}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -564,37 +564,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Tilemap_Elevation_14
-      rect:
-        serializedVersion: 2
-        x: 128
-        y: 256
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 89883c05b9286d540a89e2d41171517d
-      internalID: -948592086
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: Tilemap_Elevation_15
       rect:
         serializedVersion: 2
-        x: 192
-        y: 256
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 219
+        y: 286
+        width: 39
+        height: 48
+      alignment: 9
+      pivot: {x: 0.58158207, y: 0.27462897}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -611,12 +589,12 @@ TextureImporter:
       name: Tilemap_Elevation_16
       rect:
         serializedVersion: 2
-        x: 0
-        y: 192
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 23
+        y: 289
+        width: 47
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5135393, y: 0.28788656}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -633,12 +611,12 @@ TextureImporter:
       name: Tilemap_Elevation_17
       rect:
         serializedVersion: 2
-        x: 64
-        y: 192
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 439
+        y: 416
+        width: 47
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5812346, y: 0.22613178}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -655,12 +633,12 @@ TextureImporter:
       name: Tilemap_Elevation_18
       rect:
         serializedVersion: 2
-        x: 128
-        y: 192
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 222
+        y: 228
+        width: 38
+        height: 50
+      alignment: 9
+      pivot: {x: 0.4832551, y: 0.29637086}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -677,12 +655,12 @@ TextureImporter:
       name: Tilemap_Elevation_19
       rect:
         serializedVersion: 2
-        x: 192
-        y: 192
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 223
+        y: 163
+        width: 35
+        height: 54
+      alignment: 9
+      pivot: {x: 0.4818198, y: 0.2525341}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -699,12 +677,12 @@ TextureImporter:
       name: Tilemap_Elevation_20
       rect:
         serializedVersion: 2
-        x: 0
-        y: 128
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 447
+        y: 352
+        width: 34
+        height: 45
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25960422}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -721,12 +699,12 @@ TextureImporter:
       name: Tilemap_Elevation_21
       rect:
         serializedVersion: 2
-        x: 64
-        y: 128
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 0
+        y: 38
+        width: 65
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2613717}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -743,12 +721,12 @@ TextureImporter:
       name: Tilemap_Elevation_22
       rect:
         serializedVersion: 2
-        x: 128
-        y: 128
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        x: 281
+        y: 290
+        width: 47
+        height: 69
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3801097}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -765,8 +743,8 @@ TextureImporter:
       name: Tilemap_Elevation_23
       rect:
         serializedVersion: 2
-        x: 192
-        y: 128
+        x: 415
+        y: 96
         width: 64
         height: 64
       alignment: 0
@@ -789,10 +767,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 61
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5625912, y: 0.36834285}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -809,12 +787,12 @@ TextureImporter:
       name: Tilemap_Elevation_25
       rect:
         serializedVersion: 2
-        x: 64
+        x: 65
         y: 0
         width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        height: 36
+      alignment: 9
+      pivot: {x: 0.5198853, y: 0.23485845}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -833,10 +811,10 @@ TextureImporter:
         serializedVersion: 2
         x: 128
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 62
+        height: 42
+      alignment: 9
+      pivot: {x: 0.52052677, y: 0.22728212}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -853,12 +831,12 @@ TextureImporter:
       name: Tilemap_Elevation_27
       rect:
         serializedVersion: 2
-        x: 192
+        x: 223
         y: 0
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 109
+        height: 35
+      alignment: 9
+      pivot: {x: 0.52335185, y: 0.3000064}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -867,6 +845,160 @@ TextureImporter:
       bones: []
       spriteID: 7bfb6c9a13559a04bb98b34ede3482a1
       internalID: -590987496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TX Props_0
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 441
+        width: 46
+        height: 57
+      alignment: 9
+      pivot: {x: 0.48616692, y: 0.2990503}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 814c02d7f8f9d98468c14ce5db283a63
+      internalID: 544664276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TX Props_1
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 378
+        width: 39
+        height: 54
+      alignment: 9
+      pivot: {x: 0.41322604, y: 0.27610213}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3bc93ade4dad9848bac7f6aa277f483
+      internalID: -2068947769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TX Props_2
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 248
+        width: 38
+        height: 46
+      alignment: 9
+      pivot: {x: 0.55023813, y: 0.2648309}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4beeddcdbd677ba45b4847c5bd47746b
+      internalID: 263847381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TX Props_3
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 313
+        width: 39
+        height: 47
+      alignment: 9
+      pivot: {x: 0.53263366, y: 0.24275629}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c2450032d61074469860a956505aeba
+      internalID: 1891073456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TX Props_4
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 255
+        width: 36
+        height: 47
+      alignment: 9
+      pivot: {x: 0.55302936, y: 0.25629506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36b1a8597cd2cfb49b76c21a361d418e
+      internalID: -179378106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TX Props_5
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 128
+        width: 28
+        height: 41
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26719257}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 248fd7b824cad5848aefeefe5b6ec426
+      internalID: 1040235237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TX Props_6
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 346
+        width: 45
+        height: 78
+      alignment: 9
+      pivot: {x: 0.68383247, y: 0.40210158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d0b66c08fd33e24192c5855f3429434
+      internalID: -1429100864
       vertices: []
       indices: 
       edges: []
@@ -885,6 +1017,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      TX Props_0: 544664276
+      TX Props_1: -2068947769
+      TX Props_2: 263847381
+      TX Props_3: 1891073456
+      TX Props_4: -179378106
+      TX Props_5: 1040235237
+      TX Props_6: -1429100864
       Tilemap_Elevation_0: -1913826389900762773
       Tilemap_Elevation_1: -3729094827456700806
       Tilemap_Elevation_10: 584009005
