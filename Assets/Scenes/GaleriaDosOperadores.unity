@@ -486,8 +486,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -93.14}
-  m_SizeDelta: {x: 1026.252, y: 186.2798}
+  m_AnchoredPosition: {x: 702, y: -123.44}
+  m_SizeDelta: {x: 320.83, y: 110.6}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &81043741
 MonoBehaviour:
@@ -506,8 +506,8 @@ MonoBehaviour:
   playerInputSlotPrefab: {fileID: 5570574341516156080, guid: 209e205679298444890d8113a2e3135a, type: 3}
   fixedIconDisplayPrefab: {fileID: 1215010295476847171, guid: e0182aab43e4c354bbc7af0293cace4b, type: 3}
   textDisplayPrefab: {fileID: 5637475507489360165, guid: d94d9f22dedf0814fa1114239609a54e, type: 3}
-  successColor: {r: 0, g: 1, b: 0, a: 1}
-  failureColor: {r: 1, g: 0, b: 0, a: 1}
+  successColor: {r: 0, g: 0, b: 0, a: 1}
+  failureColor: {r: 1, g: 1, b: 1, a: 1}
   feedbackFlashDuration: 0.5
   panelBackgroundImage: {fileID: 81043742}
 --- !u!114 &81043742
@@ -523,7 +523,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_Color: {r: 0.5245282, g: 0.5245282, b: 0.5245282, a: 0.84705883}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8442,7 +8442,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1091589717}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8450,8 +8450,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -137.3}
-  m_SizeDelta: {x: 910, y: 100}
+  m_AnchoredPosition: {x: 0, y: -55.3}
+  m_SizeDelta: {x: 367.4487, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1091589719
 MonoBehaviour:
@@ -8473,8 +8473,8 @@ MonoBehaviour:
   m_ChildAlignment: 4
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 70, y: 70}
-  m_Spacing: {x: 5, y: 0}
+  m_CellSize: {x: 90, y: 90}
+  m_Spacing: {x: 10, y: 0}
   m_Constraint: 0
   m_ConstraintCount: 2
 --- !u!1001 &1173342658
@@ -8934,7 +8934,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1306598319
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8951,7 +8951,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 62}
+  m_AnchoredPosition: {x: 0, y: -67.00002}
   m_SizeDelta: {x: 0, y: -134}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1306598320
@@ -9202,7 +9202,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 2
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -9263,7 +9263,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 656, y: 446.86}
+  m_AnchoredPosition: {x: -799, y: 399}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1408996226
@@ -45148,8 +45148,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0.00016784668}
-  m_SizeDelta: {x: 118.46, y: 182.7}
+  m_AnchoredPosition: {x: -0.0000038146973, y: 0.00016784668}
+  m_SizeDelta: {x: 117.4308, y: 182.7}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1878243022
 MonoBehaviour:
