@@ -79,13 +79,16 @@ public class ItemController : MonoBehaviour, IInteractable
 
     public virtual void Interact(PlayerController player)
     {
-        if (isCollected && PlayerInventory.Instance.HasItemEntry(itemData)) 
+        if (isCollected && PlayerInventory.Instance.HasItemEntry(itemData))
         {
-             if(itemData is TotemData td) {
+            if (itemData is TotemData td)
+            {
                 if (PlayerInventory.Instance.HasTotemEntry(td, GetTotemStateFromWorld())) return;
-             } else {
+            }
+            else
+            {
                 if (PlayerInventory.Instance.HasItemEntry(itemData)) return;
-             }
+            }
         }
 
         isCollected = true; // Tentativa de coleta em progresso
@@ -104,55 +107,46 @@ public class ItemController : MonoBehaviour, IInteractable
         if (PlayerInventory.Instance == null)
         {
             Debug.LogError("ItemController: PlayerInventory.Instance é nulo. Não é possível adicionar item.", this);
-            isCollected = false; // Permite nova tentativa de interação
+            isCollected = false;
             return;
         }
 
         bool addedToInventory = false;
+        string itemName = itemData.Name;
 
         // Lógica para adicionar ao inventário com base no tipo de item
         if (itemData is TotemData totemDataInstance)
         {
             bool totemStateInWorld = GetTotemStateFromWorld();
             addedToInventory = PlayerInventory.Instance.AddTotemEntry(totemDataInstance, totemStateInWorld);
+
+            itemName += totemStateInWorld ? " preto" : " branco";
         }
-        else // Para outros tipos de ItemData (KeyData, etc.)
+        else
         {
             addedToInventory = PlayerInventory.Instance.AddItemEntry(itemData);
         }
 
         if (addedToInventory)
         {
-            Debug.Log($"ItemController: '{itemData.Name}' coletado e ADICIONADO ao inventário pelo ItemController.");
-
-            if (interactionCollider != null) interactionCollider.enabled = false; // Desabilita permanentemente após sucesso
-            if (spriteRenderer != null) spriteRenderer.enabled = false;
-
-            // Disparar um evento genérico "ItemColetado" para notificar outros sistemas (ex: UI, quests, IA)
-            var eventData = new Dictionary<string, object>()
+            Dictionary<string, object> eventData = new Dictionary<string, object>
             {
-                { "itemData", itemData },
-                { "collectedBy", player.gameObject }
+                ["game_event_type"] = "action",
+                ["game_event_description"] = "coletou " + itemName,
+                ["game_event_location"] = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,
+                ["game_event_position"] = new Position(transform.position.x, transform.position.y),
+                ["game_event_success"] = true
             };
-            if (itemData is TotemData)
-            {
-                eventData.Add("totemState", GetTotemStateFromWorld());
-            }
 
-            if (EventManager.Instance != null)
-            {
-                EventManager.TriggerEvent("ItemColetado", eventData);
-            }
-            else
-            {
-                Debug.LogWarning("ItemController: EventManager.Instance é nulo. Evento 'ItemColetado' não foi disparado.", this);
-            }
+            EventManager.TriggerEvent(GameStateManager.STRUCTURED_GAME_EVENT, eventData);
+            Debug.Log($"[ItemController] Evento de coleta emitido: coletou {itemName}");
 
-            Destroy(gameObject, 0.1f); // Destrói o GameObject do item no mundo
+            gameObject.SetActive(false);
+            Debug.Log($"ItemController: '{itemData.Name}' foi coletado e adicionado ao inventário.", this);
         }
         else
         {
-            Debug.LogWarning($"ItemController: Falha ao adicionar '{itemData.Name}' ao inventário. O item permanece no mundo.");
+            Debug.LogWarning($"ItemController: Falha ao adicionar '{itemData.Name}' ao inventário.", this);
             isCollected = false;
         }
     }

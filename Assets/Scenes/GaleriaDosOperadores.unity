@@ -9326,7 +9326,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ghostPanelUI: {fileID: 510720509}
   ghostTextUI: {fileID: 1528040816}
-  endpointSendData: http://localhost:3000/gamestate
+  endpointRunStart: http://localhost:8001/run/start
 --- !u!1 &1519304616
 GameObject:
   m_ObjectHideFlags: 0
@@ -95481,8 +95481,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b74c330767ca9645be6e4e8912b1b33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  observationRadius: 8
-  analysisRadius: 4
+  observationRadius: 6
+  analysisRadius: 2
   fieldOfViewAngle: 359.4
   observableLayer:
     serializedVersion: 2
