@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement; // NECESSÁRIO para SceneManager.GetActiveSce
 public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
 {
     [Header("Estado Atual do Desafio")]
-    [SerializeField] 
+    [SerializeField]
     private LogicalChallengeData currentChallengeData;
 
     // Lista dos itens atualmente colocados nos slots do desafio.
@@ -51,7 +51,7 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
             EventManager.StopListening(PlayerAttemptPlaceItemEvent, HandlePlayerAttemptPlaceItem);
         }
     }
-    
+
     public void LoadChallenge(LogicalChallengeData challengeToLoad)
     {
         if (challengeToLoad == null)
@@ -96,20 +96,20 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
 
     public void ClearCurrentChallenge()
     {
-        if (currentChallengeData != null) 
+        if (currentChallengeData != null)
         {
             Debug.Log($"ActiveChallengeHandler: Limpando desafio atual '{currentChallengeData.challengeName}'.");
             // Não dispara evento para GameStateManager, conforme solicitado
         }
         currentChallengeData = null;
-        InitializeChallengeSlots(); 
+        InitializeChallengeSlots();
 
         var eventData = new Dictionary<string, object>
         {
             { "challengeData", null },
-            { "filledSlotsData", new List<InventoryEntry?>(currentFilledSlots) } 
+            { "filledSlotsData", new List<InventoryEntry?>(currentFilledSlots) }
         };
-        TriggerEventIfPossible(ChallengeUIDataReadyEvent, eventData);       
+        TriggerEventIfPossible(ChallengeUIDataReadyEvent, eventData);
     }
 
     private void HandlePlayerAttemptPlaceItem(Dictionary<string, object> eventPayloadFromController)
@@ -117,7 +117,7 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
         bool placementSuccess = false;
         string placementDescription = "";
         InventoryEntry? placedItemEntry = null; // Usar Nullable para InventoryEntry
-        Position eventPosition = new Position(0,0); // Posição padrão
+        Position eventPosition = new Position(0, 0);
 
         if (PlayerController.Instance != null) // Garante que PlayerController exista para pegar a posição
         {
@@ -162,7 +162,6 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
                 placementDescription = $"O jogador tentou inserir o {placedItemEntry.Value.itemDefinition.Name} no Portal Lógico, mas o slot era inválido.";
                 if (PlayerInventory.Instance != null && placedItemEntry.HasValue)
                 {
-                     // Supondo que ForceAddItem existe e aceita InventoryEntry
                     PlayerInventory.Instance.ForceAddItem(placedItemEntry.Value);
                 }
             }
@@ -178,22 +177,11 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
                 var slotUpdatePayload = new Dictionary<string, object>
                 {
                     { "slotIndex", targetSlotIndex },
-                    { "itemEntry", placedItemEntry.Value } 
+                    { "itemEntry", placedItemEntry.Value }
                 };
                 TriggerEventIfPossible(ChallengeSlotUpdatedEvent, slotUpdatePayload);
             }
         }
-
-        // Dispara o evento de "tentativa" para GameStateManager
-        var gameStateEventPayload = new Dictionary<string, object>
-        {
-            { "game_event_type", "tentativa" },
-            { "game_event_description", placementDescription },
-            { "game_event_location", SceneManager.GetActiveScene().name },
-            { "game_event_position", eventPosition },
-            { "game_event_success", placementSuccess }
-        };
-        TriggerEventIfPossible(GameStateManager.STRUCTURED_GAME_EVENT, gameStateEventPayload);
 
         // Continua para avaliar o desafio SE a colocação foi bem-sucedida e todos os slots estão preenchidos
         if (placementSuccess && currentChallengeData != null && currentFilledSlots.All(slot => slot.HasValue))
@@ -213,7 +201,7 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
         }
 
         bool evaluationSuccess = currentChallengeData.solutionRule.Evaluate(
-            new List<InventoryEntry?>(currentFilledSlots), 
+            new List<InventoryEntry?>(currentFilledSlots),
             currentChallengeData.playerSlots
         );
 
@@ -230,14 +218,14 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
         }
 
         // Dispara evento de "tentativa" para GameStateManager sobre o resultado da avaliação
-        Position eventPosition = new Position(0,0);
-         if (PlayerController.Instance != null)
+        Position eventPosition = new Position(0, 0);
+        if (PlayerController.Instance != null)
         {
             eventPosition = new Position(PlayerController.Instance.transform.position.x, PlayerController.Instance.transform.position.y);
         }
         else
         {
-             Debug.LogWarning("ActiveChallengeHandler: PlayerController.Instance não encontrado para definir a posição do evento de avaliação.");
+            Debug.LogWarning("ActiveChallengeHandler: PlayerController.Instance não encontrado para definir a posição do evento de avaliação.");
         }
 
         var gameStateEventPayload = new Dictionary<string, object>
@@ -259,7 +247,7 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
 
         if (evaluationSuccess)
         {
-            TriggerEventIfPossible(ChallengeAttemptResultEvent, resultPayloadForUI); 
+            TriggerEventIfPossible(ChallengeAttemptResultEvent, resultPayloadForUI);
 
             if (currentChallengeData.rewardsOnSuccess != null)
             {
@@ -269,7 +257,7 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
                 }
             }
             // Guarda o nome do desafio antes de limpar
-            var completedChallengeDataForEvent = currentChallengeData; 
+            var completedChallengeDataForEvent = currentChallengeData;
             ClearCurrentChallenge(); // Limpa o desafio atual APÓS todas as operações que dependem dele.
             TriggerEventIfPossible(ChallengeCompletedEvent, new Dictionary<string, object> { { "challengeData", completedChallengeDataForEvent } }); // Usa o nome guardado
         }
@@ -281,7 +269,7 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
             }
             TriggerEventIfPossible(ChallengeAttemptResultEvent, resultPayloadForUI);
 
-            InitializeChallengeSlots(); 
+            InitializeChallengeSlots();
             var uiRefreshPayload = new Dictionary<string, object>
             {
                 { "challengeData", currentChallengeData }, // currentChallengeData ainda existe aqui

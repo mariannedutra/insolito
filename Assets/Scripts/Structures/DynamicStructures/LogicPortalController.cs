@@ -1,7 +1,8 @@
 // LogicalPortalController.cs
 using UnityEngine;
 using System.Collections.Generic;
-using System.Linq; 
+using System.Linq;
+using UnityEngine.SceneManagement;
 
 public class LogicalPortalController : MonoBehaviour, IInteractable
 {
@@ -72,11 +73,13 @@ public class LogicalPortalController : MonoBehaviour, IInteractable
             Debug.Log("LogicalPortalController: Todos os slots do desafio parecem estar preenchidos.", this);
             return;
         }
-        
+
         InventoryEntry consumedEntry;
         if (PlayerInventory.Instance.ConsumeSelectedItem(out consumedEntry))
         {
             Debug.Log($"LogicalPortalController: Item '{consumedEntry.itemDefinition.Name}' consumido do inventário. Tentando colocar no slot {targetSlotIndex}.", this);
+
+            EmitDepositActionEvent(consumedEntry);
 
             var eventPayload = new Dictionary<string, object>
             {
@@ -93,13 +96,36 @@ public class LogicalPortalController : MonoBehaviour, IInteractable
             {
                 Debug.LogError("LogicalPortalController: EventManager.Instance é nulo! Não é possível disparar PlayerAttemptPlaceItemEvent. DEVOLVENDO ITEM IMEDIATAMENTE.", this);
                 // Devolução crítica se o evento não puder ser disparado e o item já foi consumido
-                PlayerInventory.Instance.ForceAddItem(consumedEntry); 
+                PlayerInventory.Instance.ForceAddItem(consumedEntry);
             }
         }
         else
         {
             Debug.LogWarning($"LogicalPortalController: Falha ao consumir o item '{itemToPlace.itemDefinition.Name}' do inventário.", this);
         }
+    }
+
+    private void EmitDepositActionEvent(InventoryEntry depositedItem)
+    {
+        string itemName = depositedItem.itemDefinition.Name;
+
+        if (depositedItem.itemDefinition is TotemData && depositedItem.totem_IsTrue.HasValue)
+        {
+            bool totemState = depositedItem.totem_IsTrue.Value;
+            itemName += totemState ? " preto" : " branco";
+        }
+
+        Dictionary<string, object> depositEventData = new Dictionary<string, object>
+        {
+            ["game_event_type"] = "action",
+            ["game_event_description"] = "Depositou " + itemName,
+            ["game_event_location"] = SceneManager.GetActiveScene().name,
+            ["game_event_position"] = new Position(transform.position.x, transform.position.y),
+            ["game_event_success"] = true
+        };
+
+        EventManager.TriggerEvent(GameStateManager.STRUCTURED_GAME_EVENT, depositEventData);
+        Debug.Log($"[LogicalPortalController] Evento de depósito emitido: Depositou {itemName}");
     }
 
     // NOVO: Handler para o resultado da tentativa do desafio
@@ -110,6 +136,8 @@ public class LogicalPortalController : MonoBehaviour, IInteractable
             Debug.LogError("LogicalPortalController: Payload inválido para ChallengeAttemptResultEvent (faltando 'wasSuccessful').", this);
             return;
         }
+
+        EmitValidationAttemptEvent(wasSuccessful);
 
         if (wasSuccessful)
         {
@@ -149,5 +177,31 @@ public class LogicalPortalController : MonoBehaviour, IInteractable
                 Debug.Log("LogicalPortalController: Falha no desafio, mas itens não serão devolvidos (configuração ou payload inválido).", this);
             }
         }
+    }
+
+    private void EmitValidationAttemptEvent(bool wasSuccessful)
+    {
+        string challengeName = "Logic Portal";
+
+        if (ActiveChallengeHandler.Instance?.CurrentChallenge != null)
+        {
+            challengeName = ActiveChallengeHandler.Instance.CurrentChallenge.challengeID ?? "Logic Portal";
+        }
+
+        string gameStateDescription = wasSuccessful ?
+            $"Validação da combinação no {challengeName} bem-sucedida" :
+            $"Validação da combinação no {challengeName} falhou";
+
+        Dictionary<string, object> tentativaEventData = new Dictionary<string, object>
+        {
+            ["game_event_type"] = "tentativa",
+            ["game_event_description"] = gameStateDescription,
+            ["game_event_location"] = SceneManager.GetActiveScene().name,
+            ["game_event_position"] = new Position(transform.position.x, transform.position.y),
+            ["game_event_success"] = wasSuccessful
+        };
+
+        EventManager.TriggerEvent(GameStateManager.STRUCTURED_GAME_EVENT, tentativaEventData);
+        Debug.Log($"[LogicalPortalController] Evento de tentativa emitido: {gameStateDescription}");
     }
 }

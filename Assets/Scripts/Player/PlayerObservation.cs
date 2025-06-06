@@ -25,7 +25,9 @@ public class PlayerObservation : MonoBehaviour
 
     private struct ObservationStateData
     {
-        public bool HasTriggeredAnalysisInCurrentProximity;
+        public bool HasTriggeredObservation;
+        public bool HasTriggeredAnalysis;
+        public bool IsCurrentlyInAnalysisRange;
     }
 
     private void Start()
@@ -62,41 +64,41 @@ public class PlayerObservation : MonoBehaviour
 
             if (!trackedObjects.ContainsKey(obj))
             {
+                trackedObjects.Add(obj, new ObservationStateData { 
+                    HasTriggeredObservation = false,
+                    HasTriggeredAnalysis = false,
+                    IsCurrentlyInAnalysisRange = false
+                });
+            }
+
+            ObservationStateData currentState = trackedObjects[obj];
+
+            if (!currentState.HasTriggeredObservation)
+            {
                 genericData = GetGameObjectDataFromObserved(obj);
                 if (genericData != null)
                 {
-                    FirePlayerObservationEvent(obj, genericData); // Modificado para novo formato
+                    FirePlayerObservationEvent(obj, genericData);
+                    currentState.HasTriggeredObservation = true;
                 }
-                trackedObjects.Add(obj, new ObservationStateData { HasTriggeredAnalysisInCurrentProximity = false });
             }
 
-            if (trackedObjects.TryGetValue(obj, out ObservationStateData currentState))
+            float distanceToObj = Vector2.Distance(transform.position, obj.transform.position);
+            bool isInAnalysisRange = distanceToObj <= analysisRadius;
+
+            if (isInAnalysisRange && !currentState.HasTriggeredAnalysis)
             {
-                float distanceToObj = Vector2.Distance(transform.position, obj.transform.position);
-
-                if (distanceToObj <= analysisRadius)
+                if (genericData == null) genericData = GetGameObjectDataFromObserved(obj);
+                
+                if (genericData != null)
                 {
-                    if (!currentState.HasTriggeredAnalysisInCurrentProximity)
-                    {
-                        if (genericData == null) genericData = GetGameObjectDataFromObserved(obj);
-                        
-                        if (genericData != null)
-                        {
-                            FirePlayerAnalysisEvent(obj, genericData); // Modificado para novo formato
-                            currentState.HasTriggeredAnalysisInCurrentProximity = true;
-                            trackedObjects[obj] = currentState;
-                        }
-                    }
-                }
-                else
-                {
-                    if (currentState.HasTriggeredAnalysisInCurrentProximity)
-                    {
-                        currentState.HasTriggeredAnalysisInCurrentProximity = false;
-                        trackedObjects[obj] = currentState;
-                    }
+                    FirePlayerAnalysisEvent(obj, genericData);
+                    currentState.HasTriggeredAnalysis = true;
                 }
             }
+
+            currentState.IsCurrentlyInAnalysisRange = isInAnalysisRange;
+            trackedObjects[obj] = currentState;
         }
 
         List<GameObject> objectsThatLeftView = new List<GameObject>();
@@ -218,6 +220,21 @@ public class PlayerObservation : MonoBehaviour
         {
             Debug.Log($"Disparando evento ESTRUTURADO de ANALISE para {obj.name} via GameStateManager.STRUCTURED_GAME_EVENT");
             EventManager.TriggerEvent(GameStateManager.STRUCTURED_GAME_EVENT, payload);
+        }
+    }
+
+    public void ResetAllObservationStates()
+    {
+        trackedObjects.Clear();
+        Debug.Log("Estados de observação resetados para todos os objetos.");
+    }
+
+    public void ResetObjectObservationState(GameObject obj)
+    {
+        if (trackedObjects.ContainsKey(obj))
+        {
+            trackedObjects.Remove(obj);
+            Debug.Log($"Estado de observação resetado para {obj.name}.");
         }
     }
 

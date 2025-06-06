@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: AND_Challenge
   m_EditorClassIdentifier: 
   challengeID: "CONJUN\xC7\xC3O"
-  challengeName: "Desafio da Conjun\xE7\xE3o"
+  challengeName: "Desafio da Conjun\xE7\xE3o que parece esperar dois totens da coruja..."
   uiDescription: "Desafio da Conjun\xE7\xE3o"
   playerSlots:
   - slotIdentifier: 
