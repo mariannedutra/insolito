@@ -25,10 +25,12 @@ public class EnemyMovement : MonoBehaviour
     private Vector3 startPosition;
     private int direction = 1;
     private Vector2 moveDirection;
+    private SpriteRenderer spriteRenderer;
 
     void Start()
     {
         startPosition = transform.position;
+        spriteRenderer = GetComponent<SpriteRenderer>();
 
         // Define a direção inicial com base no padrão
         switch (movePattern)
@@ -69,6 +71,15 @@ public class EnemyMovement : MonoBehaviour
             }
 
             startPosition = transform.position;
+        }
+
+        if (moveDirection.x * direction < 0)
+        {
+            spriteRenderer.flipX = true;
+        }
+        else if (moveDirection.x * direction > 0)
+        {
+            spriteRenderer.flipX = false;
         }
     }
 
