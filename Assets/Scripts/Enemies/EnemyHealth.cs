@@ -5,18 +5,17 @@ public class EnemyHealth : MonoBehaviour
 {
     [Header("Health Settings")]
     [SerializeField] private int maxHealth = 100;
+
     [SerializeField] private int currentHealth;
 
     [Header("Blink Settings")]
     [SerializeField] private float blinkDuration = 0.1f;
     [SerializeField] private int blinkCount = 5;
-
     [SerializeField] private float damageBlinkDuration = 0.05f;
     [SerializeField] private int damageBlinkCount = 3;
-
     private bool isBlinkingFromDamage = false;
-    private bool isDying = false;
 
+    private bool isDying = false;
     private SpriteRenderer spriteRenderer;
     private EnemyMovement movement;
 
@@ -37,7 +36,7 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        if (isDying) return;
+        if (isDying) return; // não recebe dano se já tá morrendo
 
         currentHealth -= damage;
 
@@ -51,8 +50,6 @@ public class EnemyHealth : MonoBehaviour
     {
         isBlinkingFromDamage = true;
 
-        if (movement != null) movement.enabled = false;
-
         for (int i = 0; i < damageBlinkCount; i++)
         {
             spriteRenderer.enabled = false;
@@ -60,8 +57,6 @@ public class EnemyHealth : MonoBehaviour
             spriteRenderer.enabled = true;
             yield return new WaitForSeconds(damageBlinkDuration);
         }
-
-        if (movement != null && !isDying) movement.enabled = true;
 
         isBlinkingFromDamage = false;
     }
@@ -79,6 +74,8 @@ public class EnemyHealth : MonoBehaviour
     {
         isDying = true;
 
+        // Parar movimento se tiver script
+        // EnemyMovement movement = GetComponent<EnemyMovement>();
         if (movement != null) movement.enabled = false;
 
         for (int i = 0; i < blinkCount; i++)
@@ -89,7 +86,7 @@ public class EnemyHealth : MonoBehaviour
             yield return new WaitForSeconds(blinkDuration);
         }
 
-        Die();
+        Die(); // Chama a função padrão após piscar
     }
 
     public void Die()
