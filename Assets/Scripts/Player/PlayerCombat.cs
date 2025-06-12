@@ -17,7 +17,7 @@ public class PlayerCombat : MonoBehaviour
     {
         cooldownTimer -= Time.deltaTime;
 
-        if (Input.GetKeyDown(KeyCode.Space) && cooldownTimer <= 0f)
+        if (Input.GetKeyDown(KeyCode.K) && cooldownTimer <= 0f)
         {
             Attack();
             cooldownTimer = attackCooldown;
@@ -35,6 +35,7 @@ public class PlayerCombat : MonoBehaviour
             if (enemyHealth != null)
             {
                 enemyHealth.TakeDamage(attackDamage);
+                Debug.Log($"Dano causado: {attackDamage} ao inimigo: {enemy.name}");
             }
         }
     }
