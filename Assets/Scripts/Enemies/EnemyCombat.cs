@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class EnemyCombat : MonoBehaviour
 {
@@ -8,6 +9,13 @@ public class EnemyCombat : MonoBehaviour
     [SerializeField] private float attackCooldown = 3f;
 
     private float lastAttackTime = -Mathf.Infinity;
+    private bool isAttacking = false;
+    private Animator animator;
+
+    private void Awake()
+    {
+        animator = GetComponent<Animator>();
+    }
 
     // Dano ao encostar
     private void OnTriggerEnter2D(Collider2D collision)
@@ -34,10 +42,27 @@ public class EnemyCombat : MonoBehaviour
 
                 if (player != null)
                 {
-                    player.TakeDamage(hitDamageAmount);
-                    lastAttackTime = Time.time;
+                    StartCoroutine(PerformAttack(player));
                 }
             }
         }
+    }
+
+    private IEnumerator PerformAttack(PlayerHealth player)
+    {
+        isAttacking = true;
+        lastAttackTime = Time.time;
+
+        animator.SetTrigger("Attack");
+
+        // Apply damage
+        player.TakeDamage(hitDamageAmount);
+
+        // Wait for the attack animation to finish
+        yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length);
+
+        animator.ResetTrigger("Attack");
+
+        isAttacking = false;
     }
 }

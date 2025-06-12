@@ -48,9 +48,10 @@ GameObject:
   - component: {fileID: -6213415837897972513}
   - component: {fileID: -3536587929894471414}
   - component: {fileID: 4669625258224628133}
+  - component: {fileID: 5993036506940776734}
   m_Layer: 0
   m_Name: Enemy
-  m_TagString: Untagged
+  m_TagString: Enemies
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -65,7 +66,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 10.08, y: -6.72, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2.0426, y: 2.0426, z: 2.0426}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1284720578509526193}
@@ -115,12 +116,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 9
-  m_Sprite: {fileID: 7482667652216324306, guid: c478dfefec9513d40b79aafbbb7b9aba, type: 3}
-  m_Color: {r: 0.3773585, g: 0.3773585, b: 0.3773585, a: 1}
+  m_Sprite: {fileID: -164545597454530646, guid: 5f771ff79d96a254993af1c34afe6192, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1.04, y: 1.08}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -166,13 +167,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 2
-  patrolDistance: 0
+  patrolDistance: 3
   movePattern: 2
   wallCheck: {fileID: 1284720578509526193}
   wallCheckDistance: 0.5
   wallLayer:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 384
 --- !u!114 &8037810426883129773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187,6 +188,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 100
   currentHealth: 100
+  blinkDuration: 0.1
+  blinkCount: 5
+  damageBlinkDuration: 0.05
+  damageBlinkCount: 3
 --- !u!114 &5975342048560551787
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -239,9 +244,9 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
-    newSize: {x: 1, y: 1}
+    pivot: {x: 0.51525915, y: 0.21346495}
+    oldSize: {x: 1.04, y: 1.08}
+    newSize: {x: 1.04, y: 1.08}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -260,7 +265,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdefb072e37f24b49bcff233f2c039ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyType: 0
+  enemyType: 1
 --- !u!114 &4669625258224628133
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -301,7 +306,7 @@ MonoBehaviour:
     m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
-  m_PointLightInnerRadius: 0
+  m_PointLightInnerRadius: 0.22494586
   m_PointLightOuterRadius: 1.15
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
@@ -313,3 +318,25 @@ MonoBehaviour:
   - {x: 1.396498, y: -1.3696152, z: 0}
   - {x: 1.3932886, y: 1.2888783, z: 0}
   - {x: -1.3737057, y: 1.3124903, z: 0}
+--- !u!95 &5993036506940776734
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716850804882967182}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 873492aaefedbd24c81d9e5ed7c8bf95, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 1
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
