@@ -4,12 +4,13 @@ public class PlayerAnim : MonoBehaviour
 {
     private PlayerController player;
     private Animator anim;
-    private PlayerCombat combat;
+
+
+
     void Start()
     {
         player = GetComponent<PlayerController>();
         anim = GetComponent<Animator>();
-        combat = GetComponent<PlayerCombat>();
     }
 
     void Update()

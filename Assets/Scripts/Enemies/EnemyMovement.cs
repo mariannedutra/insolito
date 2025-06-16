@@ -1,17 +1,18 @@
+using System.Collections;
 using UnityEngine;
 
-// OBJETIVO: Este script é o "cérebro" do inimigo.
-// Controla os estados (Patrulha, Perseguição), a movimentação e as animações de movimento.
-// Também decide QUANDO o inimigo deve atacar.
 public class EnemyMovement : MonoBehaviour
 {
+    private enum State { Patrol, Chase, Attack }
+
     public enum MovePattern { Horizontal, Vertical, CircularClockwise, CircularCounterClockwise, Stationary }
-    private enum State { Patrol, Chase }
+
+    [Header("State Machine")]
+    [SerializeField] private State currentState = State.Patrol;
 
     [Header("AI Settings")]
-    [SerializeField] private State currentState = State.Patrol;
     [SerializeField] private float detectionRadius = 5f;
-    [SerializeField] private float chaseRadius = 8f; 
+    [SerializeField] private float chaseRadius = 8f;
 
     [Header("Patrol Settings")]
     [SerializeField] private MovePattern movePattern = MovePattern.Horizontal;
@@ -24,6 +25,7 @@ public class EnemyMovement : MonoBehaviour
     [Header("Combat Settings")]
     [SerializeField] private float attackRange = 1.5f;
     [SerializeField] private float attackCooldown = 2f;
+    [SerializeField] private float attackAnimationDuration = 0.6f; // Duração da animação de ataque
 
     [Header("Wall Detection")]
     [SerializeField] private Transform wallCheck;
@@ -33,21 +35,21 @@ public class EnemyMovement : MonoBehaviour
     // Componentes e variáveis de controlo
     private Transform player;
     private SpriteRenderer spriteRenderer;
-    private EnemyCombat combatController; // Referência para o script de combate
-    private Animator animator;            // Referência para o Animator
+    private EnemyCombat combatController;
+    private Animator animator;
 
     // Variáveis de movimento e combate
     private Vector3 patrolStartPosition;
     private int patrolDirection = 1;
     private Vector2 patrolMoveDirection;
-    private float lastAttackTime = -Mathf.Infinity; // Inicia o cooldown como "pronto"
+    private float lastAttackTime = -Mathf.Infinity;
 
     void Start()
     {
         // --- Obtém componentes ---
         spriteRenderer = GetComponent<SpriteRenderer>();
         combatController = GetComponent<EnemyCombat>();
-        animator = GetComponent<Animator>(); // Obtém o Animator diretamente
+        animator = GetComponent<Animator>();
         player = GameObject.FindGameObjectWithTag("Player").transform;
 
         // --- Configuração inicial da patrulha ---
@@ -59,6 +61,7 @@ public class EnemyMovement : MonoBehaviour
     {
         if (player == null) return;
 
+        // A máquina de estados agora gere os 3 comportamentos.
         switch (currentState)
         {
             case State.Patrol:
@@ -67,29 +70,31 @@ public class EnemyMovement : MonoBehaviour
             case State.Chase:
                 HandleChaseState();
                 break;
+            case State.Attack:
+                // Enquanto ataca, o inimigo não faz nada aqui. A corrotina está no controlo.
+                break;
         }
     }
 
     private void HandlePatrolState()
     {
-        // Verifica se o jogador está perto para iniciar a perseguição
+        // Se detetar o jogador, começa a perseguir.
         if (Vector2.Distance(transform.position, player.position) <= detectionRadius)
         {
             currentState = State.Chase;
             return;
         }
 
+        // Lógica de movimento da patrulha...
         if (movePattern == MovePattern.Stationary)
         {
-            animator.SetFloat("speed", 0); // Animação de Idle
+            animator.SetFloat("speed", 0);
             return;
         }
         
-        // --- Lógica de Movimento da Patrulha ---
-        animator.SetFloat("speed", patrolSpeed); // Ativa a animação de caminhada
+        animator.SetFloat("speed", patrolSpeed);
         transform.Translate(patrolMoveDirection * patrolDirection * patrolSpeed * Time.deltaTime);
-        
-        // Inverte a direção se necessário (lógica de patrulha original)
+
         RaycastHit2D wallHit = Physics2D.Raycast(wallCheck.position, patrolMoveDirection * patrolDirection, wallCheckDistance, wallLayer);
         if (wallHit.collider != null || Vector3.Distance(transform.position, patrolStartPosition) >= patrolDistance)
         {
@@ -102,36 +107,58 @@ public class EnemyMovement : MonoBehaviour
 
     private void HandleChaseState()
     {
-        // Se o jogador fugir, volta a patrulhar
+        // Se o jogador fugir, volta a patrulhar.
         float distanceToPlayer = Vector2.Distance(transform.position, player.position);
         if (distanceToPlayer > chaseRadius)
         {
             currentState = State.Patrol;
-            patrolStartPosition = transform.position;
             return;
         }
 
-        FlipSprite(player.position.x - transform.position.x);
-
-        // Se estiver no alcance de ataque, ATACA
-        if (distanceToPlayer <= attackRange)
+        // Verifica se pode atacar.
+        bool isCooldownReady = Time.time >= lastAttackTime + attackCooldown;
+        if (distanceToPlayer <= attackRange && isCooldownReady)
         {
-            animator.SetFloat("speed", 0); // Para de andar para atacar
-            
-            // Verifica se o cooldown do ataque já passou
-            if (Time.time >= lastAttackTime + attackCooldown)
-            {
-                lastAttackTime = Time.time; // Reinicia o timer do cooldown
-                combatController.ExecuteAttack(player); 
-            }
+            // Se pode atacar, muda para o estado de ataque e inicia a corrotina.
+            currentState = State.Attack;
+            StartCoroutine(AttackCoroutine());
         }
-        // Se não, PERSEGUE o jogador
         else
         {
-            animator.SetFloat("speed", chaseSpeed); // Ativa a animação de perseguição
+            // Se não, continua a perseguir.
+            animator.SetFloat("speed", chaseSpeed);
             transform.position = Vector2.MoveTowards(transform.position, player.position, chaseSpeed * Time.deltaTime);
+            FlipSprite(player.position.x - transform.position.x);
         }
     }
+
+    // A corrotina gere todo o ciclo de ataque.
+    private IEnumerator AttackCoroutine()
+    {
+        // 1. Para o movimento e atualiza o timer do cooldown.
+        animator.SetFloat("speed", 0);
+        lastAttackTime = Time.time;
+
+        // 2. Manda o script de combate executar o ataque (animação e dano).
+        combatController.ExecuteAttack(player);
+        
+        // 3. Espera a duração da animação. O inimigo fica "preso" no estado Attack.
+        yield return new WaitForSeconds(attackAnimationDuration);
+
+        // 4. Depois de esperar, reavalia a situação para decidir o próximo estado.
+        if (Vector2.Distance(transform.position, player.position) > chaseRadius)
+        {
+            // Se o jogador fugiu, volta a patrulhar.
+            currentState = State.Patrol;
+        }
+        else
+        {
+            // Se o jogador ainda está perto, volta a persegui-lo.
+            currentState = State.Chase;
+        }
+    }
+    
+    // --- Funções Auxiliares (sem alterações) ---
 
     private void InvertPatrolDirection()
     {
