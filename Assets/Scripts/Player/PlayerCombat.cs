@@ -3,17 +3,15 @@ using UnityEngine;
 public class PlayerCombat : MonoBehaviour
 {
     [Header("Combat Settings")]
-    [SerializeField] private float attackRange = 1f;
+    [SerializeField] private float attackRange = 3f;
     [SerializeField] private int attackDamage = 20;
-    [SerializeField] private float attackCooldown = 1f;
+    [SerializeField] private float attackCooldown = 2f;
 
     [Header("References")]
     [SerializeField] private Transform attackPoint;
     [SerializeField] private LayerMask enemyLayer;
 
     private float cooldownTimer = 0f;
-    private Animator anim; 
-
     void Update()
     {
         cooldownTimer -= Time.deltaTime;

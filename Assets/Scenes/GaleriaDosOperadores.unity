@@ -7957,6 +7957,14 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Enemies
       objectReference: {fileID: 0}
+    - target: {fileID: 5975342048560551787, guid: a1ba76bfaf3063448a98e6499205d9d9, type: 3}
+      propertyPath: hitDamageAmount
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5975342048560551787, guid: a1ba76bfaf3063448a98e6499205d9d9, type: 3}
+      propertyPath: collisionDamageAmount
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 5993036506940776734, guid: a1ba76bfaf3063448a98e6499205d9d9, type: 3}
       propertyPath: m_AnimatePhysics
       value: 0
@@ -8618,7 +8626,7 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
-  m_AnimatePhysics: 1
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
@@ -15891,7 +15899,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 716850804882967182, guid: a1ba76bfaf3063448a98e6499205d9d9, type: 3}
-      insertIndex: -1
+      insertIndex: 3
       addedObject: {fileID: 510656689}
   m_SourcePrefab: {fileID: 100100000, guid: a1ba76bfaf3063448a98e6499205d9d9, type: 3}
 --- !u!1 &628676047
@@ -96046,9 +96054,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50250359c6198ec4bacfdf07cf34cae4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  attackRange: 1
-  attackDamage: 20
-  attackCooldown: 1
+  attackRange: 1.63
+  attackDamage: 30
+  attackCooldown: 0.5
   attackPoint: {fileID: 6587215446620627077}
   enemyLayer:
     serializedVersion: 2
