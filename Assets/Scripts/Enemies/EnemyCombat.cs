@@ -1,8 +1,6 @@
 using System.Collections;
 using UnityEngine;
 
-// OBJETIVO: Este script é responsável por EXECUTAR as ações de combate do inimigo.
-// Ele não decide QUANDO atacar, apenas executa a ação quando solicitado.
 public class EnemyCombat : MonoBehaviour
 {
     [Header("Damage Settings")]
@@ -30,13 +28,22 @@ public class EnemyCombat : MonoBehaviour
     }
 
     // Esta é a função pública que o EnemyMovement irá chamar.
-    public void ExecuteAttack()
+    // Função pública que o EnemyMovement irá chamar, agora passando o alvo.
+    public void ExecuteAttack(Transform playerTarget)
     {
-        // Toca a animação de ataque
+        // 1. Toca a animação de ataque
         animator.SetTrigger("attacking");
-        
-        // Futuramente, o dano pode ser aplicado aqui, talvez com um delay
-        // para sincronizar com a animação, ou através de um Animation Event.
-        Debug.Log("Inimigo executou o ataque!");
+
+        // 2. Tenta encontrar o componente de vida no alvo
+        if (playerTarget != null)
+        {
+            PlayerHealth playerHealth = playerTarget.GetComponent<PlayerHealth>();
+            if (playerHealth != null)
+            {
+                // 3. Aplica o dano do ataque animado
+                playerHealth.TakeDamage(hitDamageAmount);
+                Debug.Log("Inimigo atacou e causou " + hitDamageAmount + " de dano!");
+            }
+        }
     }
 }

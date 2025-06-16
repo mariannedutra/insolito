@@ -122,7 +122,7 @@ public class EnemyMovement : MonoBehaviour
             if (Time.time >= lastAttackTime + attackCooldown)
             {
                 lastAttackTime = Time.time; // Reinicia o timer do cooldown
-                combatController.ExecuteAttack(); // MANDA o EnemyCombat atacar
+                combatController.ExecuteAttack(player); 
             }
         }
         // Se não, PERSEGUE o jogador
