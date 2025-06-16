@@ -1,95 +1,174 @@
 using UnityEngine;
 
+// OBJETIVO: Este script é o "cérebro" do inimigo.
+// Controla os estados (Patrulha, Perseguição), a movimentação e as animações de movimento.
+// Também decide QUANDO o inimigo deve atacar.
 public class EnemyMovement : MonoBehaviour
 {
-    public enum MovePattern
-    {
-        Horizontal,
-        Vertical,
-        CircularClockwise,
-        CircularCounterClockwise
-    }
+    public enum MovePattern { Horizontal, Vertical, CircularClockwise, CircularCounterClockwise, Stationary }
+    private enum State { Patrol, Chase }
 
-    [Header("Basic Settings")]
-    [SerializeField] private float moveSpeed = 2f;
+    [Header("AI Settings")]
+    [SerializeField] private State currentState = State.Patrol;
+    [SerializeField] private float detectionRadius = 5f;
+    [SerializeField] private float chaseRadius = 8f; 
+
+    [Header("Patrol Settings")]
+    [SerializeField] private MovePattern movePattern = MovePattern.Horizontal;
+    [SerializeField] private float patrolSpeed = 1.5f;
     [SerializeField] public float patrolDistance = 3f;
 
-    [Header("MoveSet Settings")]
-    [SerializeField] private MovePattern movePattern = MovePattern.Horizontal;
+    [Header("Chase Settings")]
+    [SerializeField] private float chaseSpeed = 3f;
+
+    [Header("Combat Settings")]
+    [SerializeField] private float attackRange = 1.5f;
+    [SerializeField] private float attackCooldown = 2f;
 
     [Header("Wall Detection")]
     [SerializeField] private Transform wallCheck;
     [SerializeField] private float wallCheckDistance = 0.5f;
     [SerializeField] private LayerMask wallLayer;
 
-    private Vector3 startPosition;
-    private int direction = 1;
-    private Vector2 moveDirection;
+    // Componentes e variáveis de controlo
+    private Transform player;
     private SpriteRenderer spriteRenderer;
+    private EnemyCombat combatController; // Referência para o script de combate
+    private Animator animator;            // Referência para o Animator
+
+    // Variáveis de movimento e combate
+    private Vector3 patrolStartPosition;
+    private int patrolDirection = 1;
+    private Vector2 patrolMoveDirection;
+    private float lastAttackTime = -Mathf.Infinity; // Inicia o cooldown como "pronto"
 
     void Start()
     {
-        startPosition = transform.position;
+        // --- Obtém componentes ---
         spriteRenderer = GetComponent<SpriteRenderer>();
+        combatController = GetComponent<EnemyCombat>();
+        animator = GetComponent<Animator>(); // Obtém o Animator diretamente
+        player = GameObject.FindGameObjectWithTag("Player").transform;
 
-        // Define a direção inicial com base no padrão
-        switch (movePattern)
-        {
-            case MovePattern.Vertical:
-                moveDirection = Vector2.up;
-                break;
-            case MovePattern.Horizontal:
-            case MovePattern.CircularClockwise:
-            case MovePattern.CircularCounterClockwise:
-                moveDirection = Vector2.right;
-                break;
-        }
+        // --- Configuração inicial da patrulha ---
+        patrolStartPosition = transform.position;
+        InitializePatrolDirection();
     }
 
     void Update()
     {
-        transform.Translate(moveDirection * direction * moveSpeed * Time.deltaTime);
+        if (player == null) return;
 
-        RaycastHit2D wallHit = Physics2D.Raycast(wallCheck.position, moveDirection * direction, wallCheckDistance, wallLayer);
-
-        if (wallHit.collider != null || (patrolDistance > 0 && Vector3.Distance(transform.position, startPosition) >= patrolDistance))
+        switch (currentState)
         {
-            switch (movePattern)
+            case State.Patrol:
+                HandlePatrolState();
+                break;
+            case State.Chase:
+                HandleChaseState();
+                break;
+        }
+    }
+
+    private void HandlePatrolState()
+    {
+        // Verifica se o jogador está perto para iniciar a perseguição
+        if (Vector2.Distance(transform.position, player.position) <= detectionRadius)
+        {
+            currentState = State.Chase;
+            return;
+        }
+
+        if (movePattern == MovePattern.Stationary)
+        {
+            animator.SetFloat("speed", 0); // Animação de Idle
+            return;
+        }
+        
+        // --- Lógica de Movimento da Patrulha ---
+        animator.SetFloat("speed", patrolSpeed); // Ativa a animação de caminhada
+        transform.Translate(patrolMoveDirection * patrolDirection * patrolSpeed * Time.deltaTime);
+        
+        // Inverte a direção se necessário (lógica de patrulha original)
+        RaycastHit2D wallHit = Physics2D.Raycast(wallCheck.position, patrolMoveDirection * patrolDirection, wallCheckDistance, wallLayer);
+        if (wallHit.collider != null || Vector3.Distance(transform.position, patrolStartPosition) >= patrolDistance)
+        {
+            InvertPatrolDirection();
+            patrolStartPosition = transform.position;
+        }
+
+        FlipSprite(patrolMoveDirection.x * patrolDirection);
+    }
+
+    private void HandleChaseState()
+    {
+        // Se o jogador fugir, volta a patrulhar
+        float distanceToPlayer = Vector2.Distance(transform.position, player.position);
+        if (distanceToPlayer > chaseRadius)
+        {
+            currentState = State.Patrol;
+            patrolStartPosition = transform.position;
+            return;
+        }
+
+        FlipSprite(player.position.x - transform.position.x);
+
+        // Se estiver no alcance de ataque, ATACA
+        if (distanceToPlayer <= attackRange)
+        {
+            animator.SetFloat("speed", 0); // Para de andar para atacar
+            
+            // Verifica se o cooldown do ataque já passou
+            if (Time.time >= lastAttackTime + attackCooldown)
             {
-                case MovePattern.Horizontal:
-                case MovePattern.Vertical:
-                    direction *= -1;
-                    break;
-
-                case MovePattern.CircularClockwise:
-                    moveDirection = Rotate90Clockwise(moveDirection);
-                    break;
-
-                case MovePattern.CircularCounterClockwise:
-                    moveDirection = Rotate90CounterClockwise(moveDirection);
-                    break;
+                lastAttackTime = Time.time; // Reinicia o timer do cooldown
+                combatController.ExecuteAttack(); // MANDA o EnemyCombat atacar
             }
-
-            startPosition = transform.position;
         }
-
-        if (moveDirection.x * direction < 0)
+        // Se não, PERSEGUE o jogador
+        else
         {
-            spriteRenderer.flipX = true;
-        }
-        else if (moveDirection.x * direction > 0)
-        {
-            spriteRenderer.flipX = false;
+            animator.SetFloat("speed", chaseSpeed); // Ativa a animação de perseguição
+            transform.position = Vector2.MoveTowards(transform.position, player.position, chaseSpeed * Time.deltaTime);
         }
     }
 
-    private Vector2 Rotate90Clockwise(Vector2 dir)
+    private void InvertPatrolDirection()
     {
-        return new Vector2(dir.y, -dir.x);
+        switch (movePattern)
+        {
+            case MovePattern.Horizontal:
+            case MovePattern.Vertical:
+                patrolDirection *= -1;
+                break;
+            case MovePattern.CircularClockwise:
+                patrolMoveDirection = new Vector2(patrolMoveDirection.y, -patrolMoveDirection.x);
+                break;
+            case MovePattern.CircularCounterClockwise:
+                patrolMoveDirection = new Vector2(-patrolMoveDirection.y, patrolMoveDirection.x);
+                break;
+        }
     }
 
-    private Vector2 Rotate90CounterClockwise(Vector2 dir)
+    private void InitializePatrolDirection()
     {
-        return new Vector2(-dir.y, dir.x);
+        if (movePattern == MovePattern.Vertical) patrolMoveDirection = Vector2.up;
+        else patrolMoveDirection = Vector2.right;
+    }
+
+    private void FlipSprite(float direction)
+    {
+        if (direction > 0.01f) spriteRenderer.flipX = false;
+        else if (direction < -0.01f) spriteRenderer.flipX = true;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, detectionRadius);
+        Gizmos.color = Color.blue;
+        Gizmos.DrawWireSphere(transform.position, chaseRadius);
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, attackRange);
     }
 }
