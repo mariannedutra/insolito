@@ -4,10 +4,12 @@ public class PlayerAnim : MonoBehaviour
 {
     private PlayerController player;
     private Animator anim;
+    private PlayerCombat combat;
     void Start()
     {
         player = GetComponent<PlayerController>();
         anim = GetComponent<Animator>();
+        combat = GetComponent<PlayerCombat>();
     }
 
     void Update()
@@ -28,6 +30,11 @@ public class PlayerAnim : MonoBehaviour
         else if (player.direction.x < 0)
         {
             transform.eulerAngles = new Vector2(0, 180);
+        }
+
+        if (Input.GetKeyDown(KeyCode.K))
+        {
+            anim.SetTrigger("attack");
         }
         
     }

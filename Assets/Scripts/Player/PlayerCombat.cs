@@ -12,6 +12,7 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] private LayerMask enemyLayer;
 
     private float cooldownTimer = 0f;
+    private Animator anim; 
 
     void Update()
     {
@@ -24,7 +25,7 @@ public class PlayerCombat : MonoBehaviour
         }
     }
 
-    void Attack()
+    public void Attack()
     {
         // Detectar inimigos próximos
         Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, enemyLayer);
