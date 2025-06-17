@@ -28,25 +28,6 @@ public class PlayerController : Singleton<PlayerController>
         PlayerInventory.Instance?.AddTestItems();
     }
 
-    // private void OnEnable()
-    // {
-    //     // Debug.Log("PlayerController OnEnable called.", this);
-
-    //     if (EventManager.Instance != null)
-    //     {
-    //         EventManager.StartListening("ItemColetado", OnItemColetado);
-    //     }
-    //     else
-    //     {
-    //         Debug.LogError("EventManager Instance is null in OnEnable.", this);
-    //     }
-    // }
-
-    // private void OnDisable()
-    // {
-    //     EventManager.StopListening("ItemColetado", OnItemColetado);
-    // }
-
     private void Update()
     {
         moveDirection.x = Input.GetAxisRaw("Horizontal");
@@ -58,30 +39,11 @@ public class PlayerController : Singleton<PlayerController>
         rigidBody.MovePosition(rigidBody.position + moveDirection * moveSpeed * Time.fixedDeltaTime);
     }
 
-    // private void OnItemColetado(Dictionary<string, object> eventData)
-    // {
-    //     if (!eventData.TryGetValue("itemData", out object itemDataObject) || !(itemDataObject is ItemData collectedItemData))
-    //     {
-    //         Debug.LogError("[PlayerController] OnItemColetado: 'itemData' ausente ou inválido nos dados do evento.", this);
-    //         return;
-    //     }
-
-    //     string logMessage = $"[PlayerController] Evento 'ItemColetado' recebido para o item: '{collectedItemData.Name}'.";
-
-    //     if (collectedItemData is TotemData && eventData.TryGetValue("totemState", out object totemStateObject) && totemStateObject is bool totemStateValue)
-    //     {
-    //         logMessage += $" (Totem, Estado: {totemStateValue})";
-    //     }
-
-    //     Debug.Log(logMessage + " O ItemController tratou a adição ao inventário.");
-
-    // }
-        
     public PlayerState GetCurrentPlayerState()
     {
-        string currentLocation = SceneManager.GetActiveScene().name; 
+        string currentLocation = SceneManager.GetActiveScene().name;
         Position currentPosition = new Position(transform.position.x, transform.position.y);
-        
+
         string[] currentInventory = new string[0]; // Default to empty
         {
             IReadOnlyList<InventoryEntry> entries = PlayerInventory.Instance.GetAllEntries();
@@ -101,5 +63,15 @@ public class PlayerController : Singleton<PlayerController>
         }
 
         return new PlayerState(currentLocation, currentPosition, currentInventory);
+    }
+    
+    public bool isMoving
+    {
+        get
+        {
+            // Example logic: Check if the player's velocity is greater than a small threshold
+            Rigidbody2D rb = GetComponent<Rigidbody2D>();
+            return rb != null && rb.linearVelocity.magnitude > 0.1f;
+        }
     }
 }

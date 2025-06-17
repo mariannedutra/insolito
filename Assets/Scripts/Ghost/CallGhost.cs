@@ -15,8 +15,8 @@ public class CallGhost : Singleton<CallGhost>
     [SerializeField] private TextMeshProUGUI ghostTextUI;
 
     [Header("Configurações de Rede")]
-    [Tooltip("URL do endpoint /run/start do backend. Exemplo: http://localhost:8001/run/start")]
-    [SerializeField] private string endpointRunStart = "http://localhost:8001/run/start";
+    [Tooltip("URL do endpoint /run/start do backend. Exemplo: http://localhost:3000/run/start")]
+    [SerializeField] private string endpointRunStart = "http://localhost:3000/run/start";
 
     private Coroutine activeRequestCoroutine = null;
     private string currentRunId = null;

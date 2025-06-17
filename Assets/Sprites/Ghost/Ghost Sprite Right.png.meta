@@ -1,0 +1,519 @@
+fileFormatVersion: 2
+guid: 2a23d4ad063e8e2419e3f2d8655eb6ed
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2284276826927212180
+    second: Ghost Sprite Right_0
+  - first:
+      213: 548534133652161393
+    second: Ghost Sprite Right_1
+  - first:
+      213: 2552449275668264187
+    second: Ghost Sprite Right_2
+  - first:
+      213: 1314102032587232798
+    second: Ghost Sprite Right_3
+  - first:
+      213: 4817010553264640812
+    second: Ghost Sprite Right_4
+  - first:
+      213: 3334819668284915569
+    second: Ghost Sprite Right_5
+  - first:
+      213: -5277899421021313819
+    second: Ghost Sprite Right_6
+  - first:
+      213: 5813320812995388873
+    second: Ghost Sprite Right_7
+  - first:
+      213: 5219037028388644751
+    second: Ghost Sprite Right_8
+  - first:
+      213: -3921656805435168138
+    second: Ghost Sprite Right_9
+  - first:
+      213: -1766758281111970202
+    second: Ghost Sprite Right_10
+  - first:
+      213: -9002214781322408178
+    second: Ghost Sprite Right_11
+  - first:
+      213: -7246594933064559103
+    second: Ghost Sprite Right_12
+  - first:
+      213: 5677759470709393856
+    second: Ghost Sprite Right_13
+  - first:
+      213: 1971867668426981887
+    second: Ghost Sprite Right_14
+  - first:
+      213: 2195241938704013009
+    second: Ghost Sprite Right_15
+  - first:
+      213: -4925723748827998382
+    second: Ghost Sprite Right_16
+  - first:
+      213: 2160453852897309135
+    second: Ghost Sprite Right_17
+  - first:
+      213: 8938221483420997804
+    second: Ghost Sprite Right_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 384
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ghost Sprite Right_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 12544
+        width: 3840
+        height: 3840
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0586a96752a46e4cac8d91fbcbb7df7
+      internalID: 778602051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost Sprite Right_1
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 12544
+        width: 3840
+        height: 3840
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6caa9f00f41bc6b4b8469201a2a9fd38
+      internalID: 1579631268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost Sprite Right_2
+      rect:
+        serializedVersion: 2
+        x: 7680
+        y: 12544
+        width: 3840
+        height: 3840
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b0a227a36dbc9f48af568e56816c056
+      internalID: 924036053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost Sprite Right_3
+      rect:
+        serializedVersion: 2
+        x: 11520
+        y: 12544
+        width: 3840
+        height: 3840
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1f29c1cf4abb92439f19c124323c59b
+      internalID: 350609287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost Sprite Right_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 8704
+        width: 3840
+        height: 3840
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c55b072eb2fab04781efdd1aa340e37
+      internalID: -2040330748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost Sprite Right_5
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 8704
+        width: 3840
+        height: 3840
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f1998992e488c24e8ca9a88edbe8169
+      internalID: 925452539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost Sprite Right_6
+      rect:
+        serializedVersion: 2
+        x: 7680
+        y: 8704
+        width: 3840
+        height: 3840
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7727c7cdffdf41f44bb2cc6f169c32ff
+      internalID: 412806257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost Sprite Right_7
+      rect:
+        serializedVersion: 2
+        x: 11520
+        y: 8704
+        width: 3840
+        height: 3840
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d5a4186bb00aab4396d59e64af3f8ad
+      internalID: -502151933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost Sprite Right_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4864
+        width: 3840
+        height: 3840
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e444622b735dce34da64c4224229a900
+      internalID: 1254861636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost Sprite Right_9
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 4864
+        width: 3840
+        height: 3840
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea8c03f6b6f26074d8f226e3c4c64158
+      internalID: -2101792312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost Sprite Right_10
+      rect:
+        serializedVersion: 2
+        x: 7680
+        y: 4864
+        width: 3840
+        height: 3840
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3456ed6cc2d84564b99d4f9707703616
+      internalID: 1307753268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost Sprite Right_11
+      rect:
+        serializedVersion: 2
+        x: 11520
+        y: 4864
+        width: 3840
+        height: 3840
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b42b93264e017e94b950b11dc1ee09f7
+      internalID: -654244040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost Sprite Right_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 3840
+        height: 3840
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7435a6b2646cce438920b49118e8660
+      internalID: -735906979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost Sprite Right_13
+      rect:
+        serializedVersion: 2
+        x: 3840
+        y: 1024
+        width: 3840
+        height: 3840
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e912c26a91b4fb440aa9887dffaf2f33
+      internalID: -1547742616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ghost Sprite Right_14
+      rect:
+        serializedVersion: 2
+        x: 7680
+        y: 1024
+        width: 3840
+        height: 3840
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce3771bd2e760ef499fc8ad7c762dc96
+      internalID: 1544619119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b0f4751601870794a821cd49a4bcca57
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ghost Sprite Right_0: 778602051
+      Ghost Sprite Right_1: 1579631268
+      Ghost Sprite Right_10: 1307753268
+      Ghost Sprite Right_11: -654244040
+      Ghost Sprite Right_12: -735906979
+      Ghost Sprite Right_13: -1547742616
+      Ghost Sprite Right_14: 1544619119
+      Ghost Sprite Right_2: 924036053
+      Ghost Sprite Right_3: 350609287
+      Ghost Sprite Right_4: -2040330748
+      Ghost Sprite Right_5: 925452539
+      Ghost Sprite Right_6: 412806257
+      Ghost Sprite Right_7: -502151933
+      Ghost Sprite Right_8: 1254861636
+      Ghost Sprite Right_9: -2101792312
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
