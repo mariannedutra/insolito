@@ -35,7 +35,7 @@ MonoBehaviour:
     textToDisplay: '[ ]'
   - type: 1
     playerSlotDataIndex: 0
-    iconToDisplay: {fileID: 21300000, guid: 8a6271748b270ec4d9a01cb7756b063c, type: 3}
+    iconToDisplay: {fileID: 21300000, guid: 4f351c58e00e275458805184adc9226f, type: 3}
     textToDisplay: 
   - type: 0
     playerSlotDataIndex: 1
