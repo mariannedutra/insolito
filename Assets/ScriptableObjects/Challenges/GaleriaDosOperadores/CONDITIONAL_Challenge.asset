@@ -47,3 +47,4 @@ MonoBehaviour:
   solutionRule: {fileID: 11400000, guid: 7f6e5e1031a736c419d43b6df58c23c3, type: 2}
   rewardsOnSuccess: []
   returnItemsOnFail: 1
+  timePenaltyOnFail: 60

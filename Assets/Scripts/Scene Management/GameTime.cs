@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GameTime : Singleton<GameTime>
@@ -10,6 +11,23 @@ public class GameTime : Singleton<GameTime>
     private bool isCounting = false;
 
     private SceneManagement SceneManagement;
+
+    private void OnEnable()
+    {
+        if (EventManager.Instance != null)
+        {
+            EventManager.StartListening(ActiveChallengeHandler.ChallengeFailedEvent, HandleChallengeFailure);
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (EventManager.Instance != null)
+        {
+            EventManager.StopListening(ActiveChallengeHandler.ChallengeFailedEvent, HandleChallengeFailure);
+        }
+    }
+
 
     private void Start()
     {
@@ -47,6 +65,24 @@ public class GameTime : Singleton<GameTime>
     {
         remainingTime += seconds;
     }
+
+        // --- INÍCIO DA ADIÇÃO ---
+    private void HandleChallengeFailure(Dictionary<string, object> payload)
+    {
+        if (payload.TryGetValue("penalty", out object penaltyValue) && penaltyValue is float penalty)
+        {
+            if (penalty > 0)
+            {
+                Debug.Log($"[GameTime] Recebida penalidade de desafio. Removendo {penalty} segundos.");
+                RemoveTime(penalty);
+            }
+        }
+        else
+        {
+            Debug.LogWarning("[GameTime] Evento ChallengeFailedEvent recebido, mas o payload de penalidade é inválido ou ausente.");
+        }
+    }
+    // --- FIM DA ADIÇÃO ---
 
     public void RemoveTime(float seconds)
     {

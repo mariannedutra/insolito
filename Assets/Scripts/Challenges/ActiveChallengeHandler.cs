@@ -17,6 +17,8 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
     public IReadOnlyList<InventoryEntry?> CurrentFilledSlots => currentFilledSlots?.AsReadOnly();
 
     // --- Eventos que este Handler vai disparar ---
+
+    public const string ChallengeFailedEvent = "ChallengeFailedEvent";
     public const string ChallengeUIDataReadyEvent = "ChallengeUIDataReady";
     public const string ChallengeSlotUpdatedEvent = "ChallengeSlotUpdated";
     public const string ChallengeAttemptResultEvent = "ChallengeAttemptResult";
@@ -215,6 +217,13 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
         {
             gameStateDescription = $"O desafio '{currentChallengeData.challengeName}' não foi resolvido.";
             Debug.Log($"ActiveChallengeHandler: Desafio '{currentChallengeData.challengeName}' FALHOU.");
+
+            // Dispara o evento de falha com a penalidade de tempo
+            var failurePayload = new Dictionary<string, object>
+            {
+                { "penalty", currentChallengeData.timePenaltyOnFail }
+            };
+            TriggerEventIfPossible(ChallengeFailedEvent, failurePayload);
         }
 
         // Dispara evento de "tentativa" para GameStateManager sobre o resultado da avaliação
@@ -268,8 +277,8 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
                 resultPayloadForUI.Add("submittedItems", new List<InventoryEntry?>(currentFilledSlots));
             }
             TriggerEventIfPossible(ChallengeAttemptResultEvent, resultPayloadForUI);
-
             InitializeChallengeSlots();
+
             var uiRefreshPayload = new Dictionary<string, object>
             {
                 { "challengeData", currentChallengeData }, // currentChallengeData ainda existe aqui

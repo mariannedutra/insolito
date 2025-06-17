@@ -100413,7 +100413,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dca782ed82d93f44ca50800559cf431c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  initialTimeInSeconds: 1000
+  initialTimeInSeconds: 600
   startAutomatically: 1
 --- !u!4 &2134442390
 Transform:

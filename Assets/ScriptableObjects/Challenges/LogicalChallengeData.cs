@@ -36,6 +36,6 @@ public class LogicalChallengeData : ScriptableObject
     public List<ChallengeReward> rewardsOnSuccess = new List<ChallengeReward>();
 
     [Header("Configuração em Caso de Falha")]
-    [Tooltip("Se os itens submetidos devem ser devolvidos ao inventário do jogador em caso de falha na tentativa.")]
     public bool returnItemsOnFail = true;
+    public float timePenaltyOnFail = 60f;
 }
