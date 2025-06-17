@@ -18,13 +18,13 @@ MonoBehaviour:
   playerSlots:
   - slotIdentifier: 
     expectedItemType: 1
-    expectedSpecificItem: {fileID: 11400000, guid: 5a510a9536dd47a41b951b534aead788, type: 2}
+    expectedSpecificItem: {fileID: 0}
     expectedTotemStateIsTruly: 1
     requireSpecificTotemState: 1
     uiPlaceholderIcon: {fileID: 7263380433804406651, guid: bf31caa28490ce44081e48510db7c985, type: 3}
   - slotIdentifier: 
     expectedItemType: 1
-    expectedSpecificItem: {fileID: 11400000, guid: 5a510a9536dd47a41b951b534aead788, type: 2}
+    expectedSpecificItem: {fileID: 0}
     expectedTotemStateIsTruly: 1
     requireSpecificTotemState: 1
     uiPlaceholderIcon: {fileID: 0}
@@ -41,6 +41,6 @@ MonoBehaviour:
     playerSlotDataIndex: 1
     iconToDisplay: {fileID: 0}
     textToDisplay: '[ ]'
-  solutionRule: {fileID: 11400000, guid: fcc38cab175b61844b2f5d2e71628201, type: 2}
+  solutionRule: {fileID: 11400000, guid: ba30eac4d25f38f47a18894d6c87254a, type: 2}
   rewardsOnSuccess: []
   returnItemsOnFail: 1

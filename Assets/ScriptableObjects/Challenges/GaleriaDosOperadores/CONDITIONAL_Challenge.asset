@@ -10,21 +10,24 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 748c42255908a554f8c8080cc797b7a7, type: 3}
-  m_Name: OR_Challenge 1
+  m_Name: CONDITIONAL_Challenge
   m_EditorClassIdentifier: 
-  challengeID: "DISJUN\xC7\xC3O"
-  challengeName: "Desafio da Disjun\xE7\xE3o"
-  uiDescription: "Desafio da Disjun\xE7\xE3o"
+  challengeID: CONDICIONAL
+  challengeName: 'Desafio do Condicional '
+  uiDescription: 'Desafio do Condicional
+
+
+'
   playerSlots:
   - slotIdentifier: 
     expectedItemType: 1
-    expectedSpecificItem: {fileID: 11400000, guid: 5a510a9536dd47a41b951b534aead788, type: 2}
-    expectedTotemStateIsTruly: 1
-    requireSpecificTotemState: 1
+    expectedSpecificItem: {fileID: 0}
+    expectedTotemStateIsTruly: 0
+    requireSpecificTotemState: 0
     uiPlaceholderIcon: {fileID: 7263380433804406651, guid: bf31caa28490ce44081e48510db7c985, type: 3}
   - slotIdentifier: 
     expectedItemType: 1
-    expectedSpecificItem: {fileID: 11400000, guid: 5a510a9536dd47a41b951b534aead788, type: 2}
+    expectedSpecificItem: {fileID: 0}
     expectedTotemStateIsTruly: 0
     requireSpecificTotemState: 0
     uiPlaceholderIcon: {fileID: 0}
@@ -35,12 +38,12 @@ MonoBehaviour:
     textToDisplay: '[ ]'
   - type: 1
     playerSlotDataIndex: 0
-    iconToDisplay: {fileID: 21300000, guid: 6c6a536f581049641bd8bbc9d04e1cc2, type: 3}
+    iconToDisplay: {fileID: 21300000, guid: c7c013f363625374dbe6cfae867eb2a4, type: 3}
     textToDisplay: 
   - type: 0
     playerSlotDataIndex: 1
     iconToDisplay: {fileID: 0}
     textToDisplay: '[ ]'
-  solutionRule: {fileID: 11400000, guid: fcc38cab175b61844b2f5d2e71628201, type: 2}
+  solutionRule: {fileID: 11400000, guid: 7f6e5e1031a736c419d43b6df58c23c3, type: 2}
   rewardsOnSuccess: []
   returnItemsOnFail: 1

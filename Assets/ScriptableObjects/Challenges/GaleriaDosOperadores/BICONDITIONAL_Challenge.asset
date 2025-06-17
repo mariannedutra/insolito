@@ -10,23 +10,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 748c42255908a554f8c8080cc797b7a7, type: 3}
-  m_Name: TestChallenge_Simple
+  m_Name: BICONDITIONAL_Challenge
   m_EditorClassIdentifier: 
-  challengeID: TEST001
-  challengeName: Desafio de Teste Simples
-  uiDescription: Coruja Verdadeira E Coruja Falsa
+  challengeID: BICONDICIONAL
+  challengeName: 'Desafio do Bicondicional '
+  uiDescription: 'Desafio do Bicondicional '
   playerSlots:
   - slotIdentifier: 
     expectedItemType: 1
-    expectedSpecificItem: {fileID: 11400000, guid: 5a510a9536dd47a41b951b534aead788, type: 2}
-    expectedTotemStateIsTruly: 1
-    requireSpecificTotemState: 1
+    expectedSpecificItem: {fileID: 0}
+    expectedTotemStateIsTruly: 0
+    requireSpecificTotemState: 0
     uiPlaceholderIcon: {fileID: 7263380433804406651, guid: bf31caa28490ce44081e48510db7c985, type: 3}
   - slotIdentifier: 
     expectedItemType: 1
-    expectedSpecificItem: {fileID: 11400000, guid: 5a510a9536dd47a41b951b534aead788, type: 2}
-    expectedTotemStateIsTruly: 1
-    requireSpecificTotemState: 1
+    expectedSpecificItem: {fileID: 0}
+    expectedTotemStateIsTruly: 0
+    requireSpecificTotemState: 0
     uiPlaceholderIcon: {fileID: 0}
   formulaDisplaySequence:
   - type: 0
@@ -35,12 +35,12 @@ MonoBehaviour:
     textToDisplay: '[ ]'
   - type: 1
     playerSlotDataIndex: 0
-    iconToDisplay: {fileID: 21300000, guid: 62d2d9744fb08044b8fe61f6d39a7c04, type: 3}
+    iconToDisplay: {fileID: 21300000, guid: 8a6271748b270ec4d9a01cb7756b063c, type: 3}
     textToDisplay: 
   - type: 0
     playerSlotDataIndex: 1
     iconToDisplay: {fileID: 0}
     textToDisplay: '[ ]'
-  solutionRule: {fileID: 11400000, guid: fcc38cab175b61844b2f5d2e71628201, type: 2}
+  solutionRule: {fileID: 11400000, guid: 5f4f02b11fc94904bbafe7fcd2d4cf21, type: 2}
   rewardsOnSuccess: []
   returnItemsOnFail: 1
