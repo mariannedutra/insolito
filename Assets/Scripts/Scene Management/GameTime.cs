@@ -66,7 +66,6 @@ public class GameTime : Singleton<GameTime>
         remainingTime += seconds;
     }
 
-        // --- INÍCIO DA ADIÇÃO ---
     private void HandleChallengeFailure(Dictionary<string, object> payload)
     {
         if (payload.TryGetValue("penalty", out object penaltyValue) && penaltyValue is float penalty)
@@ -82,7 +81,6 @@ public class GameTime : Singleton<GameTime>
             Debug.LogWarning("[GameTime] Evento ChallengeFailedEvent recebido, mas o payload de penalidade é inválido ou ausente.");
         }
     }
-    // --- FIM DA ADIÇÃO ---
 
     public void RemoveTime(float seconds)
     {
