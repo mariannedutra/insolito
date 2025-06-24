@@ -17,7 +17,7 @@ public class PlayerObservation : MonoBehaviour
     [SerializeField] private LayerMask observableLayer;
 
     [Header("Tags Observáveis")]
-    [SerializeField] private ObservationSettings observationConfig; 
+    [SerializeField] private ObservationSettings observationConfig;
 
     private PlayerController playerController;
 
@@ -60,11 +60,12 @@ public class PlayerObservation : MonoBehaviour
                 continue;
 
             objectsInViewThisFrame.Add(obj);
-            GameObjectData genericData = null; 
+            GameObjectData genericData = null;
 
             if (!trackedObjects.ContainsKey(obj))
             {
-                trackedObjects.Add(obj, new ObservationStateData { 
+                trackedObjects.Add(obj, new ObservationStateData
+                {
                     HasTriggeredObservation = false,
                     HasTriggeredAnalysis = false,
                     IsCurrentlyInAnalysisRange = false
@@ -89,7 +90,7 @@ public class PlayerObservation : MonoBehaviour
             if (isInAnalysisRange && !currentState.HasTriggeredAnalysis)
             {
                 if (genericData == null) genericData = GetGameObjectDataFromObserved(obj);
-                
+
                 if (genericData != null)
                 {
                     FirePlayerAnalysisEvent(obj, genericData);
@@ -124,7 +125,7 @@ public class PlayerObservation : MonoBehaviour
             return false;
         return true;
     }
-    
+
     private bool IsInFieldOfView(Vector2 targetPosition)
     {
         if (fieldOfViewAngle >= 360f)
@@ -155,7 +156,7 @@ public class PlayerObservation : MonoBehaviour
         {
             data = itemCtrl.ItemData;
         }
-        
+
         if (data == null)
         {
             ObservableObjectDataHolder dataHolder = obj.GetComponent<ObservableObjectDataHolder>();
@@ -176,7 +177,7 @@ public class PlayerObservation : MonoBehaviour
         // Os campos 'timestamp' e outros específicos do evento antigo podem ser mantidos
         // pois o LoggedEvent ainda os capturaria.
         // O GameStateManager só usará os campos que ele espera.
-        
+
         Dictionary<string, object> payload = new Dictionary<string, object>()
         {
             { "game_event_type", "observacao" }, // Tipo de evento para GameEventData
@@ -186,8 +187,15 @@ public class PlayerObservation : MonoBehaviour
             
             // Campos adicionais (opcionais, serão ignorados pelo GameEventData mas podem ser úteis para LoggedEvent)
             { "observed_object_name", obj.name },
-            { "original_timestamp", DateTime.Now.ToString("o") } 
+            { "original_timestamp", DateTime.Now.ToString("o") }
         };
+
+        // Adiciona informação do totem se for um totem (similar ao que já existe na análise)
+        TotemController totemCtrl = obj.GetComponent<TotemController>();
+        if (totemCtrl != null)
+        {
+            payload["isTotemTrue"] = totemCtrl.IsTrueInWorldState; // Campo específico do totem
+        }
 
         if (EventManager.Instance != null)
         {
@@ -215,7 +223,7 @@ public class PlayerObservation : MonoBehaviour
         {
             payload["isTotemTrue"] = totemCtrl.IsTrueInWorldState; // Campo específico do totem
         }
-        
+
         if (EventManager.Instance != null)
         {
             Debug.Log($"Disparando evento ESTRUTURADO de ANALISE para {obj.name} via GameStateManager.STRUCTURED_GAME_EVENT");
@@ -251,7 +259,7 @@ public class PlayerObservation : MonoBehaviour
             Vector2 playerDir = Application.isPlaying && playerController != null && playerController.direction.sqrMagnitude > 0.01f
                                 ? playerController.direction.normalized
                                 : (Vector2)transform.up; // Use transform.up (forward in 2D for a top-down view)
-            
+
             Vector3 forwardV3 = new Vector3(playerDir.x, playerDir.y, 0); // Convert to Vector3 for rotation
             Gizmos.color = new Color(0, 0, 1, 0.5f);
             Vector3 leftBoundary = Quaternion.Euler(0, 0, fieldOfViewAngle / 2) * forwardV3 * observationRadius;
@@ -261,7 +269,7 @@ public class PlayerObservation : MonoBehaviour
         }
     }
 
-    #if UNITY_EDITOR
+#if UNITY_EDITOR
     void OnDrawGizmos() // OnDrawGizmosSelected só é chamado quando o objeto está selecionado
     {
         if (!Application.isPlaying && playerController == null) // Tenta pegar o PlayerController no editor se não estiver em play mode
@@ -272,7 +280,7 @@ public class PlayerObservation : MonoBehaviour
          // A lógica do Handles do FOV já está aqui implicitamente por causa do OnDrawGizmosSelected.
          // Para que funcione sempre, e não só ao selecionar, pode copiar a parte do FOV para cá.
     }
-    #endif
+#endif
 }
 
 // Definições Dummy para ObservationSettings, GameObjectData, ItemController, ObservableObjectDataHolder, TotemController

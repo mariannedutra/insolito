@@ -24788,6 +24788,7 @@ MonoBehaviour:
   ghostPanelUI: {fileID: 510720509}
   ghostTextUI: {fileID: 1528040816}
   endpointRunStart: http://localhost:8001/run/start
+  analysisGracePeriod: 0.5
 --- !u!1001 &1489799683
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -65135,6 +65136,7 @@ GameObject:
   - component: {fileID: 2086786713}
   - component: {fileID: 2086786715}
   - component: {fileID: 2086786714}
+  - component: {fileID: 2086786716}
   m_Layer: 0
   m_Name: Ground
   m_TagString: Untagged
@@ -100601,6 +100603,19 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!114 &2086786716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2086786712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fce0ffbe1fc844b4abf096f8eb7ebd06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  data: {fileID: 0}
 --- !u!4 &2119877995 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8505882985591235449, guid: ec2c4cd2bd62dc9458f339ae88755da1, type: 3}
@@ -100898,6 +100913,7 @@ GameObject:
   - component: {fileID: 5652965219279371105}
   - component: {fileID: 9164396819612155648}
   - component: {fileID: 8947506844078075399}
+  - component: {fileID: 9164396819612155649}
   m_Layer: 6
   m_Name: PortalDaNegacao
   m_TagString: Iteractable
@@ -103515,6 +103531,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   requiresExplicitInteraction: 1
+--- !u!114 &9164396819612155649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 240461708177597629}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fce0ffbe1fc844b4abf096f8eb7ebd06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  data: {fileID: 11400000, guid: 0ba7652725a4a487e8118d2b32ba78e8, type: 2}
 --- !u!1 &9169839248026146660
 GameObject:
   m_ObjectHideFlags: 0

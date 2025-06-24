@@ -4,13 +4,13 @@ public class PlayerAnim : MonoBehaviour
 {
     private PlayerController player;
     private Animator anim;
-
-
+    private PlayerCombat playerCombat; // Adicionar referência
 
     void Start()
     {
         player = GetComponent<PlayerController>();
         anim = GetComponent<Animator>();
+        playerCombat = GetComponent<PlayerCombat>(); // Obter referência
     }
 
     void Update()
@@ -33,10 +33,16 @@ public class PlayerAnim : MonoBehaviour
             transform.eulerAngles = new Vector2(0, 180);
         }
 
-        if (Input.GetKeyDown(KeyCode.K))
+        // Só permite trigger de ataque se não estiver atacando
+        if (Input.GetKeyDown(KeyCode.K) && !playerCombat.IsAttacking)
         {
             anim.SetTrigger("attack");
         }
-        
+    }
+
+    // Método público para PlayerCombat chamar
+    public void TriggerAttackAnimation()
+    {
+        anim.SetTrigger("attack");
     }
 }

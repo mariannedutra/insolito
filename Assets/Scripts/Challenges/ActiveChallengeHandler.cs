@@ -69,7 +69,7 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
         // Dispara evento de "observacao" para GameStateManager
         var gameStateEventPayload = new Dictionary<string, object>
         {
-            { "game_event_type", "observacao" },
+            { "game_event_type", "analise" },
             { "game_event_description", $"O portal lógico da sala está atualmente com o desafio: {currentChallengeData.challengeName}" },
             { "game_event_location", SceneManager.GetActiveScene().name },
             { "game_event_position", new Position(PlayerController.Instance.transform.position.x, PlayerController.Instance.transform.position.y) }
