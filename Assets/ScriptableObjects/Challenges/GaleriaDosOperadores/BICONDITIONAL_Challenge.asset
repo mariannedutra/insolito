@@ -42,6 +42,7 @@ MonoBehaviour:
     iconToDisplay: {fileID: 0}
     textToDisplay: '[ ]'
   solutionRule: {fileID: 11400000, guid: 5f4f02b11fc94904bbafe7fcd2d4cf21, type: 2}
-  rewardsOnSuccess: []
+  rewardsOnSuccess:
+  - {fileID: 11400000, guid: 337284bcbf3c6ea46a5969eeb459e372, type: 2}
   returnItemsOnFail: 1
   timePenaltyOnFail: 60
