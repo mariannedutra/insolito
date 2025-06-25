@@ -15,8 +15,8 @@ public class CallGhost : Singleton<CallGhost>
     [SerializeField] private TextMeshProUGUI ghostTextUI;
 
     [Header("Configurações de Rede")]
-    [Tooltip("URL do endpoint /run/start do backend. Exemplo: http://localhost:8001/run/start")]
-    [SerializeField] private string endpointRunStart = "http://localhost:8001/run/start";
+    [Tooltip("URL do endpoint /run/start do backend. Exemplo: http://localhost:3000/run/start")]
+    [SerializeField] private string endpointRunStart = "http://localhost:3000/run/start";
 
     [Header("Configurações de Carência")]
     [Tooltip("Tempo de carência em segundos para eventos do tipo 'análise'")]
@@ -101,7 +101,7 @@ public class CallGhost : Singleton<CallGhost>
             if (ghostPanelUI != null && ghostTextUI != null)
             {
                 ghostPanelUI.SetActive(true);
-                ghostTextUI.text = $"Aguardando análise completa... ({analysisGracePeriod}s)\n";
+                ghostTextUI.text = $". . .\n";
             }
         }
 
