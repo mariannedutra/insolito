@@ -46,9 +46,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 141fb9076e6c2304fa787f2f116f1c4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemData: {fileID: 0}
-  requiresExplicitInteraction: 0
-  isTrueInWorld: 0
+  itemData: {fileID: 11400000, guid: c1e7f17529813e34bab6c87519817f8d, type: 2}
+  requiresExplicitInteraction: 1
+  isTrueInWorld: 1
 --- !u!212 &8369683517153554102
 SpriteRenderer:
   m_ObjectHideFlags: 0
