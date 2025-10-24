@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections; // Para IEnumerator
 using System.Collections.Generic; // Para List<>
 using System.Linq; // Para Enumerable.Repeat e ToList
 using UnityEngine.SceneManagement; // NECESSÁRIO para SceneManager.GetActiveScene().name
@@ -17,6 +18,7 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
     public IReadOnlyList<InventoryEntry?> CurrentFilledSlots => currentFilledSlots?.AsReadOnly();
 
     // --- Eventos que este Handler vai disparar ---
+    public const string ChallengeFailedEvent = "ChallengeFailedEvent";
     public const string ChallengeUIDataReadyEvent = "ChallengeUIDataReady";
     public const string ChallengeSlotUpdatedEvent = "ChallengeSlotUpdated";
     public const string ChallengeAttemptResultEvent = "ChallengeAttemptResult";
@@ -33,25 +35,72 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
         }
     }
 
+    private bool isListeningForEvents;
+    private Coroutine waitForEventManagerCoroutine;
+
     private void OnEnable()
     {
-        if (EventManager.Instance != null)
-        {
-            EventManager.StartListening(PlayerAttemptPlaceItemEvent, HandlePlayerAttemptPlaceItem);
-        }
-        else
-        {
-            Debug.LogWarning("ActiveChallengeHandler: EventManager.Instance é nulo. Não é possível ouvir eventos.", this);
-        }
+        EnsureEventSubscription();
     }
     private void OnDisable()
     {
-        if (EventManager.Instance != null)
+        if (isListeningForEvents && EventManager.Instance != null)
         {
             EventManager.StopListening(PlayerAttemptPlaceItemEvent, HandlePlayerAttemptPlaceItem);
+            isListeningForEvents = false;
+        }
+
+        if (waitForEventManagerCoroutine != null)
+        {
+            StopCoroutine(waitForEventManagerCoroutine);
+            waitForEventManagerCoroutine = null;
         }
     }
 
+    private void EnsureEventSubscription()
+    {
+        if (EventManager.Instance != null)
+        {
+            if (!isListeningForEvents)
+            {
+                EventManager.StartListening(PlayerAttemptPlaceItemEvent, HandlePlayerAttemptPlaceItem);
+                isListeningForEvents = true;
+            }
+
+            if (waitForEventManagerCoroutine != null)
+            {
+                StopCoroutine(waitForEventManagerCoroutine);
+                waitForEventManagerCoroutine = null;
+            }
+        }
+        else if (waitForEventManagerCoroutine == null)
+        {
+            waitForEventManagerCoroutine = StartCoroutine(WaitForEventManagerAndSubscribe());
+        }
+    }
+
+    private IEnumerator WaitForEventManagerAndSubscribe()
+    {
+        float timeout = 5f;
+        float elapsed = 0f;
+
+        while (EventManager.Instance == null && elapsed < timeout)
+        {
+            yield return null;
+            elapsed += Time.unscaledDeltaTime;
+        }
+
+        waitForEventManagerCoroutine = null;
+
+        if (EventManager.Instance != null)
+        {
+            EnsureEventSubscription();
+        }
+        else
+        {
+            Debug.LogWarning("ActiveChallengeHandler: EventManager.Instance n�o foi encontrado ap�s aguardar, eventos n�o ser�o recebidos.", this);
+        }
+    }
     public void LoadChallenge(LogicalChallengeData challengeToLoad)
     {
         if (challengeToLoad == null)
@@ -215,6 +264,12 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
         {
             gameStateDescription = $"O desafio '{currentChallengeData.challengeName}' não foi resolvido.";
             Debug.Log($"ActiveChallengeHandler: Desafio '{currentChallengeData.challengeName}' FALHOU.");
+
+            var failurePayload = new Dictionary<string, object>
+            {
+                { "penalty", currentChallengeData.timePenaltyOnFail }
+            };
+            TriggerEventIfPossible(ChallengeFailedEvent, failurePayload);
         }
 
         // Dispara evento de "tentativa" para GameStateManager sobre o resultado da avaliação
@@ -291,3 +346,4 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
         }
     }
 }
+

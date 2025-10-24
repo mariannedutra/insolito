@@ -17,6 +17,7 @@ public class CallGhost : Singleton<CallGhost>
     [Header("Configurações de Rede")]
     [Tooltip("URL do endpoint /run/start do backend. Exemplo: http://localhost:8001/run/start")]
     [SerializeField] private string endpointRunStart = "http://localhost:8001/run/start";
+    [SerializeField] private bool enableGhostRequests = false;
 
     private Coroutine activeRequestCoroutine = null;
     private string currentRunId = null;
@@ -39,6 +40,18 @@ public class CallGhost : Singleton<CallGhost>
 
     public void ProcessAndSendGameStates()
     {
+        if (!enableGhostRequests)
+        {
+            Debug.Log("[CallGhost] Integra��ǜo com o Ghost est�� desativada. Ignorando requisi��ǜo.");
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(endpointRunStart))
+        {
+            Debug.LogWarning("[CallGhost] endpointRunStart nǜo configurado. Ignorando requisi��ǜo.");
+            return;
+        }
+
         requestQueue.Enqueue(() => StartGhostRequest());
 
         TryProcessQueue();

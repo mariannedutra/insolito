@@ -54,9 +54,25 @@ public class GhostMovement : MonoBehaviour
     {
         if (player == null)
         {
-            Debug.LogError("Referência do Player não foi definida no script GhostMovement!");
-            this.enabled = false;
-            return;
+            if (PlayerController.Instance != null)
+            {
+                player = PlayerController.Instance;
+            }
+            else
+            {
+#if UNITY_2023_1_OR_NEWER
+                player = FindFirstObjectByType<PlayerController>();
+#else
+                player = FindObjectOfType<PlayerController>();
+#endif
+            }
+
+            if (player == null)
+            {
+                Debug.LogError("Referência do Player não foi definida no script GhostMovement!");
+                enabled = false;
+                return;
+            }
         }
         
         playerTransform = player.transform;
@@ -66,7 +82,9 @@ public class GhostMovement : MonoBehaviour
 
     void Update()
     {
-        if (player.isMoving)
+        bool playerIsMoving = player != null && player.direction.sqrMagnitude > 0.01f;
+
+        if (playerIsMoving)
         {
             timePlayerIsIdle = 0f;
             StopWandering(); // Se o jogador se move, o fantasma para de vaguear

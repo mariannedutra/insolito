@@ -108,7 +108,7 @@ public class GameStateManager : Singleton<GameStateManager>
         {
             eventSuccess = successValue;
         }
-        else
+        else if (lowerEventType == "tentativa")
         {
             Debug.LogWarning($"[GameStateManager] 'game_event_success' not found in event '{eventType}'. Assuming success.", this);
         }
