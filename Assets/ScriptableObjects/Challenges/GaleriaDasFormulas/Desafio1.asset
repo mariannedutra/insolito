@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 748c42255908a554f8c8080cc797b7a7, type: 3}
+  m_Name: Desafio1
+  m_EditorClassIdentifier: 
+  challengeID: Desafio1
+  challengeName: Desafio1
+  uiDescription: "P,P\u2192Q\u22A2Q"
+  playerSlots:
+  - slotIdentifier: 
+    expectedItemType: 1
+    expectedSpecificItem: {fileID: 11400000, guid: 5a510a9536dd47a41b951b534aead788, type: 2}
+    expectedTotemStateIsTruly: 1
+    requireSpecificTotemState: 1
+    uiPlaceholderIcon: {fileID: 0}
+  formulaDisplaySequence:
+  - type: 1
+    playerSlotDataIndex: 0
+    iconToDisplay: {fileID: 21300000, guid: f5c04fda47fae2c48abbe9574af9088d, type: 3}
+    textToDisplay: 
+  - type: 2
+    playerSlotDataIndex: 1
+    iconToDisplay: {fileID: 21300000, guid: ca55a8adb7f1b654d80397ade91eab8a, type: 3}
+    textToDisplay: 
+  - type: 1
+    playerSlotDataIndex: 2
+    iconToDisplay: {fileID: 21300000, guid: 3aa7c2e0fa705d94ebfe0690462e2c97, type: 3}
+    textToDisplay: 
+  - type: 4
+    playerSlotDataIndex: 3
+    iconToDisplay: {fileID: 0}
+    textToDisplay: ','
+  - type: 1
+    playerSlotDataIndex: 5
+    iconToDisplay: {fileID: 21300000, guid: f5c04fda47fae2c48abbe9574af9088d, type: 3}
+    textToDisplay: 
+  - type: 2
+    playerSlotDataIndex: 6
+    iconToDisplay: {fileID: 21300000, guid: 81914971db7b34147aa4a9714e3a1f9d, type: 3}
+    textToDisplay: 
+  - type: 0
+    playerSlotDataIndex: 0
+    iconToDisplay: {fileID: 0}
+    textToDisplay: 
+  solutionRule: {fileID: 11400000, guid: 710072ce239379d4c907c68559c6044c, type: 2}
+  rewardsOnSuccess: []
+  returnItemsOnFail: 1
+  timePenaltyOnFail: 60
