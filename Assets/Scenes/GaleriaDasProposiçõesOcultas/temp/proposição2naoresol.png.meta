@@ -1,0 +1,1105 @@
+fileFormatVersion: 2
+guid: 82f7f25b85dc4494b9d6742bc1fa70d1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5895070114774240818
+    second: "proposi\xE7\xE3o4 1_0"
+  - first:
+      213: 6445867334440273034
+    second: "proposi\xE7\xE3o4 1_1"
+  - first:
+      213: -7191746918363367349
+    second: "proposi\xE7\xE3o4 1_2"
+  - first:
+      213: -8974708623811504655
+    second: "proposi\xE7\xE3o4 1_3"
+  - first:
+      213: -5026572147711111101
+    second: "proposi\xE7\xE3o4 1_4"
+  - first:
+      213: 7356384406239378841
+    second: "proposi\xE7\xE3o4 1_5"
+  - first:
+      213: -123426243148483722
+    second: "proposi\xE7\xE3o4 1_6"
+  - first:
+      213: 9014021390227589819
+    second: "proposi\xE7\xE3o4 1_7"
+  - first:
+      213: 3529834279019260781
+    second: "proposi\xE7\xE3o4 1_8"
+  - first:
+      213: 6174384732375563356
+    second: "proposi\xE7\xE3o4 1_9"
+  - first:
+      213: 5954735895550778726
+    second: "proposi\xE7\xE3o4 1_10"
+  - first:
+      213: -3154709302601816342
+    second: "proposi\xE7\xE3o4 1_11"
+  - first:
+      213: 7932521926297085666
+    second: "proposi\xE7\xE3o4 1_12"
+  - first:
+      213: -5606035873145137199
+    second: "proposi\xE7\xE3o4 1_13"
+  - first:
+      213: -2274726779371070383
+    second: "proposi\xE7\xE3o4 1_14"
+  - first:
+      213: 4366832596159221129
+    second: "proposi\xE7\xE3o4 1_15"
+  - first:
+      213: -4786291089869091217
+    second: "proposi\xE7\xE3o4 1_16"
+  - first:
+      213: 1122582978481314323
+    second: "proposi\xE7\xE3o4 1_17"
+  - first:
+      213: -6222457614374639448
+    second: "proposi\xE7\xE3o4 1_18"
+  - first:
+      213: -597456343099069382
+    second: "proposi\xE7\xE3o4 1_19"
+  - first:
+      213: 1911615649280641821
+    second: "proposi\xE7\xE3o4 1_20"
+  - first:
+      213: 5247075725920751095
+    second: "proposi\xE7\xE3o4 1_21"
+  - first:
+      213: -5037406958582708237
+    second: "proposi\xE7\xE3o4 1_22"
+  - first:
+      213: 84824100186394886
+    second: "proposi\xE7\xE3o4 1_23"
+  - first:
+      213: -599291824607680699
+    second: "proposi\xE7\xE3o4 1_24"
+  - first:
+      213: -7609520052173258534
+    second: "proposi\xE7\xE3o4 1_25"
+  - first:
+      213: 1597957147846432297
+    second: "proposi\xE7\xE3o4 1_26"
+  - first:
+      213: -1820185549661109690
+    second: "proposi\xE7\xE3o4 1_27"
+  - first:
+      213: 2727834833718996793
+    second: "proposi\xE7\xE3o4 1_28"
+  - first:
+      213: 3858511394178523526
+    second: "proposi\xE7\xE3o4 1_29"
+  - first:
+      213: -3058949968652274303
+    second: "proposi\xE7\xE3o4 1_30"
+  - first:
+      213: 3889368637809706391
+    second: "proposi\xE7\xE3o4 1_31"
+  - first:
+      213: -4354526661497026494
+    second: "proposi\xE7\xE3o4 1_32"
+  - first:
+      213: -7478870550232508237
+    second: "proposi\xE7\xE3o4 1_33"
+  - first:
+      213: 4195430753785869425
+    second: "proposi\xE7\xE3o4 1_34"
+  - first:
+      213: -4068998727388408428
+    second: "proposi\xE7\xE3o4 1_35"
+  - first:
+      213: -2291604874335044746
+    second: "proposi\xE7\xE3o4 1_36"
+  - first:
+      213: 5491293627862210439
+    second: "proposi\xE7\xE3o4 1_37"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_0"
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 1601
+        width: 778
+        height: 786
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23ec325390f7fc150800000000000000
+      internalID: 5895070114774240818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_1"
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 2351
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a844b926032547950800000000000000
+      internalID: 6445867334440273034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_2"
+      rect:
+        serializedVersion: 2
+        x: 1992
+        y: 1703
+        width: 608
+        height: 668
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b48f0700848c13c90800000000000000
+      internalID: -7191746918363367349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_3"
+      rect:
+        serializedVersion: 2
+        x: 3777
+        y: 1703
+        width: 609
+        height: 668
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f594138e0e637380800000000000000
+      internalID: -8974708623811504655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_4"
+      rect:
+        serializedVersion: 2
+        x: 1855
+        y: 2317
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3409ec973470e3ab0800000000000000
+      internalID: -5026572147711111101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_5"
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 2297
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99dfe1544a0271660800000000000000
+      internalID: 7356384406239378841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_6"
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 2296
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6737c2d5c70894ef0800000000000000
+      internalID: -123426243148483722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_7"
+      rect:
+        serializedVersion: 2
+        x: 1708
+        y: 2280
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbac94232bc381d70800000000000000
+      internalID: 9014021390227589819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_8"
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 1749
+        width: 888
+        height: 511
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6ba0fc239d7cf030800000000000000
+      internalID: 3529834279019260781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_9"
+      rect:
+        serializedVersion: 2
+        x: 1566
+        y: 2259
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5c37d76332dfa550800000000000000
+      internalID: 6174384732375563356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_10"
+      rect:
+        serializedVersion: 2
+        x: 1766
+        y: 2256
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66d52995fb873a250800000000000000
+      internalID: 5954735895550778726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_11"
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 2018
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae66cc88a983834d0800000000000000
+      internalID: -3154709302601816342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_12"
+      rect:
+        serializedVersion: 2
+        x: 3003
+        y: 1887
+        width: 687
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e66fe5e9aaf51e60800000000000000
+      internalID: 7932521926297085666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_13"
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 1973
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d7561f431c5332b0800000000000000
+      internalID: -5606035873145137199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_14"
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 1742
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15cd482db0c8e60e0800000000000000
+      internalID: -2274726779371070383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_15"
+      rect:
+        serializedVersion: 2
+        x: 1766
+        y: 1685
+        width: 10
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98dcaa71c1b1a9c30800000000000000
+      internalID: 4366832596159221129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_16"
+      rect:
+        serializedVersion: 2
+        x: 2654
+        y: 1527
+        width: 190
+        height: 408
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6e4cb4dc9da39db0800000000000000
+      internalID: -4786291089869091217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_17"
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 1698
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31a574f6547349f00800000000000000
+      internalID: 1122582978481314323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_18"
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 1688
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a8664984c365a9a0800000000000000
+      internalID: -6222457614374639448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_19"
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 1211
+        width: 36
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3ca6c41f9865b7f0800000000000000
+      internalID: -597456343099069382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_20"
+      rect:
+        serializedVersion: 2
+        x: 1606
+        y: 1238
+        width: 81
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1b437a0e4c678a10800000000000000
+      internalID: 1911615649280641821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_21"
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 439
+        width: 495
+        height: 731
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fdc411929b51d840800000000000000
+      internalID: 5247075725920751095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_22"
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 1122
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f7c89c7f09871ab0800000000000000
+      internalID: -5037406958582708237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_23"
+      rect:
+        serializedVersion: 2
+        x: 2660
+        y: 429
+        width: 779
+        height: 786
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6019008d11b5d2100800000000000000
+      internalID: 84824100186394886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_24"
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 912
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 547a67db243eea7f0800000000000000
+      internalID: -599291824607680699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_25"
+      rect:
+        serializedVersion: 2
+        x: 1955
+        y: 715
+        width: 687
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad0400b54dd856690800000000000000
+      internalID: -7609520052173258534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_26"
+      rect:
+        serializedVersion: 2
+        x: 1725
+        y: 898
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 926dea34f851d2610800000000000000
+      internalID: 1597957147846432297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_27"
+      rect:
+        serializedVersion: 2
+        x: 1249
+        y: 830
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6428627e2e66db6e0800000000000000
+      internalID: -1820185549661109690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_28"
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 742
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93fe1cd14573bd520800000000000000
+      internalID: 2727834833718996793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_29"
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 714
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 681eec37baf2c8530800000000000000
+      internalID: 3858511394178523526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_30"
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 633
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 185f9c4e53d6c85d0800000000000000
+      internalID: -3058949968652274303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_31"
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 578
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79541395b20d9f530800000000000000
+      internalID: 3889368637809706391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_32"
+      rect:
+        serializedVersion: 2
+        x: 1661
+        y: 558
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2488088921d9193c0800000000000000
+      internalID: -4354526661497026494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_33"
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 531
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b8d24cfbd6b53890800000000000000
+      internalID: -7478870550232508237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_34"
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 538
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 174f72fca0a293a30800000000000000
+      internalID: 4195430753785869425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_35"
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 530
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4955f7647330887c0800000000000000
+      internalID: -4068998727388408428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_36"
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 517
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67bb4bb12859230e0800000000000000
+      internalID: -2291604874335044746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "proposi\xE7\xE3o4 1_37"
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 429
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 787d71ed57ef43c40800000000000000
+      internalID: 5491293627862210439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "proposi\xE7\xE3o4 1_0": 5895070114774240818
+      "proposi\xE7\xE3o4 1_1": 6445867334440273034
+      "proposi\xE7\xE3o4 1_10": 5954735895550778726
+      "proposi\xE7\xE3o4 1_11": -3154709302601816342
+      "proposi\xE7\xE3o4 1_12": 7932521926297085666
+      "proposi\xE7\xE3o4 1_13": -5606035873145137199
+      "proposi\xE7\xE3o4 1_14": -2274726779371070383
+      "proposi\xE7\xE3o4 1_15": 4366832596159221129
+      "proposi\xE7\xE3o4 1_16": -4786291089869091217
+      "proposi\xE7\xE3o4 1_17": 1122582978481314323
+      "proposi\xE7\xE3o4 1_18": -6222457614374639448
+      "proposi\xE7\xE3o4 1_19": -597456343099069382
+      "proposi\xE7\xE3o4 1_2": -7191746918363367349
+      "proposi\xE7\xE3o4 1_20": 1911615649280641821
+      "proposi\xE7\xE3o4 1_21": 5247075725920751095
+      "proposi\xE7\xE3o4 1_22": -5037406958582708237
+      "proposi\xE7\xE3o4 1_23": 84824100186394886
+      "proposi\xE7\xE3o4 1_24": -599291824607680699
+      "proposi\xE7\xE3o4 1_25": -7609520052173258534
+      "proposi\xE7\xE3o4 1_26": 1597957147846432297
+      "proposi\xE7\xE3o4 1_27": -1820185549661109690
+      "proposi\xE7\xE3o4 1_28": 2727834833718996793
+      "proposi\xE7\xE3o4 1_29": 3858511394178523526
+      "proposi\xE7\xE3o4 1_3": -8974708623811504655
+      "proposi\xE7\xE3o4 1_30": -3058949968652274303
+      "proposi\xE7\xE3o4 1_31": 3889368637809706391
+      "proposi\xE7\xE3o4 1_32": -4354526661497026494
+      "proposi\xE7\xE3o4 1_33": -7478870550232508237
+      "proposi\xE7\xE3o4 1_34": 4195430753785869425
+      "proposi\xE7\xE3o4 1_35": -4068998727388408428
+      "proposi\xE7\xE3o4 1_36": -2291604874335044746
+      "proposi\xE7\xE3o4 1_37": 5491293627862210439
+      "proposi\xE7\xE3o4 1_4": -5026572147711111101
+      "proposi\xE7\xE3o4 1_5": 7356384406239378841
+      "proposi\xE7\xE3o4 1_6": -123426243148483722
+      "proposi\xE7\xE3o4 1_7": 9014021390227589819
+      "proposi\xE7\xE3o4 1_8": 3529834279019260781
+      "proposi\xE7\xE3o4 1_9": 6174384732375563356
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
