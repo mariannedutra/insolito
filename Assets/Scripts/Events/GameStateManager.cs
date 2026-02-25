@@ -129,14 +129,11 @@ public class GameStateManager : Singleton<GameStateManager>
 
         if (lowerEventType == "tentativa" || lowerEventType == "analise")
         {
+            // Consultar o Ghost é opcional; ignore silenciosamente se o serviço estiver desligado.
             if (CallGhost.Instance != null)
             {
                 CallGhost.Instance.ProcessAndSendGameStates();
                 Debug.Log($"[GameStateManager] CallGhost disparado para evento: {eventType}");
-            }
-            else
-            {
-                Debug.LogError("[GameStateManager] CallGhost.Instance é nulo. Não foi possível enviar GameState.", this);
             }
         }
 

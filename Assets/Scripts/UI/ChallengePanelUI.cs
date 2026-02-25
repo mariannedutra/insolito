@@ -57,7 +57,7 @@ public class ChallengePanelUI : MonoBehaviour
         {
             var eventData = new Dictionary<string, object> {
                 { "challengeData", ActiveChallengeHandler.Instance.CurrentChallenge },
-                { "filledSlotsData", ActiveChallengeHandler.Instance.CurrentFilledSlots }
+                { "filledSlotsData", ActiveChallengeHandler.Instance.CurrentFilledSlots ?? new List<InventoryEntry?>(new InventoryEntry?[ActiveChallengeHandler.Instance.CurrentChallenge.playerSlots.Count]) }
             };
             HandleChallengeUIDataReady(eventData);
         }
@@ -95,11 +95,28 @@ public class ChallengePanelUI : MonoBehaviour
         currentChallengeDataRef = loadedChallenge;
         challengeDescriptionText.text = loadedChallenge.uiDescription;
 
-        if (!payload.TryGetValue("filledSlotsData", out var filledObj)
-            || !(filledObj is List<InventoryEntry?> filledEntries))
+        List<InventoryEntry?> filledEntries;
+        if (payload.TryGetValue("filledSlotsData", out var filledObj))
         {
-            Debug.LogError("ChallengePanelUI: 'filledSlotsData' ausente ou inválido.", this);
-            return;
+            switch (filledObj)
+            {
+                case List<InventoryEntry?> list:
+                    filledEntries = list;
+                    break;
+                case IReadOnlyList<InventoryEntry?> roList:
+                    filledEntries = new List<InventoryEntry?>(roList);
+                    break;
+                case IEnumerable<InventoryEntry?> enumerable:
+                    filledEntries = new List<InventoryEntry?>(enumerable);
+                    break;
+                default:
+                    filledEntries = new List<InventoryEntry?>(new InventoryEntry?[loadedChallenge.playerSlots.Count]);
+                    break;
+            }
+        }
+        else
+        {
+            filledEntries = new List<InventoryEntry?>(new InventoryEntry?[loadedChallenge.playerSlots.Count]);
         }
 
         foreach (var element in loadedChallenge.formulaDisplaySequence)

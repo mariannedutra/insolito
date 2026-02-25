@@ -1,0 +1,247 @@
+[
+  {
+    "name": "ObservableObjectDataHolder",
+    "description": "Component that links a ScriptableObject GameObjectData to a scene object so PlayerObservation can fire observation/analysis events.",
+    "file_at": "Assets/ScriptableObjects/ObservableObjectDataHolder.cs"
+  },
+  {
+    "name": "ActiveChallengeHandler",
+    "description": "Singleton that holds the active LogicalChallengeData, tracks filled slots, evaluates solution rules, returns items on fail when configured, and raises UI/result events.",
+    "file_at": "Assets/Scripts/Challenges/ActiveChallengeHandler.cs"
+  },
+  {
+    "name": "ChallengeLoadTester",
+    "description": "Dev helper to load a single LogicalChallengeData for quick testing.",
+    "file_at": "Assets/Scripts/Challenges/ChallengeLoadTester.cs"
+  },
+  {
+    "name": "MultiChallengeLoadTester",
+    "description": "Dev helper that cycles through multiple LogicalChallengeData assets for testing sequences.",
+    "file_at": "Assets/Scripts/Challenges/MultiChallengeLoadTester.cs"
+  },
+  {
+    "name": "SceneChallengeManager",
+    "description": "Scene-level driver that loads a configured sequence of LogicalChallengeData via ActiveChallengeHandler and advances on completion.",
+    "file_at": "Assets/Scripts/Challenges/SceneChallengeManager.cs"
+  },
+  {
+    "name": "Enemy",
+    "description": "Sets enemy color based on type (Positive/Negative/Neutral).",
+    "file_at": "Assets/Scripts/Enemies/Enemy.cs"
+  },
+  {
+    "name": "EnemyCombat",
+    "description": "Handles enemy attacks: collision damage on contact and animated hit damage when triggered by EnemyMovement.",
+    "file_at": "Assets/Scripts/Enemies/EnemyCombat.cs"
+  },
+  {
+    "name": "EnemyHealth",
+    "description": "Health component with damage, heal, blink feedback, and death destruction; disables movement while dying.",
+    "file_at": "Assets/Scripts/Enemies/EnemyHealth.cs"
+  },
+  {
+    "name": "EnemyMovement",
+    "description": "State machine (Patrol/Chase/Attack) with patrol patterns, wall checks, chase radius, and attack coroutine calling EnemyCombat.",
+    "file_at": "Assets/Scripts/Enemies/EnemyMovement.cs"
+  },
+  {
+    "name": "EventManager",
+    "description": "Global event bus (string ? Action<Dictionary>) with event history logging.",
+    "file_at": "Assets/Scripts/Events/EventManager.cs"
+  },
+  {
+    "name": "GameStateLogExporter",
+    "description": "Saves GameState history to JSON on keypress (default F11) to persistentDataPath.",
+    "file_at": "Assets/Scripts/Events/GameStateLogExporter.cs"
+  },
+  {
+    "name": "GameStateManager",
+    "description": "Consumes structured game events, deduplicates observation/analysis, stores history, triggers Ghost calls on attempts.",
+    "file_at": "Assets/Scripts/Events/GameStateManager.cs"
+  },
+  {
+    "name": "CallGhost",
+    "description": "Queues and sends GameState to backend (/run/start), streams SSE replies, displays GhostPanel text.",
+    "file_at": "Assets/Scripts/Ghost/CallGhost.cs"
+  },
+  {
+    "name": "GhostMovement",
+    "description": "Follows player when moving, idles, or wanders around player after idle time; handles flip and movement with Rigidbody2D.",
+    "file_at": "Assets/Scripts/Ghost/GhostMovement.cs"
+  },
+  {
+    "name": "PlayerInventory",
+    "description": "Manages inventory slots, selection, add/remove items and totems, invert selected totem, consume items, and notify UI.",
+    "file_at": "Assets/Scripts/Inventory/PlayerInventory.cs"
+  },
+  {
+    "name": "TotemController",
+    "description": "World totem behaviour: chooses sprite based on isTrueInWorld, names object accordingly, exposes IsTrueInWorldState for pickups/observation.",
+    "file_at": "Assets/Scripts/Items/Totem/TotemController.cs"
+  },
+  {
+    "name": "PlayerAnim",
+    "description": "Sets movement/idle/attack animator parameters and flips sprite based on input direction.",
+    "file_at": "Assets/Scripts/Player/PlayerAnim.cs"
+  },
+  {
+    "name": "PlayerCombat",
+    "description": "Handles player melee attack on key K with cooldown; applies damage to enemies in a radius around attackPoint.",
+    "file_at": "Assets/Scripts/Player/PlayerCombat.cs"
+  },
+  {
+    "name": "PlayerController",
+    "description": "Singleton player mover (Rigidbody2D), reads WASD axes, seeds test inventory, exposes PlayerState snapshot.",
+    "file_at": "Assets/Scripts/Player/PlayerController.cs"
+  },
+  {
+    "name": "PlayerHealth",
+    "description": "Tracks player HP, supports damage/heal, calls GameTime.PlayerDied and destroys player on death.",
+    "file_at": "Assets/Scripts/Player/PlayerHealth.cs"
+  },
+  {
+    "name": "PlayerInteraction",
+    "description": "Finds interactables in radius; E key for explicit; auto-interacts with non-explicit ones; calls IInteractable.Interact.",
+    "file_at": "Assets/Scripts/Player/PlayerInteraction.cs"
+  },
+  {
+    "name": "PlayerObservation",
+    "description": "Detects observable objects (layer/tags), fires structured observation/analysis events, includes FOV and distance logic.",
+    "file_at": "Assets/Scripts/Player/PlayerObservation.cs"
+  },
+  {
+    "name": "AreaEntrance",
+    "description": "On scene load, if transition name matches, teleports player to this point and reassigns Cinemachine follow.",
+    "file_at": "Assets/Scripts/Scene Management/AreaEntrance.cs"
+  },
+  {
+    "name": "AreaExit",
+    "description": "On player trigger, loads target scene and sets SceneManagement transition name.",
+    "file_at": "Assets/Scripts/Scene Management/AreaExit.cs"
+  },
+  {
+    "name": "BaseSingleton",
+    "description": "Base Singleton<T> placeholder used by manager singletons.",
+    "file_at": "Assets/Scripts/Scene Management/BaseSingleton.cs"
+  },
+  {
+    "name": "CameraController",
+    "description": "Finds first CinemachineCamera and sets its Follow to the Player.",
+    "file_at": "Assets/Scripts/Scene Management/CameraController.cs"
+  },
+  {
+    "name": "GameTime",
+    "description": "Countdown timer; start/pause/add/remove time; applies penalty on challenge fail; ends level on timeout/death.",
+    "file_at": "Assets/Scripts/Scene Management/GameTime.cs"
+  },
+  {
+    "name": "SceneManagement",
+    "description": "Stores transition name; ends level by pausing time and quitting (placeholder for future scene loading).",
+    "file_at": "Assets/Scripts/Scene Management/SceneManagement.cs"
+  },
+  {
+    "name": "DynamicStructureManager",
+    "description": "Registers dynamic structures and can activate/deactivate all.",
+    "file_at": "Assets/Scripts/Structures/DynamicStructures/DynamicStructureManager.cs"
+  },
+  {
+    "name": "LogicalPortalController",
+    "description": "Portal that consumes selected inventory item into challenge slots, emits deposit/validation events, and returns items on fail when configured.",
+    "file_at": "Assets/Scripts/Structures/DynamicStructures/LogicPortalController.cs"
+  },
+  {
+    "name": "PortalDaNegacao",
+    "description": "Portal that inverts the selected totem�s truth value in PlayerInventory and logs the attempt.",
+    "file_at": "Assets/Scripts/Structures/DynamicStructures/PortalDaNegacao.cs"
+  },
+  {
+    "name": "ChallengePanelUI",
+    "description": "Builds and updates the formula UI (operators/slots/parentheses) from LogicalChallengeData; flashes success/fail feedback.",
+    "file_at": "Assets/Scripts/UI/ChallengePanelUI.cs"
+  },
+  {
+    "name": "GameCountdownUI",
+    "description": "Displays remaining time from GameTime on Text/TMP.",
+    "file_at": "Assets/Scripts/UI/GameCountdownUI.cs"
+  },
+  {
+    "name": "InventoryUI",
+    "description": "Hotbar UI binding to PlayerInventory: slot selection, icons, outlines, and click handlers.",
+    "file_at": "Assets/Scripts/UI/InventoryUI.cs"
+  },
+  {
+    "name": "PlayerHealthUI",
+    "description": "Updates player health bar fill (UI hook).",
+    "file_at": "Assets/Scripts/UI/PlayerHealthUI.cs"
+  },
+  {
+    "name": "CinemachineBrain",
+    "description": "Cinemachine camera blending/brain on the Main Camera.",
+    "file_at": "Library/PackageCache/com.unity.cinemachine/Runtime/Behaviours/CinemachineBrain.cs"
+  },
+  {
+    "name": "CinemachineCamera",
+    "description": "Cinemachine v3 virtual camera used under State-Driven Camera.",
+    "file_at": "Library/PackageCache/com.unity.cinemachine/Runtime/Behaviours/CinemachineCamera.cs"
+  },
+  {
+    "name": "CinemachineStateDrivenCamera",
+    "description": "Selects virtual cameras based on animator state.",
+    "file_at": "Library/PackageCache/com.unity.cinemachine/Runtime/Behaviours/CinemachineStateDrivenCamera.cs"
+  },
+  {
+    "name": "CinemachineFollow",
+    "description": "Component that defines follow target and offsets for CinemachineCamera.",
+    "file_at": "Library/PackageCache/com.unity.cinemachine/Runtime/Components/CinemachineFollow.cs"
+  },
+  {
+    "name": "InputSystemUIInputModule",
+    "description": "Input System UI event module used by EventSystem.",
+    "file_at": "Library/PackageCache/com.unity.inputsystem/InputSystem/Plugins/UI/InputSystemUIInputModule.cs"
+  },
+  {
+    "name": "Light2D",
+    "description": "URP 2D light component (Global and point lights in scene).",
+    "file_at": "Library/PackageCache/com.unity.render-pipelines.universal/Runtime/2D/Light2D.cs"
+  },
+  {
+    "name": "UniversalAdditionalCameraData",
+    "description": "URP camera data component on Main Camera.",
+    "file_at": "Library/PackageCache/com.unity.render-pipelines.universal/Runtime/UniversalAdditionalCameraData.cs"
+  },
+  {
+    "name": "TextMeshProUGUI",
+    "description": "TMP text component used across UI panels.",
+    "file_at": "Library/PackageCache/com.unity.ugui/Runtime/TMP/TextMeshProUGUI.cs"
+  },
+  {
+    "name": "Button",
+    "description": "UGUI Button component used on hotbar slots.",
+    "file_at": "Library/PackageCache/com.unity.ugui/Runtime/UGUI/UI/Core/Button.cs"
+  },
+  {
+    "name": "GraphicRaycaster",
+    "description": "UGUI raycaster on Canvas.",
+    "file_at": "Library/PackageCache/com.unity.ugui/Runtime/UGUI/UI/Core/GraphicRaycaster.cs"
+  },
+  {
+    "name": "Image",
+    "description": "UGUI Image component (icons, backgrounds).",
+    "file_at": "Library/PackageCache/com.unity.ugui/Runtime/UGUI/UI/Core/Image.cs"
+  },
+  {
+    "name": "CanvasScaler",
+    "description": "UGUI Canvas scaler on Canvas root.",
+    "file_at": "Library/PackageCache/com.unity.ugui/Runtime/UGUI/UI/Core/Layout/CanvasScaler.cs"
+  },
+  {
+    "name": "GridLayoutGroup",
+    "description": "UGUI layout group used in challenge/hotbar containers.",
+    "file_at": "Library/PackageCache/com.unity.ugui/Runtime/UGUI/UI/Core/Layout/GridLayoutGroup.cs"
+  },
+  {
+    "name": "Outline",
+    "description": "UGUI outline effect used for slot selection highlight.",
+    "file_at": "Library/PackageCache/com.unity.ugui/Runtime/UGUI/UI/Core/VertexModifiers/Outline.cs"
+  }
+]

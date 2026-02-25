@@ -54,6 +54,15 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
         }
     }
 
+    private void Start()
+    {
+        // Auto-load a challenge if one is preassigned in the scene (e.g., single-phase levels).
+        if (currentChallengeData != null)
+        {
+            LoadChallenge(currentChallengeData);
+        }
+    }
+
     public void LoadChallenge(LogicalChallengeData challengeToLoad)
     {
         if (challengeToLoad == null)
@@ -72,8 +81,8 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
             { "game_event_type", "observacao" },
             { "game_event_description", $"O portal lógico da sala está atualmente com o desafio: {currentChallengeData.challengeName}" },
             { "game_event_location", SceneManager.GetActiveScene().name },
-            { "game_event_position", new Position(PlayerController.Instance.transform.position.x, PlayerController.Instance.transform.position.y) }
-            // game_event_success não é aplicável para "observacao"
+            { "game_event_position", new Position(PlayerController.Instance.transform.position.x, PlayerController.Instance.transform.position.y) },
+            { "game_event_success", true }
         };
         TriggerEventIfPossible(GameStateManager.STRUCTURED_GAME_EVENT, gameStateEventPayload);
 

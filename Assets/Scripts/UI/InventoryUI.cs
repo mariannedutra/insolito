@@ -61,6 +61,19 @@ public class InventoryUI : MonoBehaviour
         RefreshInventoryDisplay();
     }
 
+    private void Update()
+    {
+        // Number-key hotkeys (1-8) map to slots 0-7.
+        for (int i = 0; i < 8 && i < slotBackgroundImages.Count; i++)
+        {
+            if (Input.GetKeyDown(KeyCode.Alpha1 + i) || Input.GetKeyDown(KeyCode.Keypad1 + i))
+            {
+                SelectSlotVisual(i);
+                break;
+            }
+        }
+    }
+
     private void OnDestroy()
     {
         if (PlayerInventory.Instance != null)

@@ -183,6 +183,7 @@ public class PlayerObservation : MonoBehaviour
             { "game_event_description", genericData.Description }, // Descrição para GameEventData
             { "game_event_location", SceneManager.GetActiveScene().name }, // Localização para GameEventData
             { "game_event_position", new Position(obj.transform.position.x, obj.transform.position.y) }, // Posição para GameEventData
+            { "game_event_success", true },
             
             // Campos adicionais (opcionais, serão ignorados pelo GameEventData mas podem ser úteis para LoggedEvent)
             { "observed_object_name", obj.name },
@@ -204,6 +205,7 @@ public class PlayerObservation : MonoBehaviour
             { "game_event_description", genericData.AnalysisDescription }, // Descrição para GameEventData
             { "game_event_location", SceneManager.GetActiveScene().name }, // Localização para GameEventData
             { "game_event_position", new Position(obj.transform.position.x, obj.transform.position.y) }, // Posição para GameEventData
+            { "game_event_success", true },
 
             // Campos adicionais (opcionais, serão ignorados pelo GameEventData mas podem ser úteis para LoggedEvent)
             { "analyzed_object_name", genericData.Name }, // Mantendo o nome original para possível uso no LoggedEvent

@@ -71,3 +71,9 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+# Temp helper scripts
+_tmp_*.py
+_tmp_*.txt
+_tree.txt
+_guid_map.json
+
