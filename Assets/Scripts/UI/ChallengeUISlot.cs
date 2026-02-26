@@ -56,7 +56,7 @@ public class ChallengeUISlot : MonoBehaviour
                 if (!itemIconImage.gameObject.activeSelf)
                 {
                     itemIconImage.gameObject.SetActive(true);
-                    Debug.LogWarning($"[{name}] {itemIconImage.gameObject.name} estava inativo e foi ativado.");
+                    // Silenciado: não precisamos alertar o console para este ajuste seguro.
                 }
 
                 itemIconImage.enabled = true; // Habilita o componente Image

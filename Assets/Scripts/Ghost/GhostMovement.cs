@@ -52,50 +52,47 @@ public class GhostMovement : MonoBehaviour
 
     void Start()
     {
+        // Auto-assign player if not set in Inspector.
+        if (player == null)
+        {
+            player = PlayerController.Instance != null ? PlayerController.Instance : FindObjectOfType<PlayerController>();
+        }
+
         if (player == null)
         {
             Debug.LogError("Referência do Player não foi definida no script GhostMovement!");
             this.enabled = false;
             return;
         }
-        
+
         playerTransform = player.transform;
-        currentState = GhostState.Idle;
+        currentState = GhostState.Following; // start following immediately
         targetPosition = transform.position; // Começa com o alvo na própria posição
     }
 
     void Update()
     {
+        // Sempre tenta seguir de perto; se parado muito tempo, pode vaguear levemente.
         if (player.isMoving)
         {
             timePlayerIsIdle = 0f;
-            StopWandering(); // Se o jogador se move, o fantasma para de vaguear
+            StopWandering();
             currentState = GhostState.Following;
         }
-        else // Se o jogador está parado
+        else
         {
-            // Se o fantasma estava seguindo, ele agora deve ficar parado até decidir vaguear.
-            if (currentState == GhostState.Following)
-            {
-                currentState = GhostState.Idle;
-            }
-
             timePlayerIsIdle += Time.deltaTime;
-
             if (timePlayerIsIdle >= timeToStartWandering && currentState != GhostState.Wandering)
             {
                 currentState = GhostState.Wandering;
                 wanderCoroutine = StartCoroutine(WanderRoutine());
             }
         }
-        
-        // A lógica principal de definir o alvo fica aqui
+
         if (currentState == GhostState.Following)
         {
             targetPosition = playerTransform.position;
         }
-        // Quando está Idle, o targetPosition não muda.
-        // Quando está Wandering, o targetPosition é definido pela corrotina.
     }
     
     void FixedUpdate()
@@ -106,14 +103,14 @@ public class GhostMovement : MonoBehaviour
             return;
         }
 
-        float currentStopDistance = (currentState == GhostState.Following) ? stopDistance : 0.1f;
+        float currentStopDistance = (currentState == GhostState.Following) ? stopDistance : 0.05f;
         
         float distanceToTarget = Vector2.Distance(transform.position, targetPosition);
 
         if (distanceToTarget > currentStopDistance)
         {
             Vector2 direction = (targetPosition - (Vector2)transform.position).normalized;
-            rb.MovePosition(rb.position + direction * moveSpeed * Time.fixedDeltaTime);
+            rb.MovePosition(rb.position + direction * moveSpeed * 1.5f * Time.fixedDeltaTime);
 
             if (direction.x > 0.01f)
             {
