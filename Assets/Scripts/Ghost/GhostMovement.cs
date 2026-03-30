@@ -55,7 +55,9 @@ public class GhostMovement : MonoBehaviour
         // Auto-assign player if not set in Inspector.
         if (player == null)
         {
-            player = PlayerController.Instance != null ? PlayerController.Instance : FindObjectOfType<PlayerController>();
+            player = PlayerController.Instance != null
+                ? PlayerController.Instance
+                : Object.FindFirstObjectByType<PlayerController>();
         }
 
         if (player == null)
