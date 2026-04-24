@@ -26,5 +26,6 @@ public class FormulaDisplayElement
     [Tooltip("Para DescriptiveText ou se o operador/parêntese for texto: O texto a ser exibido.")]
     public string textToDisplay; // Usado se type == DescriptiveText
 
-    // Você pode adicionar mais campos se necessário, como cor específica, tamanho, etc.
+    [Tooltip("Multiplicador visual para icones fixos e operadores. Use 1 para tamanho padrao.")]
+    public float iconScaleMultiplier = 1f;
 }

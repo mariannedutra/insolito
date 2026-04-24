@@ -10,6 +10,10 @@ public class LogicalPortalController : MonoBehaviour, IInteractable
     [Tooltip("O jogador precisa pressionar uma tecla para interagir explicitamente com este portal?")]
     [SerializeField] private bool requiresExplicitInteraction = true;
 
+    [Header("Operadores Lógicos")]
+    [SerializeField] private bool usePhysicalTotemLifecycle = false;
+    [SerializeField] private Transform failureDropOrigin;
+
     public bool RequiresExplicitInteraction => requiresExplicitInteraction;
 
     // NOVO: Adicionar listeners de evento
@@ -141,12 +145,29 @@ public class LogicalPortalController : MonoBehaviour, IInteractable
 
         if (wasSuccessful)
         {
-            // Desafio bem-sucedido, os itens foram "usados" corretamente. Nada a fazer aqui para devolução.
+            if (usePhysicalTotemLifecycle &&
+                LogicalOperatorsTotemManager.Instance != null &&
+                payload.TryGetValue("submittedItems", out object successItemsObj) &&
+                successItemsObj is List<InventoryEntry?> successItems)
+            {
+                LogicalOperatorsTotemManager.Instance.RestoreSubmittedTotemsToOriginalPositions(successItems);
+            }
+
             Debug.Log("LogicalPortalController: Notificado de tentativa de desafio BEM-SUCEDIDA.", this);
         }
         else // Tentativa falhou
         {
             Debug.Log("LogicalPortalController: Notificado de tentativa de desafio FALHOU.", this);
+            if (usePhysicalTotemLifecycle &&
+                LogicalOperatorsTotemManager.Instance != null &&
+                payload.TryGetValue("submittedItems", out object droppedItemsObj) &&
+                droppedItemsObj is List<InventoryEntry?> droppedItems)
+            {
+                Transform dropTarget = failureDropOrigin != null ? failureDropOrigin : transform;
+                LogicalOperatorsTotemManager.Instance.DropSubmittedTotemsNear(dropTarget, droppedItems);
+                return;
+            }
+
             if (ActiveChallengeHandler.Instance?.CurrentChallenge?.returnItemsOnFail == true &&
                 payload.TryGetValue("submittedItems", out object itemsObj) && itemsObj is List<InventoryEntry?> itemsToReturn)
             {

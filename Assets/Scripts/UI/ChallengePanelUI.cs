@@ -146,8 +146,18 @@ public class ChallengePanelUI : MonoBehaviour
                     instance = Instantiate(fixedIconDisplayPrefab, formulaElementsContainer);
                     var img = instance.GetComponent<Image>();
                     if (img != null && element.iconToDisplay != null)
+                    {
                         img.sprite = element.iconToDisplay;
+                        img.preserveAspect = true;
+                    }
                     else img.enabled = false;
+
+                    var rectTransform = instance.GetComponent<RectTransform>();
+                    if (rectTransform != null)
+                    {
+                        float iconScale = element.iconScaleMultiplier > 0f ? element.iconScaleMultiplier : 1f;
+                        rectTransform.localScale = new Vector3(iconScale, iconScale, 1f);
+                    }
                     break;
 
                 case FormulaDisplayElement.ElementType.DescriptiveText:

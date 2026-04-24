@@ -1,40 +1,43 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Text;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
-/// <summary>
-/// Ghost feedback based on operator, time and attempts, with typing animation.
-/// </summary>
 public class GhostDialogueController : MonoBehaviour
 {
-    private enum FeedbackType { S1, S2, S3 }
-
     [System.Serializable]
     private class DialogueSet
     {
-        [TextArea(2, 5)] public string praise;
-        [TextArea(2, 5)] public string hint;
-        [TextArea(2, 5)] public string explanation;
+        [TextArea(2, 4)] public string praise;
+        [TextArea(2, 4)] public string hint;
 
-        public string GetMessage(FeedbackType type)
+        public string GetPraise()
         {
-            switch (type)
+            return praise;
+        }
+
+        public string GetHint(bool remind)
+        {
+            if (string.IsNullOrWhiteSpace(hint) || !remind || hint.StartsWith("Lembre-se"))
             {
-                case FeedbackType.S1: return praise;
-                case FeedbackType.S2: return hint;
-                case FeedbackType.S3: return explanation;
-                default: return hint;
+                return hint;
             }
+
+            return $"Lembre-se: {hint}";
         }
     }
 
     [Header("UI References")]
     [SerializeField] private GameObject panel;
     [SerializeField] private TextMeshProUGUI messageText;
+    [SerializeField] private GameObject portraitRoot;
+    [SerializeField] private float portraitUiSizeMultiplier = 2f;
 
     [Header("Timing")]
     [SerializeField] private float charsPerSecond = 40f;
+    [SerializeField] private float autoDismissDelay = 5f;
 
     [Header("Optional")]
     [SerializeField] private GameCountdownUI countdownRef;
@@ -42,51 +45,84 @@ public class GhostDialogueController : MonoBehaviour
     [Header("Dialogue Templates")]
     [SerializeField] private DialogueSet unknownMessages = new DialogueSet
     {
-        praise = "Você terminou em {0:0} segundos! Bom trabalho.",
-        hint = "Você terminou em {0:0} segundos. Pense nas combinações e use a negação se precisar.",
-        explanation = "Você terminou em {0:0} segundos. Revise a tabela-verdade e tente alinhar os valores."
+        praise = "Muito bem. Voce acertou.",
+        hint = "Observe o operador com calma."
+    };
+
+    [SerializeField] private DialogueSet negationMessages = new DialogueSet
+    {
+        praise = "Boa. Voce acertou.",
+        hint = "Na negacao, o valor do totem se inverte."
     };
 
     [SerializeField] private DialogueSet conjunctionMessages = new DialogueSet
     {
-        praise = "Excelente. Você aplicou a conjunção corretamente: aqui, os dois lados precisam ser verdadeiros. Continue assim. Tempo: {0:0}s",
-        hint = "Con-junção... pensa no que significa estar junto. Tempo: {0:0}s",
-        explanation = "Na conjunção (∧), não basta um verdadeiro: precisa de dois verdadeiros ao mesmo tempo. Tempo: {0:0}s"
+        praise = "Muito bem. Voce acertou.",
+        hint = "Na conjuncao, os dois lados precisam ser verdadeiros."
     };
 
     [SerializeField] private DialogueSet disjunctionMessages = new DialogueSet
     {
-        praise = "Ótimo. Você entendeu a disjunção: bastou garantir um verdadeiro para o portal aceitar. Tempo: {0:0}s",
-        hint = "Dis-junção... algo que se separa. Separado, basta um lado sobreviver. Tempo: {0:0}s",
-        explanation = "A disjunção (∨) precisa de pelo menos 1 verdadeiro. Se um lado for verdadeiro, já resolve. Tempo: {0:0}s"
+        praise = "Otimo. Voce acertou.",
+        hint = "Na disjuncao, basta um lado verdadeiro."
     };
 
     [SerializeField] private DialogueSet conditionalMessages = new DialogueSet
     {
-        praise = "Muito bem. Você evitou o único caso que derruba o condicional. Isso é domínio do operador. Tempo: {0:0}s",
-        hint = "Condicional... uma promessa. Promessa só quebra se você a faz e não cumpre. Tempo: {0:0}s",
-        explanation = "No condicional (→), só dá errado quando acontece V → F. Evite esse caso. Tempo: {0:0}s"
+        praise = "Muito bem. Voce acertou.",
+        hint = "No condicional, evite verdadeiro levando a falso."
     };
 
     [SerializeField] private DialogueSet biconditionalMessages = new DialogueSet
     {
-        praise = "Perfeito. Você entendeu o bicondicional: você fez os dois lados ficarem equivalentes. Tempo: {0:0}s",
-        hint = "Bi-condicional... duas condições, uma seta para cada lado. Elas precisam se espelhar. Tempo: {0:0}s",
-        explanation = "No bicondicional (↔), os dois lados precisam ficar iguais: ou V e V, ou F e F. Tempo: {0:0}s"
+        praise = "Perfeito. Voce acertou.",
+        hint = "No bicondicional, os dois lados precisam ficar iguais."
     };
 
-    private int attemptsThisChallenge = 0;
+    [Header("Phase Closure")]
+    [SerializeField, TextArea(2, 4)] private string phaseClosureMessage =
+        "Parabens. Voce concluiu todos os desafios de operadores logicos.";
+    [SerializeField] private float phaseClosureDisplayDuration = 5f;
+
+    private readonly Queue<string> pendingMessages = new Queue<string>();
+    private readonly Dictionary<string, int> attemptsByChallengeId = new Dictionary<string, int>();
+
     private string currentChallengeId = "";
-    private bool isShowing = false;
+    private bool isShowing;
     private Coroutine typingRoutine;
+    private Coroutine phaseClosureRoutine;
+    private CanvasGroup panelCanvasGroup;
+    private GameObject portraitVisual;
+    private CanvasGroup phaseClosureCanvasGroup;
+    private TextMeshProUGUI phaseClosureText;
+
+    private void Awake()
+    {
+        ApplyMessageTextFormatting();
+        InitializePortraitVisual();
+        InitializePhaseClosureVisual();
+
+        if (panel != null)
+        {
+            panelCanvasGroup = panel.GetComponent<CanvasGroup>();
+            if (panelCanvasGroup == null)
+            {
+                panelCanvasGroup = panel.AddComponent<CanvasGroup>();
+            }
+
+            SetPanelVisible(false);
+        }
+        SetPanelVisible(false);
+    }
 
     private void OnEnable()
     {
         if (EventManager.Instance != null)
         {
             EventManager.StartListening(ActiveChallengeHandler.ChallengeCompletedEvent, OnChallengeCompleted);
-            EventManager.StartListening(ActiveChallengeHandler.PlayerAttemptPlaceItemEvent, OnPlayerAttempt);
+            EventManager.StartListening(ActiveChallengeHandler.ChallengeAttemptResultEvent, OnChallengeAttemptResult);
             EventManager.StartListening(ActiveChallengeHandler.ChallengeUIDataReadyEvent, OnChallengeLoaded);
+            EventManager.StartListening(SceneChallengeManager.SequenceCompletedEvent, OnSequenceCompleted);
         }
     }
 
@@ -95,88 +131,158 @@ public class GhostDialogueController : MonoBehaviour
         if (EventManager.Instance != null)
         {
             EventManager.StopListening(ActiveChallengeHandler.ChallengeCompletedEvent, OnChallengeCompleted);
-            EventManager.StopListening(ActiveChallengeHandler.PlayerAttemptPlaceItemEvent, OnPlayerAttempt);
+            EventManager.StopListening(ActiveChallengeHandler.ChallengeAttemptResultEvent, OnChallengeAttemptResult);
             EventManager.StopListening(ActiveChallengeHandler.ChallengeUIDataReadyEvent, OnChallengeLoaded);
+            EventManager.StopListening(SceneChallengeManager.SequenceCompletedEvent, OnSequenceCompleted);
         }
     }
 
     private void OnChallengeLoaded(Dictionary<string, object> payload)
     {
-        attemptsThisChallenge = 0;
         if (payload != null &&
-            payload.TryGetValue("challengeData", out var chObj) &&
-            chObj is LogicalChallengeData lcd &&
-            !string.IsNullOrEmpty(lcd.challengeID))
+            payload.TryGetValue("challengeData", out var challengeObject) &&
+            challengeObject is LogicalChallengeData challengeData &&
+            !string.IsNullOrEmpty(challengeData.challengeID))
         {
-            currentChallengeId = lcd.challengeID.ToUpperInvariant();
+            string loadedChallengeId = challengeData.challengeID.ToUpperInvariant();
+            bool isNewChallenge = loadedChallengeId != currentChallengeId
+                || !attemptsByChallengeId.ContainsKey(loadedChallengeId);
+
+            currentChallengeId = loadedChallengeId;
+
+            if (!isNewChallenge)
+            {
+                return;
+            }
+
+            attemptsByChallengeId[currentChallengeId] = 0;
         }
-        else
+    }
+
+    private void OnChallengeAttemptResult(Dictionary<string, object> payload)
+    {
+        string challengeId = ExtractChallengeId(payload);
+        if (string.IsNullOrEmpty(challengeId))
+        {
+            return;
+        }
+
+        bool wasSuccessful = payload != null &&
+            payload.TryGetValue("wasSuccessful", out object successObject) &&
+            successObject is bool success &&
+            success;
+
+        int updatedAttempts = attemptsByChallengeId.TryGetValue(challengeId, out int attempts)
+            ? attempts + 1
+            : 1;
+
+        attemptsByChallengeId[challengeId] = updatedAttempts;
+
+        string finalText = ChooseTemplate(updatedAttempts, challengeId, wasSuccessful);
+        StartDialogue(finalText);
+    }
+
+    private void OnChallengeCompleted(Dictionary<string, object> payload)
+    {
+        string completedChallengeId = ExtractChallengeId(payload);
+        attemptsByChallengeId.Remove(completedChallengeId);
+
+        if (completedChallengeId == currentChallengeId)
         {
             currentChallengeId = "";
         }
     }
 
-    private void OnPlayerAttempt(Dictionary<string, object> payload)
+    private void OnSequenceCompleted(Dictionary<string, object> payload)
     {
-        attemptsThisChallenge++;
+        if (phaseClosureRoutine != null)
+        {
+            StopCoroutine(phaseClosureRoutine);
+        }
+
+        phaseClosureRoutine = StartCoroutine(ShowPhaseClosureWhenReady());
     }
 
-    private void OnChallengeCompleted(Dictionary<string, object> payload)
+    private string ChooseTemplate(int attempts, string opId, bool wasSuccessful)
     {
-        float elapsed = countdownRef != null ? countdownRef.ElapsedAtFinish : Time.timeSinceLevelLoad;
-        string template = ChooseTemplate(elapsed, attemptsThisChallenge, currentChallengeId);
-        string finalText = string.Format(template, elapsed);
-        StartDialogue(finalText);
+        if (wasSuccessful)
+        {
+            return GetPraiseMessage(opId);
+        }
+
+        return GetHintMessage(opId, attempts > 1);
     }
 
-    private string ChooseTemplate(float elapsed, int attempts, string opId)
+    private string GetPraiseMessage(string opId)
+    {
+        return GetDialogueSet(opId).GetPraise();
+    }
+
+    private string GetHintMessage(string opId, bool remind)
+    {
+        return GetDialogueSet(opId).GetHint(remind);
+    }
+
+    private DialogueSet GetDialogueSet(string opId)
     {
         opId = (opId ?? "").Trim().ToUpperInvariant();
 
-        bool s1 = (elapsed <= 45f && attempts <= 3);
-        bool s2 = (attempts >= 4 && elapsed <= 120f);
-        bool s3 = (elapsed > 120f) || (attempts >= 7);
+        if (opId.Contains("NEG"))
+        {
+            return negationMessages;
+        }
 
-        if (s1) return GetOpMessage(opId, FeedbackType.S1);
-        if (s3) return GetOpMessage(opId, FeedbackType.S3);
-        if (s2) return GetOpMessage(opId, FeedbackType.S2);
-        return GetOpMessage(opId, FeedbackType.S2);
-    }
-
-    private string GetOpMessage(string opId, FeedbackType ft)
-    {
         if (opId.Contains("CONJ"))
         {
-            return conjunctionMessages.GetMessage(ft);
+            return conjunctionMessages;
         }
 
         if (opId.Contains("DISJ"))
         {
-            return disjunctionMessages.GetMessage(ft);
-        }
-
-        if (opId.Contains("COND"))
-        {
-            return conditionalMessages.GetMessage(ft);
+            return disjunctionMessages;
         }
 
         if (opId.Contains("BICOND") || opId.Contains("BICON"))
         {
-            return biconditionalMessages.GetMessage(ft);
+            return biconditionalMessages;
         }
 
-        return unknownMessages.GetMessage(ft);
+        if (opId.Contains("COND"))
+        {
+            return conditionalMessages;
+        }
+
+        return unknownMessages;
     }
 
     private void StartDialogue(string text)
     {
-        if (isShowing) return;
-        if (panel != null) panel.SetActive(true);
-        if (messageText != null) messageText.text = string.Empty;
+        text = SanitizeDialogueText(text);
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return;
+        }
+
+        if (isShowing)
+        {
+            pendingMessages.Enqueue(text);
+            return;
+        }
+
+        SetPanelVisible(true);
+        if (messageText != null)
+        {
+            messageText.text = text;
+            messageText.maxVisibleCharacters = 0;
+        }
 
         isShowing = true;
 
-        if (typingRoutine != null) StopCoroutine(typingRoutine);
+        if (typingRoutine != null)
+        {
+            StopCoroutine(typingRoutine);
+        }
+
         typingRoutine = StartCoroutine(TypeText(text));
     }
 
@@ -187,26 +293,413 @@ public class GhostDialogueController : MonoBehaviour
             yield break;
         }
 
-        float delay = (charsPerSecond <= 0f) ? 0f : 1f / charsPerSecond;
-        messageText.text = string.Empty;
+        float delay = charsPerSecond <= 0f ? 0f : 1f / charsPerSecond;
+        messageText.text = text;
+        messageText.maxVisibleCharacters = 0;
+        messageText.ForceMeshUpdate();
 
-        foreach (char c in text)
+        int visibleCharacterCount = messageText.textInfo.characterCount;
+
+        for (int i = 1; i <= visibleCharacterCount; i++)
         {
-            messageText.text += c;
+            messageText.maxVisibleCharacters = i;
             if (delay > 0f)
+            {
                 yield return new WaitForSeconds(delay);
+            }
             else
+            {
                 yield return null;
+            }
         }
 
-        yield return new WaitUntil(() => Input.anyKeyDown);
+        yield return WaitForDismissClickOrTimeout();
 
         CloseDialogue();
     }
 
+    private IEnumerator WaitForDismissClickOrTimeout()
+    {
+        yield return null;
+
+        while (IsDismissPointerPressed())
+        {
+            yield return null;
+        }
+
+        float elapsed = 0f;
+        float timeout = Mathf.Max(0.1f, autoDismissDelay);
+
+        while (elapsed < timeout)
+        {
+            if (IsDismissPointerPressed())
+            {
+                yield break;
+            }
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+    }
+
+    private bool IsDismissPointerPressed()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            return true;
+        }
+
+        if (Input.touchCount <= 0)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < Input.touchCount; i++)
+        {
+            if (Input.GetTouch(i).phase == TouchPhase.Began)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private void CloseDialogue()
     {
-        if (panel != null) panel.SetActive(false);
+        SetPanelVisible(false);
         isShowing = false;
+
+        if (pendingMessages.Count > 0)
+        {
+            StartDialogue(pendingMessages.Dequeue());
+        }
+    }
+
+    private void SetPanelVisible(bool visible)
+    {
+        if (portraitVisual != null)
+        {
+            portraitVisual.SetActive(visible);
+        }
+
+        if (portraitRoot != null && portraitRoot != portraitVisual)
+        {
+            portraitRoot.SetActive(false);
+        }
+
+        if (panel == null)
+        {
+            return;
+        }
+
+        if (!panel.activeSelf)
+        {
+            panel.SetActive(true);
+        }
+
+        if (panelCanvasGroup != null)
+        {
+            panelCanvasGroup.alpha = visible ? 1f : 0f;
+            panelCanvasGroup.interactable = visible;
+            panelCanvasGroup.blocksRaycasts = visible;
+            return;
+        }
+
+        panel.SetActive(visible);
+    }
+
+    private IEnumerator ShowPhaseClosureWhenReady()
+    {
+        while (isShowing)
+        {
+            yield return null;
+        }
+
+        ShowPhaseClosureMessage(phaseClosureMessage);
+        phaseClosureRoutine = null;
+    }
+
+    private void InitializePhaseClosureVisual()
+    {
+        if (phaseClosureCanvasGroup != null || messageText == null)
+        {
+            return;
+        }
+
+        Transform parent = ResolveOverlayParent();
+        if (parent == null)
+        {
+            return;
+        }
+
+        GameObject root = new GameObject("PhaseClosureMessage", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(CanvasGroup));
+        RectTransform rootRect = root.GetComponent<RectTransform>();
+        rootRect.SetParent(parent, false);
+        rootRect.anchorMin = new Vector2(0.5f, 0.5f);
+        rootRect.anchorMax = new Vector2(0.5f, 0.5f);
+        rootRect.pivot = new Vector2(0.5f, 0.5f);
+        rootRect.sizeDelta = new Vector2(980f, 220f);
+        rootRect.anchoredPosition = Vector2.zero;
+
+        Image background = root.GetComponent<Image>();
+        background.color = new Color(0f, 0f, 0f, 0.72f);
+        background.raycastTarget = false;
+
+        phaseClosureCanvasGroup = root.GetComponent<CanvasGroup>();
+        phaseClosureCanvasGroup.alpha = 0f;
+        phaseClosureCanvasGroup.interactable = false;
+        phaseClosureCanvasGroup.blocksRaycasts = false;
+
+        GameObject textObject = new GameObject("Message", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+        RectTransform textRect = textObject.GetComponent<RectTransform>();
+        textRect.SetParent(root.transform, false);
+        textRect.anchorMin = new Vector2(0f, 0f);
+        textRect.anchorMax = new Vector2(1f, 1f);
+        textRect.offsetMin = new Vector2(40f, 24f);
+        textRect.offsetMax = new Vector2(-40f, -24f);
+
+        phaseClosureText = textObject.GetComponent<TextMeshProUGUI>();
+        phaseClosureText.font = messageText.font;
+        phaseClosureText.fontSize = 36f;
+        phaseClosureText.fontStyle = FontStyles.Bold;
+        phaseClosureText.alignment = TextAlignmentOptions.Center;
+        phaseClosureText.textWrappingMode = TextWrappingModes.Normal;
+        phaseClosureText.color = Color.white;
+        phaseClosureText.raycastTarget = false;
+
+        root.SetActive(false);
+    }
+
+    private Transform ResolveOverlayParent()
+    {
+        if (panel != null && panel.transform.parent != null)
+        {
+            return panel.transform.parent;
+        }
+
+        Canvas canvas = FindFirstObjectByType<Canvas>();
+        if (canvas != null)
+        {
+            return canvas.transform;
+        }
+
+        return null;
+    }
+
+    private void ShowPhaseClosureMessage(string text)
+    {
+        text = SanitizeDialogueText(text);
+        if (string.IsNullOrWhiteSpace(text) || phaseClosureCanvasGroup == null || phaseClosureText == null)
+        {
+            return;
+        }
+
+        phaseClosureText.text = text;
+        phaseClosureCanvasGroup.gameObject.SetActive(true);
+
+        if (typingRoutine != null)
+        {
+            StopCoroutine(typingRoutine);
+            typingRoutine = null;
+        }
+
+        SetPanelVisible(false);
+        isShowing = false;
+        pendingMessages.Clear();
+
+        StartCoroutine(HidePhaseClosureAfterDelay());
+    }
+
+    private IEnumerator HidePhaseClosureAfterDelay()
+    {
+        phaseClosureCanvasGroup.alpha = 1f;
+        yield return new WaitForSeconds(Mathf.Max(0.5f, phaseClosureDisplayDuration));
+
+        if (phaseClosureCanvasGroup != null)
+        {
+            phaseClosureCanvasGroup.alpha = 0f;
+            phaseClosureCanvasGroup.gameObject.SetActive(false);
+        }
+    }
+
+    private string ExtractChallengeId(Dictionary<string, object> payload)
+    {
+        if (payload != null &&
+            payload.TryGetValue("challengeData", out var challengeObject) &&
+            challengeObject is LogicalChallengeData challengeData &&
+            !string.IsNullOrEmpty(challengeData.challengeID))
+        {
+            return challengeData.challengeID.ToUpperInvariant();
+        }
+
+        return currentChallengeId;
+    }
+
+    private string SanitizeDialogueText(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return text;
+        }
+
+        string sanitized = RemoveParentheticalSegments(text)
+            .Replace("∧", " e ")
+            .Replace("∨", " ou ")
+            .Replace("→", " leva a ")
+            .Replace("↔", " equivale a ")
+            .Replace("¬", " nao ")
+            .Replace("~", " nao ")
+            .Replace("⊢", " ");
+
+        return NormalizeDialogueSpacing(sanitized);
+    }
+
+    private string RemoveParentheticalSegments(string text)
+    {
+        StringBuilder builder = new StringBuilder(text.Length);
+        int parenthesisDepth = 0;
+
+        foreach (char c in text)
+        {
+            if (c == '(')
+            {
+                parenthesisDepth++;
+                continue;
+            }
+
+            if (c == ')')
+            {
+                if (parenthesisDepth > 0)
+                {
+                    parenthesisDepth--;
+                }
+
+                continue;
+            }
+
+            if (parenthesisDepth == 0)
+            {
+                builder.Append(c);
+            }
+        }
+
+        return builder.ToString();
+    }
+
+    private string NormalizeDialogueSpacing(string text)
+    {
+        string normalized = text.Trim();
+
+        while (normalized.Contains("  "))
+        {
+            normalized = normalized.Replace("  ", " ");
+        }
+
+        return normalized
+            .Replace(" ,", ",")
+            .Replace(" .", ".")
+            .Replace(" :", ":")
+            .Replace(" ;", ";")
+            .Replace(" !", "!")
+            .Replace(" ?", "?");
+    }
+
+    private void ApplyMessageTextFormatting()
+    {
+        if (messageText == null)
+        {
+            return;
+        }
+
+        messageText.fontSize = 24f;
+        messageText.fontStyle = FontStyles.Bold;
+        messageText.alignment = TextAlignmentOptions.Center;
+        messageText.textWrappingMode = TextWrappingModes.Normal;
+    }
+
+    private void InitializePortraitVisual()
+    {
+        portraitVisual = null;
+
+        if (portraitRoot == null)
+        {
+            return;
+        }
+
+        if (portraitRoot.GetComponent<Graphic>() != null)
+        {
+            portraitVisual = portraitRoot;
+            return;
+        }
+
+        SpriteRenderer spriteRenderer = portraitRoot.GetComponent<SpriteRenderer>();
+        if (spriteRenderer == null || spriteRenderer.sprite == null || panel == null)
+        {
+            return;
+        }
+
+        portraitVisual = CreateRuntimePortraitGraphic(spriteRenderer);
+        spriteRenderer.enabled = false;
+    }
+
+    private GameObject CreateRuntimePortraitGraphic(SpriteRenderer sourceSpriteRenderer)
+    {
+        string runtimePortraitName = $"{sourceSpriteRenderer.gameObject.name}_UI";
+        Transform existing = panel.transform.Find(runtimePortraitName);
+        if (existing != null)
+        {
+            RectTransform existingRect = existing.GetComponent<RectTransform>();
+            if (existingRect != null)
+            {
+                existingRect.anchoredPosition = new Vector2(sourceSpriteRenderer.transform.localPosition.x, sourceSpriteRenderer.transform.localPosition.y);
+                existingRect.sizeDelta = ResolvePortraitSize(sourceSpriteRenderer);
+            }
+
+            Image existingImage = existing.GetComponent<Image>();
+            if (existingImage != null)
+            {
+                existingImage.sprite = sourceSpriteRenderer.sprite;
+                existingImage.preserveAspect = true;
+            }
+
+            return existing.gameObject;
+        }
+
+        GameObject portraitObject = new GameObject(runtimePortraitName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
+        RectTransform rectTransform = portraitObject.GetComponent<RectTransform>();
+        rectTransform.SetParent(panel.transform, false);
+        rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
+        rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+        rectTransform.pivot = new Vector2(0.5f, 0.5f);
+        rectTransform.anchoredPosition = new Vector2(sourceSpriteRenderer.transform.localPosition.x, sourceSpriteRenderer.transform.localPosition.y);
+        rectTransform.sizeDelta = ResolvePortraitSize(sourceSpriteRenderer);
+
+        Image image = portraitObject.GetComponent<Image>();
+        image.sprite = sourceSpriteRenderer.sprite;
+        image.preserveAspect = true;
+        image.raycastTarget = false;
+
+        LayoutElement layoutElement = portraitObject.GetComponent<LayoutElement>();
+        layoutElement.ignoreLayout = true;
+
+        return portraitObject;
+    }
+
+    private Vector2 ResolvePortraitSize(SpriteRenderer sourceSpriteRenderer)
+    {
+        float derivedHeight = Mathf.Clamp(
+            Mathf.Max(Mathf.Abs(sourceSpriteRenderer.transform.localScale.x), Mathf.Abs(sourceSpriteRenderer.transform.localScale.y)) * 5f,
+            96f,
+            220f);
+
+        if (sourceSpriteRenderer.sprite == null || sourceSpriteRenderer.sprite.rect.height <= 0f)
+        {
+            return new Vector2(derivedHeight, derivedHeight);
+        }
+
+        float aspect = sourceSpriteRenderer.sprite.rect.width / sourceSpriteRenderer.sprite.rect.height;
+        float multiplier = Mathf.Max(0.1f, portraitUiSizeMultiplier);
+        return new Vector2(derivedHeight * aspect * multiplier, derivedHeight * multiplier);
     }
 }

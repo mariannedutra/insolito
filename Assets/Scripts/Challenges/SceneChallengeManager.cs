@@ -1,9 +1,12 @@
 // SceneChallengeManager.cs
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
 
 public class SceneChallengeManager : MonoBehaviour
 {
+    public const string SequenceCompletedEvent = "SceneChallengeSequenceCompleted";
+
     [Tooltip("Lista de desafios a serem carregados sequencialmente nesta cena.")]
     public List<LogicalChallengeData> challengeSequence;
 
@@ -127,7 +130,17 @@ public class SceneChallengeManager : MonoBehaviour
         else
         {
             Debug.Log("SceneChallengeManager: Todos os desafios da sequência foram concluídos com sucesso!", this);
-            // Adicionar aqui qualquer lógica para o final de todos os desafios da cena (ex: ativar um portal para próxima cena, etc.)
+            StartCoroutine(EmitSequenceCompletedNextFrame());
+        }
+    }
+
+    private IEnumerator EmitSequenceCompletedNextFrame()
+    {
+        yield return null;
+
+        if (EventManager.Instance != null)
+        {
+            EventManager.TriggerEvent(SequenceCompletedEvent, new Dictionary<string, object>());
         }
     }
 }

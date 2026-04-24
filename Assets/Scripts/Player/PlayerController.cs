@@ -1,8 +1,7 @@
-using UnityEngine;
 using System.Collections.Generic;
-using UnityEngine.UIElements;
-using UnityEngine.SceneManagement;
 using System.Linq;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : Singleton<PlayerController>
 {
@@ -30,8 +29,11 @@ public class PlayerController : Singleton<PlayerController>
 
     private void Update()
     {
-        moveDirection.x = Input.GetAxisRaw("Horizontal");
-        moveDirection.y = Input.GetAxisRaw("Vertical");
+        Vector2 keyboardDirection = new Vector2(
+            Input.GetAxisRaw("Horizontal"),
+            Input.GetAxisRaw("Vertical"));
+
+        moveDirection = Vector2.ClampMagnitude(keyboardDirection + TouchGameplayInput.Movement, 1f);
     }
 
     private void FixedUpdate()

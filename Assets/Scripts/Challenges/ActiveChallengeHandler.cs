@@ -260,7 +260,8 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
         var resultPayloadForUI = new Dictionary<string, object>
         {
             { "challengeData", currentChallengeData },
-            { "wasSuccessful", evaluationSuccess }
+            { "wasSuccessful", evaluationSuccess },
+            { "submittedItems", new List<InventoryEntry?>(currentFilledSlots) }
         };
 
         if (evaluationSuccess)
@@ -281,10 +282,6 @@ public class ActiveChallengeHandler : Singleton<ActiveChallengeHandler>
         }
         else
         {
-            if (currentChallengeData.returnItemsOnFail)
-            {
-                resultPayloadForUI.Add("submittedItems", new List<InventoryEntry?>(currentFilledSlots));
-            }
             TriggerEventIfPossible(ChallengeAttemptResultEvent, resultPayloadForUI);
             InitializeChallengeSlots();
 

@@ -1,92 +1,106 @@
 using UnityEngine;
 
-// Opcional: se você quiser separar as interfaces/classes de totem em outro namespace
-// using MyGame.Interactables;
-
 public class PlayerInteraction : MonoBehaviour
 {
     [Header("Interaction Settings")]
     [SerializeField] private float interactionRadius = 1.5f;
     [SerializeField] private LayerMask interactableLayer;
 
+    [Header("Mobile UI")]
+    [SerializeField] private bool showFloatingInteractionButton = true;
+
     private PlayerController playerController;
+    private IInteractable closestExplicitInteractable;
+    private Transform closestExplicitInteractableTransform;
+
+    public bool HasExplicitInteractableInRange => closestExplicitInteractable != null;
+    public Transform CurrentExplicitInteractableTransform => closestExplicitInteractableTransform;
+    public bool ShowFloatingInteractionButton => showFloatingInteractionButton;
 
     void Start()
     {
-        // Pega referência ao PlayerController no mesmo GameObject.
         playerController = GetComponent<PlayerController>();
         if (playerController == null)
         {
-            Debug.LogWarning("PlayerController não encontrado no mesmo GameObject. Verifique se ambos os scripts estão acoplados.");
+            Debug.LogWarning("PlayerController nao encontrado no mesmo GameObject. Verifique se ambos os scripts estao acoplados.");
         }
     }
 
     void Update()
     {
-        // 1) Detecta input de interação explícita (Ex.: tecla “E”).
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, interactionRadius, interactableLayer);
+        UpdateClosestExplicitInteractable(colliders);
+
         if (Input.GetKeyDown(KeyCode.E))
         {
             TryInteractWithClosestObject();
         }
 
-        // 2) Verifica se há algum objeto “auto-interagível” por perto.
-        AutoInteract();
+        AutoInteract(colliders);
     }
 
-    /// <summary>
-    /// Tenta interagir com o objeto interagível mais próximo que requer interação explícita.
-    /// </summary>
-    private void TryInteractWithClosestObject()
+    public void TryInteractWithClosestObject()
     {
-        // Pega todos os objetos no raio definido que estão na layer de “interactables”.
-        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, interactionRadius, interactableLayer);
-
-        float closestDistance = Mathf.Infinity;
-        IInteractable closestInteractable = null;
-
-        // Percorre todos os colliders achados e filtra para aqueles que requerem interação explícita.
-        foreach (Collider2D col in colliders)
+        if (closestExplicitInteractable != null)
         {
-            IInteractable interactable = col.GetComponent<IInteractable>();
-            if (interactable != null && interactable.RequiresExplicitInteraction)
-            {
-                float distance = Vector2.Distance(transform.position, col.transform.position);
-                if (distance < closestDistance)
-                {
-                    closestDistance = distance;
-                    closestInteractable = interactable;
-                }
-            }
-        }
-
-        // Se encontrou algo, chama o método Interact
-        if (closestInteractable != null)
-        {
-            closestInteractable.Interact(playerController);
+            closestExplicitInteractable.Interact(playerController);
         }
     }
 
-    /// <summary>
-    /// Interage automaticamente com todos os objetos próximos que NÃO requerem interação explícita.
-    /// </summary>
-    private void AutoInteract()
+    private void AutoInteract(Collider2D[] colliders)
     {
-        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, interactionRadius, interactableLayer);
-
         foreach (Collider2D col in colliders)
         {
-            IInteractable interactable = col.GetComponent<IInteractable>();
+            IInteractable interactable = GetInteractable(col);
             if (interactable != null && !interactable.RequiresExplicitInteraction)
             {
-                // Objeto não requer interação explícita, então interage de forma automática.
                 interactable.Interact(playerController);
             }
         }
     }
 
+    private void UpdateClosestExplicitInteractable(Collider2D[] colliders)
+    {
+        float closestDistance = Mathf.Infinity;
+        closestExplicitInteractable = null;
+        closestExplicitInteractableTransform = null;
+
+        foreach (Collider2D col in colliders)
+        {
+            IInteractable interactable = GetInteractable(col);
+            if (interactable == null || !interactable.RequiresExplicitInteraction)
+            {
+                continue;
+            }
+
+            float distance = Vector2.Distance(transform.position, col.transform.position);
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestExplicitInteractable = interactable;
+                closestExplicitInteractableTransform = col.transform;
+            }
+        }
+    }
+
+    private static IInteractable GetInteractable(Collider2D col)
+    {
+        if (col == null)
+        {
+            return null;
+        }
+
+        IInteractable interactable = col.GetComponent<IInteractable>();
+        if (interactable != null)
+        {
+            return interactable;
+        }
+
+        return col.GetComponentInParent<IInteractable>();
+    }
+
     private void OnDrawGizmosSelected()
     {
-        // Desenha um círculo no SceneView para visualizar o raio de interação.
         Gizmos.DrawWireSphere(transform.position, interactionRadius);
     }
 }

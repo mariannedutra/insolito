@@ -14,7 +14,7 @@ public class ItemController : MonoBehaviour, IInteractable
 
     [Header("Interação")]
     [Tooltip("Se TRUE, o jogador precisa apertar uma tecla de interação (Ex.: E). Se FALSE, coleta ao encostar.")]
-    [SerializeField] private bool requiresExplicitInteraction = false;
+    [SerializeField] protected bool requiresExplicitInteraction = false;
 
     protected SpriteRenderer spriteRenderer;
     protected Collider2D interactionCollider;
@@ -158,5 +158,30 @@ public class ItemController : MonoBehaviour, IInteractable
             Debug.LogWarning($"ItemController: GetTotemStateFromWorld() chamado para '{itemData.Name}', mas não foi sobrescrito por uma classe filha de Totem. Retornando 'false' por padrão.", this);
         }
         return false;
+    }
+
+    protected void ResetCollectedState()
+    {
+        isCollected = false;
+    }
+
+    protected void ConfigureRuntimeItem(ItemData newItemData, bool explicitInteraction)
+    {
+        itemData = newItemData;
+        requiresExplicitInteraction = explicitInteraction;
+        ResetCollectedState();
+
+        if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
+        if (interactionCollider == null) interactionCollider = GetComponent<Collider2D>();
+
+        ValidateCollider();
+        ConfigureItemAppearance();
+    }
+
+    public virtual void RestoreToWorld(Vector3 worldPosition)
+    {
+        ResetCollectedState();
+        transform.position = worldPosition;
+        gameObject.SetActive(true);
     }
 }
