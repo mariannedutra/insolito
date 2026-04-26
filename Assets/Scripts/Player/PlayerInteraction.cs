@@ -6,16 +6,8 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private float interactionRadius = 1.5f;
     [SerializeField] private LayerMask interactableLayer;
 
-    [Header("Mobile UI")]
-    [SerializeField] private bool showFloatingInteractionButton = true;
-
     private PlayerController playerController;
     private IInteractable closestExplicitInteractable;
-    private Transform closestExplicitInteractableTransform;
-
-    public bool HasExplicitInteractableInRange => closestExplicitInteractable != null;
-    public Transform CurrentExplicitInteractableTransform => closestExplicitInteractableTransform;
-    public bool ShowFloatingInteractionButton => showFloatingInteractionButton;
 
     void Start()
     {
@@ -63,7 +55,6 @@ public class PlayerInteraction : MonoBehaviour
     {
         float closestDistance = Mathf.Infinity;
         closestExplicitInteractable = null;
-        closestExplicitInteractableTransform = null;
 
         foreach (Collider2D col in colliders)
         {
@@ -78,7 +69,6 @@ public class PlayerInteraction : MonoBehaviour
             {
                 closestDistance = distance;
                 closestExplicitInteractable = interactable;
-                closestExplicitInteractableTransform = col.transform;
             }
         }
     }

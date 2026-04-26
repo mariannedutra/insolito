@@ -37,7 +37,6 @@ public class GhostDialogueController : MonoBehaviour
 
     [Header("Timing")]
     [SerializeField] private float charsPerSecond = 40f;
-    [SerializeField] private float autoDismissDelay = 5f;
 
     [Header("Optional")]
     [SerializeField] private GameCountdownUI countdownRef;
@@ -51,38 +50,37 @@ public class GhostDialogueController : MonoBehaviour
 
     [SerializeField] private DialogueSet negationMessages = new DialogueSet
     {
-        praise = "Boa. Voce acertou.",
-        hint = "Na negacao, o valor do totem se inverte."
+        praise = "Boa. Voc\u00ea percebeu r\u00e1pido: esse portal muda o valor l\u00f3gico do totem.",
+        hint = "Negar \u00e9 mudar o valor do totem. Se V, ao negar fica F, e vice-versa."
     };
 
     [SerializeField] private DialogueSet conjunctionMessages = new DialogueSet
     {
-        praise = "Muito bem. Voce acertou.",
-        hint = "Na conjuncao, os dois lados precisam ser verdadeiros."
+        praise = "Excelente. Voc\u00ea entendeu a conjun\u00e7\u00e3o: os dois totens precisam ser verdadeiros.",
+        hint = "A conjun\u00e7\u00e3o (\u2227) s\u00f3 \u00e9 V se os dois totens forem V."
     };
 
     [SerializeField] private DialogueSet disjunctionMessages = new DialogueSet
     {
-        praise = "Otimo. Voce acertou.",
-        hint = "Na disjuncao, basta um lado verdadeiro."
+        praise = "\u00d3timo. Voc\u00ea entendeu a disjun\u00e7\u00e3o: pelo menos um totem tem quer ser V.",
+        hint = "A disjun\u00e7\u00e3o (\u2228) precisa de pelo menos 1 totem V. Logo, \u00e9 mais flex\u00edvel."
     };
 
     [SerializeField] private DialogueSet conditionalMessages = new DialogueSet
     {
-        praise = "Muito bem. Voce acertou.",
-        hint = "No condicional, evite verdadeiro levando a falso."
+        praise = "Muito bem. Voc\u00ea encontrou o \u00fanico caso que derruba o condicional: V \u2192 F.",
+        hint = "Como o desafio nega o condicional, procure o caso em que ele fica falso: V \u2192 F."
     };
 
     [SerializeField] private DialogueSet biconditionalMessages = new DialogueSet
     {
-        praise = "Perfeito. Voce acertou.",
-        hint = "No bicondicional, os dois lados precisam ficar iguais."
+        praise = "Perfeito. Voc\u00ea entendeu o bicondicional: voc\u00ea fez os dois lados ficarem equivalentes.",
+        hint = "No bicondicional (\u2194), os dois lados precisam ficar iguais: ou V e V, ou F e F."
     };
 
     [Header("Phase Closure")]
     [SerializeField, TextArea(2, 4)] private string phaseClosureMessage =
         "Parabens. Voce concluiu todos os desafios de operadores logicos.";
-    [SerializeField] private float phaseClosureDisplayDuration = 5f;
 
     private readonly Queue<string> pendingMessages = new Queue<string>();
     private readonly Dictionary<string, int> attemptsByChallengeId = new Dictionary<string, int>();
@@ -95,6 +93,15 @@ public class GhostDialogueController : MonoBehaviour
     private GameObject portraitVisual;
     private CanvasGroup phaseClosureCanvasGroup;
     private TextMeshProUGUI phaseClosureText;
+    private Coroutine phaseClosureDismissRoutine;
+    private bool gamePausedForDialogue;
+    private float previousTimeScale = 1f;
+
+    public bool IsDialogueActive =>
+        isShowing ||
+        pendingMessages.Count > 0 ||
+        phaseClosureRoutine != null ||
+        phaseClosureDismissRoutine != null;
 
     private void Awake()
     {
@@ -135,6 +142,8 @@ public class GhostDialogueController : MonoBehaviour
             EventManager.StopListening(ActiveChallengeHandler.ChallengeUIDataReadyEvent, OnChallengeLoaded);
             EventManager.StopListening(SceneChallengeManager.SequenceCompletedEvent, OnSequenceCompleted);
         }
+
+        ReleaseGamePauseForDialogue();
     }
 
     private void OnChallengeLoaded(Dictionary<string, object> payload)
@@ -269,6 +278,7 @@ public class GhostDialogueController : MonoBehaviour
             return;
         }
 
+        PauseGameForDialogue();
         SetPanelVisible(true);
         if (messageText != null)
         {
@@ -290,6 +300,7 @@ public class GhostDialogueController : MonoBehaviour
     {
         if (messageText == null)
         {
+            CloseDialogue();
             yield break;
         }
 
@@ -299,13 +310,31 @@ public class GhostDialogueController : MonoBehaviour
         messageText.ForceMeshUpdate();
 
         int visibleCharacterCount = messageText.textInfo.characterCount;
+        bool skipTyping = false;
 
-        for (int i = 1; i <= visibleCharacterCount; i++)
+        for (int i = 1; i <= visibleCharacterCount && !skipTyping; i++)
         {
+            if (IsDismissPointerPressed())
+            {
+                skipTyping = true;
+                break;
+            }
+
             messageText.maxVisibleCharacters = i;
             if (delay > 0f)
             {
-                yield return new WaitForSeconds(delay);
+                float elapsed = 0f;
+                while (elapsed < delay)
+                {
+                    if (IsDismissPointerPressed())
+                    {
+                        skipTyping = true;
+                        break;
+                    }
+
+                    elapsed += Time.unscaledDeltaTime;
+                    yield return null;
+                }
             }
             else
             {
@@ -313,31 +342,34 @@ public class GhostDialogueController : MonoBehaviour
             }
         }
 
-        yield return WaitForDismissClickOrTimeout();
+        if (skipTyping)
+        {
+            messageText.maxVisibleCharacters = visibleCharacterCount;
+            yield return WaitUntilDismissPointerReleased();
+        }
+
+        yield return WaitForDismissClick();
 
         CloseDialogue();
     }
 
-    private IEnumerator WaitForDismissClickOrTimeout()
+    private IEnumerator WaitForDismissClick()
     {
         yield return null;
+        yield return WaitUntilDismissPointerReleased();
 
-        while (IsDismissPointerPressed())
+        while (!IsDismissPointerPressed())
         {
             yield return null;
         }
 
-        float elapsed = 0f;
-        float timeout = Mathf.Max(0.1f, autoDismissDelay);
+        yield return WaitUntilDismissPointerReleased();
+    }
 
-        while (elapsed < timeout)
+    private IEnumerator WaitUntilDismissPointerReleased()
+    {
+        while (IsDismissPointerHeld())
         {
-            if (IsDismissPointerPressed())
-            {
-                yield break;
-            }
-
-            elapsed += Time.deltaTime;
             yield return null;
         }
     }
@@ -365,15 +397,29 @@ public class GhostDialogueController : MonoBehaviour
         return false;
     }
 
+    private bool IsDismissPointerHeld()
+    {
+        if (Input.GetMouseButton(0))
+        {
+            return true;
+        }
+
+        return Input.touchCount > 0;
+    }
+
     private void CloseDialogue()
     {
         SetPanelVisible(false);
         isShowing = false;
+        typingRoutine = null;
 
         if (pendingMessages.Count > 0)
         {
             StartDialogue(pendingMessages.Dequeue());
+            return;
         }
+
+        ReleaseGamePauseForDialogue();
     }
 
     private void SetPanelVisible(bool visible)
@@ -497,6 +543,8 @@ public class GhostDialogueController : MonoBehaviour
 
         phaseClosureText.text = text;
         phaseClosureCanvasGroup.gameObject.SetActive(true);
+        phaseClosureCanvasGroup.alpha = 1f;
+        PauseGameForDialogue();
 
         if (typingRoutine != null)
         {
@@ -508,19 +556,49 @@ public class GhostDialogueController : MonoBehaviour
         isShowing = false;
         pendingMessages.Clear();
 
-        StartCoroutine(HidePhaseClosureAfterDelay());
+        if (phaseClosureDismissRoutine != null)
+        {
+            StopCoroutine(phaseClosureDismissRoutine);
+        }
+
+        phaseClosureDismissRoutine = StartCoroutine(HidePhaseClosureOnClick());
     }
 
-    private IEnumerator HidePhaseClosureAfterDelay()
+    private IEnumerator HidePhaseClosureOnClick()
     {
-        phaseClosureCanvasGroup.alpha = 1f;
-        yield return new WaitForSeconds(Mathf.Max(0.5f, phaseClosureDisplayDuration));
+        yield return WaitForDismissClick();
 
         if (phaseClosureCanvasGroup != null)
         {
             phaseClosureCanvasGroup.alpha = 0f;
             phaseClosureCanvasGroup.gameObject.SetActive(false);
         }
+
+        phaseClosureDismissRoutine = null;
+        ReleaseGamePauseForDialogue();
+    }
+
+    private void PauseGameForDialogue()
+    {
+        if (gamePausedForDialogue)
+        {
+            return;
+        }
+
+        previousTimeScale = Time.timeScale;
+        Time.timeScale = 0f;
+        gamePausedForDialogue = true;
+    }
+
+    private void ReleaseGamePauseForDialogue()
+    {
+        if (!gamePausedForDialogue)
+        {
+            return;
+        }
+
+        Time.timeScale = previousTimeScale;
+        gamePausedForDialogue = false;
     }
 
     private string ExtractChallengeId(Dictionary<string, object> payload)

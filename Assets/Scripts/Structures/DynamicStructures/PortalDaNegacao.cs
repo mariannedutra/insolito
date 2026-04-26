@@ -7,8 +7,41 @@ public class PortalDaNegacao : MonoBehaviour, IInteractable
     [Header("Configurações do Portal")]
     [Tooltip("O jogador precisa pressionar uma tecla para interagir?")]
     [SerializeField] private bool requiresExplicitInteraction = true;
+    [Tooltip("Tambem interage uma vez quando o jogador entra na area do portal.")]
+    [SerializeField] private bool interactOnProximity = true;
 
     public bool RequiresExplicitInteraction => requiresExplicitInteraction;
+    private readonly HashSet<int> proximityPlayers = new HashSet<int>();
+
+    private void OnDisable()
+    {
+        proximityPlayers.Clear();
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!interactOnProximity || !other.CompareTag("Player"))
+        {
+            return;
+        }
+
+        PlayerController player = other.GetComponent<PlayerController>() ?? other.GetComponentInParent<PlayerController>();
+        if (player == null || !proximityPlayers.Add(player.GetInstanceID()))
+        {
+            return;
+        }
+
+        Interact(player);
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        PlayerController player = other.GetComponent<PlayerController>() ?? other.GetComponentInParent<PlayerController>();
+        if (player != null)
+        {
+            proximityPlayers.Remove(player.GetInstanceID());
+        }
+    }
 
     public void Interact(PlayerController player)
     {
@@ -18,7 +51,8 @@ public class PortalDaNegacao : MonoBehaviour, IInteractable
             return;
         }
 
-        Debug.Log($"PortalDaNegacao: Jogador '{player.name}' interagiu com '{gameObject.name}'.");
+        string playerName = player != null ? player.name : "desconhecido";
+        Debug.Log($"PortalDaNegacao: Jogador '{playerName}' interagiu com '{gameObject.name}'.");
 
         InventoryEntry? selectedEntryOpt = PlayerInventory.Instance.GetSelectedItem();
 

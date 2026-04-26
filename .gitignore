@@ -77,3 +77,8 @@ _tmp_*.txt
 _tree.txt
 _guid_map.json
 
+# Node/npm local installs
+node_modules/
+package.json
+package-lock.json
+

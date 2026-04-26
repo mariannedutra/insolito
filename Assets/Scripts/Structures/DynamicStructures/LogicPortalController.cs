@@ -9,12 +9,15 @@ public class LogicalPortalController : MonoBehaviour, IInteractable
     [Header("Configuração de Interação")]
     [Tooltip("O jogador precisa pressionar uma tecla para interagir explicitamente com este portal?")]
     [SerializeField] private bool requiresExplicitInteraction = true;
+    [Tooltip("Tambem interage uma vez quando o jogador entra na area do portal.")]
+    [SerializeField] private bool interactOnProximity = true;
 
     [Header("Operadores Lógicos")]
     [SerializeField] private bool usePhysicalTotemLifecycle = false;
     [SerializeField] private Transform failureDropOrigin;
 
     public bool RequiresExplicitInteraction => requiresExplicitInteraction;
+    private readonly HashSet<int> proximityPlayers = new HashSet<int>();
 
     // NOVO: Adicionar listeners de evento
     private void OnEnable()
@@ -30,6 +33,33 @@ public class LogicalPortalController : MonoBehaviour, IInteractable
         if (EventManager.Instance != null)
         {
             EventManager.StopListening(ActiveChallengeHandler.ChallengeAttemptResultEvent, HandleChallengeAttemptResult);
+        }
+
+        proximityPlayers.Clear();
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!interactOnProximity || !other.CompareTag("Player"))
+        {
+            return;
+        }
+
+        PlayerController player = other.GetComponent<PlayerController>() ?? other.GetComponentInParent<PlayerController>();
+        if (player == null || !proximityPlayers.Add(player.GetInstanceID()))
+        {
+            return;
+        }
+
+        Interact(player);
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        PlayerController player = other.GetComponent<PlayerController>() ?? other.GetComponentInParent<PlayerController>();
+        if (player != null)
+        {
+            proximityPlayers.Remove(player.GetInstanceID());
         }
     }
 

@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -11,7 +10,7 @@ public class TouchGameplayOverlay : MonoBehaviour
 {
     private const string FloatingModePrefKey = "insolito.touch.joystick.floating";
     private const float JoystickRadius = 110f;
-    private const float PromptMargin = 32f;
+    private const float CanvasMargin = 32f;
 
     private static TouchGameplayOverlay instance;
     private static Sprite whiteSprite;
@@ -21,12 +20,8 @@ public class TouchGameplayOverlay : MonoBehaviour
     private RectTransform joystickZoneRect;
     private RectTransform joystickBaseRect;
     private RectTransform joystickKnobRect;
-    private RectTransform interactionButtonRect;
-    private RectTransform promptLayerRect;
     private FloatingJoystickTouchZone joystickZone;
-    private Button interactionButton;
 
-    private PlayerInteraction playerInteraction;
     private Vector2 currentJoystickOrigin;
     private bool joystickFloatingMode;
     private bool joystickActive;
@@ -99,16 +94,6 @@ public class TouchGameplayOverlay : MonoBehaviour
         }
     }
 
-    private void Update()
-    {
-        if (playerInteraction == null)
-        {
-            playerInteraction = FindFirstObjectByType<PlayerInteraction>();
-        }
-
-        UpdateInteractionPrompt();
-    }
-
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         RefreshSceneBindings();
@@ -117,13 +102,7 @@ public class TouchGameplayOverlay : MonoBehaviour
     private void RefreshSceneBindings()
     {
         EnsureEventSystem();
-        playerInteraction = FindFirstObjectByType<PlayerInteraction>();
         EndJoystick();
-
-        if (interactionButton != null)
-        {
-            interactionButton.gameObject.SetActive(false);
-        }
     }
 
     private void BuildOverlay()
@@ -164,35 +143,6 @@ public class TouchGameplayOverlay : MonoBehaviour
         joystickKnobImage.color = new Color(1f, 1f, 1f, 0.88f);
         joystickKnobImage.raycastTarget = false;
 
-        promptLayerRect = CreateRect("PromptLayer", transform);
-        promptLayerRect.anchorMin = Vector2.zero;
-        promptLayerRect.anchorMax = Vector2.one;
-        promptLayerRect.offsetMin = Vector2.zero;
-        promptLayerRect.offsetMax = Vector2.zero;
-
-        Canvas promptCanvas = promptLayerRect.gameObject.AddComponent<Canvas>();
-        promptCanvas.overrideSorting = true;
-        promptCanvas.sortingOrder = 100;
-        promptLayerRect.gameObject.AddComponent<GraphicRaycaster>();
-
-        interactionButtonRect = CreateRect("InteractionButton", promptLayerRect);
-        interactionButtonRect.anchorMin = new Vector2(0.5f, 0.5f);
-        interactionButtonRect.anchorMax = new Vector2(0.5f, 0.5f);
-        interactionButtonRect.pivot = new Vector2(0.5f, 0.5f);
-        interactionButtonRect.sizeDelta = new Vector2(92f, 92f);
-
-        Image interactionButtonImage = interactionButtonRect.gameObject.AddComponent<Image>();
-        interactionButtonImage.sprite = GetWhiteSprite();
-        interactionButtonImage.color = new Color(0.12f, 0.16f, 0.1f, 0.92f);
-
-        interactionButton = interactionButtonRect.gameObject.AddComponent<Button>();
-        interactionButton.targetGraphic = interactionButtonImage;
-        interactionButton.onClick.AddListener(TriggerExplicitInteraction);
-
-        TextMeshProUGUI interactionLabel = CreateLabel(interactionButtonRect, 44f);
-        interactionLabel.text = "E";
-
-        interactionButton.gameObject.SetActive(false);
         ApplyJoystickModeVisuals();
     }
 
@@ -207,7 +157,7 @@ public class TouchGameplayOverlay : MonoBehaviour
 
         if (joystickFloatingMode)
         {
-            currentJoystickOrigin = ClampToCanvas(ScreenToCanvasPoint(screenPosition), joystickBaseRect.sizeDelta * 0.5f + Vector2.one * PromptMargin);
+            currentJoystickOrigin = ClampToCanvas(ScreenToCanvasPoint(screenPosition), joystickBaseRect.sizeDelta * 0.5f + Vector2.one * CanvasMargin);
             joystickBaseRect.anchoredPosition = currentJoystickOrigin;
             joystickBaseRect.gameObject.SetActive(true);
         }
@@ -285,56 +235,6 @@ public class TouchGameplayOverlay : MonoBehaviour
         }
     }
 
-    private void TriggerExplicitInteraction()
-    {
-        if (playerInteraction == null)
-        {
-            playerInteraction = FindFirstObjectByType<PlayerInteraction>();
-        }
-
-        playerInteraction?.TryInteractWithClosestObject();
-    }
-
-    private void UpdateInteractionPrompt()
-    {
-        if (interactionButton == null ||
-            playerInteraction == null ||
-            !playerInteraction.ShowFloatingInteractionButton ||
-            !playerInteraction.HasExplicitInteractableInRange ||
-            playerInteraction.CurrentExplicitInteractableTransform == null)
-        {
-            if (interactionButton != null)
-            {
-                interactionButton.gameObject.SetActive(false);
-            }
-            return;
-        }
-
-        Camera worldCamera = Camera.main;
-        if (worldCamera == null)
-        {
-            interactionButton.gameObject.SetActive(false);
-            return;
-        }
-
-        Vector3 worldPoint = playerInteraction.CurrentExplicitInteractableTransform.position + Vector3.up * 0.8f;
-        Vector3 screenPoint = worldCamera.WorldToScreenPoint(worldPoint);
-        if (screenPoint.z <= 0f)
-        {
-            interactionButton.gameObject.SetActive(false);
-            return;
-        }
-
-        Vector2 localPoint = ScreenToCanvasPoint(screenPoint);
-        Vector2 clampedPoint = ClampToCanvas(localPoint, interactionButtonRect.sizeDelta * 0.5f + Vector2.one * PromptMargin);
-
-        interactionButtonRect.anchoredPosition = clampedPoint;
-        if (!interactionButton.gameObject.activeSelf)
-        {
-            interactionButton.gameObject.SetActive(true);
-        }
-    }
-
     private void EnsureEventSystem()
     {
         EventSystem existingEventSystem = EventSystem.current;
@@ -386,28 +286,6 @@ public class TouchGameplayOverlay : MonoBehaviour
         GameObject go = new GameObject(name, typeof(RectTransform));
         go.transform.SetParent(parent, false);
         return go.GetComponent<RectTransform>();
-    }
-
-    private static TextMeshProUGUI CreateLabel(RectTransform parent, float fontSize)
-    {
-        RectTransform labelRect = CreateRect("Label", parent);
-        labelRect.anchorMin = Vector2.zero;
-        labelRect.anchorMax = Vector2.one;
-        labelRect.offsetMin = Vector2.zero;
-        labelRect.offsetMax = Vector2.zero;
-
-        TextMeshProUGUI label = labelRect.gameObject.AddComponent<TextMeshProUGUI>();
-        if (TMP_Settings.defaultFontAsset != null)
-        {
-            label.font = TMP_Settings.defaultFontAsset;
-        }
-
-        label.text = string.Empty;
-        label.fontSize = fontSize;
-        label.alignment = TextAlignmentOptions.Center;
-        label.color = Color.white;
-        label.raycastTarget = false;
-        return label;
     }
 
     private static Sprite GetWhiteSprite()

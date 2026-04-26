@@ -44933,7 +44933,6 @@ MonoBehaviour:
   portraitRoot: {fileID: 2084135773}
   portraitUiSizeMultiplier: 2
   charsPerSecond: 40
-  autoDismissDelay: 5
   countdownRef: {fileID: 0}
   unknownMessages:
     praise: "Voc\xEA resolveu o portal com rapidez."
@@ -44954,17 +44953,16 @@ MonoBehaviour:
     hint: "A disjun\xE7\xE3o (\u2228) precisa de pelo menos 1 verdadeiro. Se um lado
       for verdadeiro, j\xE1 resolve."
   conditionalMessages:
-    praise: "Muito bem. Voc\xEA evitou o \xFAnico caso que derruba o condicional.
-      Isso \xE9 dom\xEDnio do operador."
-    hint: "No condicional (\u2192), s\xF3 d\xE1 errado quando acontece V \u2192 F.
-      Evite esse caso."
+    praise: "Muito bem. Voc\xEA encontrou o \xFAnico caso que derruba o condicional:
+      V \u2192 F."
+    hint: "Como o desafio nega o condicional, procure o caso em que ele fica falso:
+      V \u2192 F."
   biconditionalMessages:
     praise: "Perfeito. Voc\xEA entendeu o bicondicional: voc\xEA fez os dois lados
       ficarem equivalentes."
     hint: "No bicondicional (\u2194), os dois lados precisam ficar iguais: ou V e
       V, ou F e F."
   phaseClosureMessage: Parabens. Voce concluiu todos os desafios de operadores logicos.
-  phaseClosureDisplayDuration: 5
 --- !u!1001 &618446210
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -284024,7 +284022,6 @@ MonoBehaviour:
   interactableLayer:
     serializedVersion: 2
     m_Bits: 4294967295
-  showFloatingInteractionButton: 1
 --- !u!114 &1756099254
 MonoBehaviour:
   m_ObjectHideFlags: 0
